@@ -1,8 +1,12 @@
 ---
 interface Props {
   id?: string;
+  showRangeShift?: boolean;
 }
-const { id = 'sim-bin-' + Math.random().toString(36).slice(2, 7) } = Astro.props;
+const {
+  id = 'sim-bin-' + Math.random().toString(36).slice(2, 7),
+  showRangeShift = false,
+} = Astro.props;
 ---
 <div id={id} class="sim-card not-content no-print">
   <div class="sim-header">
@@ -46,6 +50,97 @@ const { id = 'sim-bin-' + Math.random().toString(36).slice(2, 7) } = Astro.props
       <span class="res-sub">Intervallo: -128 .. +127</span>
     </div>
   </div>
+
+  {showRangeShift && (
+    <div class="range-shift-panel">
+      <div class="rs-header">
+        <div>
+          <h5>Spazio di Rappresentazione: Non si Riduce, si Sposta!</h5>
+          <p>Con 8 bit hai sempre <strong>256 numeri (2⁸)</strong>: usare il bit MSB come segno trasla la metà <code>128..255</code> nei negativi <code>-128..-1</code>.</p>
+        </div>
+        <button type="button" class="rs-anim-btn" data-toggle-shift>
+          ⇄ Anima spostamento (-128 .. +127)
+        </button>
+      </div>
+
+      <div class="rs-demo-wrap">
+        <div class="rs-track-label">
+          <span>Dimostrazione animata (ampiezza costante = <strong>256 numeri</strong>)</span>
+          <span class="rs-mode-badge" data-shift-badge>Senza segno: [ 0 .. +255 ]</span>
+        </div>
+        <div class="rs-axis-track rs-demo-track" data-shift-track>
+          <span class="rs-guide" style="left: 33.3333%"></span>
+          <span class="rs-guide" style="left: 66.6667%"></span>
+          <div class="rs-seg rs-seg-common">
+            <span>MSB = 0</span>
+            <small>0 .. +127 (128)</small>
+          </div>
+          <div class="rs-seg rs-seg-moving" data-moving-seg>
+            <span>MSB = 1</span>
+            <small data-moving-label>128 .. 255 (128)</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="rs-live-wrap">
+        <div class="rs-row">
+          <div class="rs-row-title">
+            <span>Senza segno</span>
+            <small>0 .. 255 (256 valori)</small>
+          </div>
+          <div class="rs-axis-track">
+            <span class="rs-guide" style="left: 33.3333%"></span>
+            <span class="rs-guide" style="left: 66.6667%"></span>
+            <div class="rs-static-bar rs-bar-unsigned">
+              <span class="rs-half rs-half-common">0 .. 127</span>
+              <span class="rs-half rs-half-hi">128 .. 255</span>
+            </div>
+            <div class="rs-pin rs-pin-unsigned" data-pin-unsigned style="left: 33.46%">
+              <span class="rs-pin-tag" data-pin-unsigned-val>0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rs-row">
+          <div class="rs-row-title">
+            <span>Con segno CA2</span>
+            <small>-128 .. +127 (256 valori)</small>
+          </div>
+          <div class="rs-axis-track">
+            <span class="rs-guide" style="left: 33.3333%"></span>
+            <span class="rs-guide" style="left: 66.6667%"></span>
+            <div class="rs-static-bar rs-bar-signed">
+              <span class="rs-half rs-half-neg">-128 .. -1</span>
+              <span class="rs-half rs-half-common">0 .. +127</span>
+            </div>
+            <div class="rs-pin rs-pin-signed" data-pin-signed style="left: 33.46%">
+              <span class="rs-pin-tag" data-pin-signed-val>0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rs-ruler-row">
+          <div class="rs-ruler-spacer"></div>
+          <div class="rs-ruler">
+            <span style="left: 0%">-128</span>
+            <span style="left: 33.3333%" class="rs-zero-tick">0</span>
+            <span style="left: 66.6667%">+127 | 128</span>
+            <span style="left: 100%" class="rs-right-tick">+255</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rs-presets">
+        <span>Prova subito i valori di confine:</span>
+        <button type="button" class="rs-preset-btn" data-preset="0">0 (00000000)</button>
+        <button type="button" class="rs-preset-btn" data-preset="127">127 / +127 (01111111)</button>
+        <button type="button" class="rs-preset-btn" data-preset="128">128 / -128 (10000000)</button>
+        <button type="button" class="rs-preset-btn" data-preset="255">255 / -1 (11111111)</button>
+      </div>
+
+      <div class="rs-note" data-range-note></div>
+    </div>
+  )}
 </div>
 
 <style>
@@ -157,6 +252,283 @@ const { id = 'sim-bin-' + Math.random().toString(36).slice(2, 7) } = Astro.props
   .res-val.hex-val { color: #6d28d9; }
   .res-val.ca2-val { color: #b45309; }
   .res-sub { font-size: 0.75rem; color: #64748b; }
+
+  /* Pannello Spostamento Spazio di Rappresentazione */
+  .range-shift-panel {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 2px dashed #cbd5e1;
+  }
+  .rs-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .rs-header h5 {
+    margin: 0 0 4px 0;
+    font-size: 1rem;
+    color: #0f172a;
+  }
+  .rs-header p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #475569;
+  }
+  .rs-anim-btn {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 2px solid #0f5682;
+    background: #0f5682;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+  .rs-anim-btn:hover { background: #0b4163; border-color: #0b4163; }
+  .rs-anim-btn.active { background: #c2410c; border-color: #c2410c; }
+
+  .rs-demo-wrap {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 18px 14px;
+    margin-bottom: 14px;
+  }
+  .rs-track-label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: #334155;
+    margin-bottom: 10px;
+  }
+  .rs-mode-badge {
+    background: #dbeafe;
+    color: #1e3a8a;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+  .rs-mode-badge.signed {
+    background: #ffedd5;
+    color: #9a3412;
+  }
+
+  .rs-axis-track {
+    position: relative;
+    height: 36px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: visible;
+  }
+  .rs-demo-track {
+    height: 46px;
+  }
+  .rs-guide {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 0;
+    border-left: 2px dashed #94a3b8;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .rs-seg {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.15;
+    font-weight: 800;
+    font-size: 0.78rem;
+    z-index: 2;
+    box-sizing: border-box;
+    padding: 0 4px;
+    text-align: center;
+  }
+  .rs-seg small { font-size: 0.68rem; font-weight: 600; opacity: 0.95; }
+  .rs-seg-common {
+    left: 33.3333%;
+    width: 33.3333%;
+    background: #dbeafe;
+    border: 2px solid #2563eb;
+    color: #1e3a8a;
+  }
+  .rs-seg-moving {
+    left: 66.6667%;
+    width: 33.3333%;
+    background: #fef3c7;
+    border: 2px solid #d97706;
+    color: #92400e;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+  }
+  .rs-demo-track.is-signed .rs-seg-moving {
+    transform: translateX(-200%);
+    background: #fed7aa;
+    border-color: #ea580c;
+    color: #9a3412;
+    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
+  }
+
+  .rs-live-wrap {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px 22px 10px 22px;
+    margin-bottom: 12px;
+  }
+  .rs-row {
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .rs-row:last-of-type { margin-bottom: 8px; }
+  @media (max-width: 640px) {
+    .rs-row { grid-template-columns: 1fr; gap: 6px; margin-bottom: 22px; }
+    .rs-ruler-row { grid-template-columns: 1fr !important; }
+    .rs-ruler-spacer { display: none; }
+  }
+  .rs-row-title {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+  }
+  .rs-row-title small {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #64748b;
+  }
+  .rs-static-bar {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    width: 66.6667%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .rs-bar-unsigned { left: 33.3333%; border: 2px solid #0f5682; }
+  .rs-bar-signed { left: 0%; border: 2px solid #c2410c; }
+  .rs-half {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.74rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .rs-half-common { background: #dbeafe; color: #1e3a8a; }
+  .rs-half-hi { background: #fef3c7; color: #92400e; border-left: 1px solid rgba(15, 23, 42, 0.15); }
+  .rs-half-neg { background: #fed7aa; color: #9a3412; border-right: 1px solid rgba(15, 23, 42, 0.15); }
+
+  .rs-pin {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 3px;
+    z-index: 5;
+    transform: translateX(-50%);
+    transition: left 0.25s ease;
+    pointer-events: none;
+  }
+  .rs-pin-unsigned { background: #0f5682; }
+  .rs-pin-signed { background: #c2410c; }
+  .rs-pin-tag {
+    position: absolute;
+    top: -19px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    font-family: ui-monospace, monospace;
+    color: #ffffff;
+    white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+  .rs-pin-unsigned .rs-pin-tag { background: #0f5682; }
+  .rs-pin-signed .rs-pin-tag { background: #c2410c; }
+
+  .rs-ruler-row {
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    gap: 12px;
+  }
+  .rs-ruler {
+    position: relative;
+    height: 22px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #475569;
+    font-family: ui-monospace, monospace;
+  }
+  .rs-ruler span {
+    position: absolute;
+    top: 2px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .rs-ruler .rs-zero-tick { color: #0f172a; font-weight: 900; }
+
+  .rs-presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #334155;
+  }
+  .rs-preset-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: #0f5682;
+    font-family: ui-monospace, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rs-preset-btn:hover { background: #e0f2fe; border-color: #0284c7; }
+
+  .rs-note {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1e3a8a;
+  }
+  .rs-note.is-neg {
+    background: #fff7ed;
+    border-left-color: #ea580c;
+    color: #9a3412;
+  }
 </style>
 
 <script is:inline define:vars={{ id }}>
@@ -168,7 +540,45 @@ const { id = 'sim-bin-' + Math.random().toString(36).slice(2, 7) } = Astro.props
     const elHex = root.querySelector('[data-hex]');
     const elSigned = root.querySelector('[data-signed]');
     const elAlert = root.querySelector('[data-alert]');
+
+    // Elementi opzionali del pannello Spostamento Spazio di Rappresentazione
+    const pinUnsigned = root.querySelector('[data-pin-unsigned]');
+    const pinUnsignedVal = root.querySelector('[data-pin-unsigned-val]');
+    const pinSigned = root.querySelector('[data-pin-signed]');
+    const pinSignedVal = root.querySelector('[data-pin-signed-val]');
+    const rangeNote = root.querySelector('[data-range-note]');
+    const shiftBtn = root.querySelector('[data-toggle-shift]');
+    const shiftTrack = root.querySelector('[data-shift-track]');
+    const shiftBadge = root.querySelector('[data-shift-badge]');
+    const movingLabel = root.querySelector('[data-moving-label]');
+
     let value = 0;
+    let isShiftSigned = false;
+
+    function axisPct(v) {
+      return (((v + 128 + 0.5) / 384) * 100).toFixed(2) + '%';
+    }
+
+    function updateShiftDemo() {
+      if (!shiftTrack || !shiftBtn) return;
+      shiftTrack.classList.toggle('is-signed', isShiftSigned);
+      shiftBtn.classList.toggle('active', isShiftSigned);
+      if (isShiftSigned) {
+        shiftBtn.textContent = '⇄ Riporta senza segno (0 .. +255)';
+        if (shiftBadge) {
+          shiftBadge.textContent = 'Con segno CA2: [ -128 .. +127 ]';
+          shiftBadge.classList.add('signed');
+        }
+        if (movingLabel) movingLabel.textContent = '-128 .. -1 (128)';
+      } else {
+        shiftBtn.textContent = '⇄ Anima spostamento (-128 .. +127)';
+        if (shiftBadge) {
+          shiftBadge.textContent = 'Senza segno: [ 0 .. +255 ]';
+          shiftBadge.classList.remove('signed');
+        }
+        if (movingLabel) movingLabel.textContent = '128 .. 255 (128)';
+      }
+    }
 
     function render(alertMsg = '') {
       value = ((value % 256) + 256) % 256;
@@ -181,7 +591,26 @@ const { id = 'sim-bin-' + Math.random().toString(36).slice(2, 7) } = Astro.props
       elUnsigned.textContent = String(value);
       elHex.textContent = '0x' + value.toString(16).toUpperCase().padStart(2, '0');
       const signed = value >= 128 ? value - 256 : value;
-      elSigned.textContent = signed > 0 ? '+' + signed : String(signed);
+      const signedStr = signed > 0 ? '+' + signed : String(signed);
+      elSigned.textContent = signedStr;
+
+      if (pinUnsigned && pinSigned) {
+        pinUnsigned.style.left = axisPct(value);
+        if (pinUnsignedVal) pinUnsignedVal.textContent = String(value);
+        pinSigned.style.left = axisPct(signed);
+        if (pinSignedVal) pinSignedVal.textContent = signedStr;
+      }
+
+      if (rangeNote) {
+        if (value < 128) {
+          rangeNote.className = 'rs-note';
+          rangeNote.textContent = `MSB = 0 (${bin}) ➔ Il valore cade nella metà comune [0 .. +127]: i due cursori sono allineati sullo stesso numero (${value}).`;
+        } else {
+          rangeNote.className = 'rs-note is-neg';
+          rangeNote.textContent = `MSB = 1 (${bin}) ➔ Senza segno vale ${value}, ma in CA2 questa combinazione si sposta nella metà negativa diventando ${signedStr} (${value} − 256 = ${signed}).`;
+        }
+      }
+
       if (alertMsg) {
         elAlert.textContent = alertMsg;
         elAlert.hidden = false;
@@ -189,6 +618,20 @@ const { id = 'sim-bin-' + Math.random().toString(36).slice(2, 7) } = Astro.props
         elAlert.hidden = true;
       }
     }
+
+    if (shiftBtn) {
+      shiftBtn.addEventListener('click', () => {
+        isShiftSigned = !isShiftSigned;
+        updateShiftDemo();
+      });
+    }
+
+    root.querySelectorAll('[data-preset]').forEach((pBtn) => {
+      pBtn.addEventListener('click', () => {
+        value = Number(pBtn.getAttribute('data-preset')) || 0;
+        render();
+      });
+    });
 
     btns.forEach((b, i) => {
       b.addEventListener('click', () => {
@@ -228,6 +671,7 @@ const { id = 'sim-bin-' + Math.random().toString(36).slice(2, 7) } = Astro.props
       });
     });
 
+    updateShiftDemo();
     render();
   })();
 </script>

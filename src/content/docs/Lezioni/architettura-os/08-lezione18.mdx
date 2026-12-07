@@ -79,10 +79,51 @@ Tutti i computer moderni rappresentano gli interi negativi in **Complemento a 2 
 Grazie al Complemento a 2, **lo zero è unico** (`00000000`) e la CPU non ha nemmeno bisogno di un circuito separato per la sottrazione: per calcolare `A - B`, trasforma semplicemente `B` in `-B` e usa lo stesso sommatore per fare `A + (-B)`!
 
 **Intervallo di rappresentazione su `N` bit:**
-*   Senza segno (*unsigned*): da `0` a `2^N - 1` (su 8 bit: da `0` a `255`).
-*   Con segno in CA2 (*signed*): da `-2^(N-1)` a `+2^(N-1) - 1` (su 8 bit: da **`-128`** a **`+127`**).
+*   Senza segno (*unsigned*): da `0` a `2^N - 1` (su 8 bit: da `0` a `255` → **`256` valori**).
+*   Con segno in CA2 (*signed*): da `-2^(N-1)` a `+2^(N-1) - 1` (su 8 bit: da **`-128`** a **`+127`** → sempre **`256` valori**!).
 
-<SimulatoreBinario />
+Attenzione a un fraintendimento molto comune: **usare il bit più significativo (MSB) per il segno NON riduce la quantità di numeri rappresentabili!** Con 8 bit le combinazioni possibili restano sempre `2^8 = 256`: la prima metà (`MSB = 0`, cioè `0 .. +127`) rimane esattamente al suo posto, mentre la seconda metà (`MSB = 1`, che senza segno valeva `128 .. 255`) viene semplicemente **spostata a sinistra** nell'arco dei numeri negativi (`-128 .. -1`).
+
+<figure class="schema-svg">
+  <svg viewBox="0 0 700 268" width="680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spostamento a barra dello spazio di rappresentazione su 8 bit da 0..255 a -128..+127">
+  <line x1="250" y1="26" x2="250" y2="216" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" />
+  <line x1="450" y1="26" x2="450" y2="216" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" />
+  <text x="450" y="19" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#0f5682">Senza segno (Unsigned): da 0 a 255 — Ampiezza: 256 valori (2⁸)</text>
+  <rect x="250" y="30" width="200" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="350" y="49" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#1e3a8a">0 .. 127 (MSB = 0)</text>
+  <text x="350" y="65" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#1e40af">128 combinazioni</text>
+  <rect x="450" y="30" width="200" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="550" y="49" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#92400e">128 .. 255 (MSB = 1)</text>
+  <text x="550" y="65" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#b45309">128 combinazioni</text>
+  <line x1="350" y1="74" x2="350" y2="146" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3" />
+  <polygon points="344,142 356,142 350,151" fill="#2563eb" />
+  <rect x="292" y="88" width="116" height="20" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="350" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">Resta invariata</text>
+  <path d="M 550 74 L 550 126 L 150 126 L 150 146" fill="none" stroke="#ea580c" stroke-width="2.5" />
+  <polygon points="144,142 156,142 150,151" fill="#ea580c" />
+  <rect x="216" y="115" width="268" height="22" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="350" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#9a3412">Metà MSB = 1 traslata nei negativi (-256)</text>
+  <rect x="50" y="152" width="200" height="44" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+  <text x="150" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#9a3412">-128 .. -1 (MSB = 1)</text>
+  <text x="150" y="187" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#c2410c">128 combinazioni</text>
+  <rect x="250" y="152" width="200" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="350" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#1e3a8a">0 .. +127 (MSB = 0)</text>
+  <text x="350" y="187" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#1e40af">128 combinazioni</text>
+  <line x1="50" y1="214" x2="650" y2="214" stroke="#334155" stroke-width="2" />
+  <line x1="50" y1="208" x2="50" y2="220" stroke="#334155" stroke-width="2" />
+  <line x1="250" y1="208" x2="250" y2="220" stroke="#0f172a" stroke-width="2.5" />
+  <line x1="450" y1="208" x2="450" y2="220" stroke="#334155" stroke-width="2" />
+  <line x1="650" y1="208" x2="650" y2="220" stroke="#334155" stroke-width="2" />
+  <text x="50" y="236" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="#9a3412">-128</text>
+  <text x="250" y="236" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" font-weight="900" fill="#0f172a">0</text>
+  <text x="450" y="236" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="#334155">+127 | 128</text>
+  <text x="650" y="236" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="#0f5682">+255</text>
+  <text x="350" y="258" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#c2410c">Con segno CA2: stessa lunghezza totale (256 numeri), semplicemente traslata a sinistra!</text>
+  </svg>
+  <figcaption>Confronto a barra tra 8 bit senza segno (0..255) e 8 bit in Complemento a 2 (-128..+127): l'ampiezza resta identica (256 combinazioni), cambia solo la posizione sull'asse dei numeri.</figcaption>
+</figure>
+
+<SimulatoreBinario showRangeShift={true} />
 
 :::caution[Errore tipico in verifica]
 Su 8 bit in Complemento a 2 l'intervallo è **asimmetrico**: va da **`-128`** a **`+127`** (non `+128`!), perché lo `0` occupa una delle combinazioni con bit di segno `0`.
