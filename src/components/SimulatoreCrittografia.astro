@@ -74,19 +74,19 @@ const { id = 'sim-crypto-' + Math.random().toString(36).slice(2, 7) } = Astro.pr
 
 <style>
   .crypto-card {
-    font-family: system-ui, -apple-system, sans-serif;
-    background: #f8fafc;
-    color: #0f172a;
-    border: 1px solid #cbd5e1;
+    font-family: var(--sl-font, system-ui, -apple-system, sans-serif);
+    background: var(--diag-bg);
+    color: var(--diag-text);
+    border: 1px solid var(--diag-border);
     border-radius: 14px;
     padding: 20px;
     margin: 1.5rem auto;
     max-width: 860px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--paper-card-glow, 0 4px 18px rgba(0, 0, 0, 0.16));
   }
   .crypto-header { text-align: center; margin-bottom: 14px; }
-  .crypto-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: #0f172a; }
-  .crypto-header p { margin: 0; font-size: 0.9rem; color: #475569; }
+  .crypto-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: var(--diag-accent); }
+  .crypto-header p { margin: 0; font-size: 0.9rem; color: var(--diag-muted); }
   .crypto-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -97,16 +97,18 @@ const { id = 'sim-crypto-' + Math.random().toString(36).slice(2, 7) } = Astro.pr
   .c-tab {
     padding: 8px 16px;
     border-radius: 999px;
-    border: 1px solid #94a3b8;
-    background: #ffffff;
-    color: #0f172a;
+    border: 1px solid var(--diag-border);
+    background: var(--diag-surface);
+    color: var(--diag-text);
     font-weight: 700;
     cursor: pointer;
+    transition: all 0.15s ease;
   }
+  .c-tab:hover { border-color: var(--diag-accent); }
   .c-tab.active {
-    background: #0f5682;
-    border-color: #0f5682;
-    color: #ffffff;
+    background: var(--diag-accent);
+    border-color: var(--diag-accent);
+    color: var(--diag-bg);
   }
   .cesare-controls {
     display: grid;
@@ -123,19 +125,20 @@ const { id = 'sim-crypto-' + Math.random().toString(36).slice(2, 7) } = Astro.pr
     gap: 6px;
     font-size: 0.88rem;
     font-weight: 700;
-    color: #334155;
+    color: var(--diag-muted);
   }
   .c-field input[type="text"] {
     padding: 9px 12px;
-    border: 2px solid #0f5682;
+    border: 2px solid var(--diag-accent);
     border-radius: 8px;
     font-size: 1rem;
     font-weight: 700;
+    font-family: var(--sl-font-mono);
     text-transform: uppercase;
-    background: #ffffff;
-    color: #0f172a;
+    background: var(--diag-surface);
+    color: var(--diag-text);
   }
-  .c-field input[type="range"] { accent-color: #0f5682; }
+  .c-field input[type="range"] { accent-color: var(--diag-accent); }
   .cesare-output {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -146,49 +149,53 @@ const { id = 'sim-crypto-' + Math.random().toString(36).slice(2, 7) } = Astro.pr
     .cesare-output { grid-template-columns: 1fr; }
   }
   .out-box {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-left: 5px solid #d97706;
+    background: var(--diag-surface);
+    border: 1px solid var(--diag-border);
+    border-left: 5px solid var(--diag-amber);
     border-radius: 10px;
     padding: 12px;
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
-  .out-box.ok { border-left-color: #16a34a; }
-  .out-lbl { font-size: 0.78rem; font-weight: 700; color: #475569; }
+  .out-box.ok { border-left-color: var(--diag-accent); }
+  .out-lbl { font-size: 0.78rem; font-weight: 700; color: var(--diag-muted); }
   .cipher-text, .plain-text {
     font-size: 1.08rem;
     font-weight: 800;
+    font-family: var(--sl-font-mono);
     letter-spacing: 1px;
     word-break: break-word;
     background: transparent;
-    color: #0f172a;
+    color: var(--diag-text);
   }
   .bf-wrap { text-align: center; }
   .bf-btn {
     padding: 8px 14px;
     border-radius: 8px;
-    border: 1px solid #94a3b8;
-    background: #ffffff;
-    color: #0f172a;
+    border: 1px solid var(--diag-border);
+    background: var(--diag-surface);
+    color: var(--diag-text);
     font-weight: 700;
     cursor: pointer;
     font-size: 0.88rem;
+    transition: all 0.15s ease;
   }
-  .bf-btn.primary { background: #0f5682; border-color: #0f5682; color: #ffffff; }
+  .bf-btn:hover { border-color: var(--diag-accent); background: var(--diag-surface-2); }
+  .bf-btn.primary { background: var(--diag-accent); border-color: var(--diag-accent); color: var(--diag-bg); }
   .bf-results {
     margin-top: 12px;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
+    background: var(--diag-surface);
+    border: 1px solid var(--diag-border);
     border-radius: 8px;
     padding: 10px;
     max-height: 170px;
     overflow-y: auto;
     text-align: left;
-    font-family: ui-monospace, monospace;
+    font-family: var(--sl-font-mono, ui-monospace, monospace);
     font-size: 0.82rem;
     line-height: 1.5;
+    color: var(--diag-text);
   }
   .asym-steps {
     display: flex;
@@ -201,9 +208,12 @@ const { id = 'sim-crypto-' + Math.random().toString(36).slice(2, 7) } = Astro.pr
   .step-pill {
     padding: 5px 12px;
     border-radius: 999px;
-    background: #e2e8f0;
+    background: var(--diag-accent-soft);
+    color: var(--diag-accent);
+    border: 1px solid var(--diag-border);
     font-weight: 800;
     font-size: 0.84rem;
+    font-family: var(--sl-font-mono);
   }
   .asym-stage {
     display: grid;
@@ -215,8 +225,8 @@ const { id = 'sim-crypto-' + Math.random().toString(36).slice(2, 7) } = Astro.pr
     .asym-stage { grid-template-columns: 1fr; }
   }
   .actor, .channel-box {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
+    background: var(--diag-surface);
+    border: 1px solid var(--diag-border);
     border-radius: 10px;
     padding: 14px;
     text-align: center;
@@ -226,10 +236,10 @@ const { id = 'sim-crypto-' + Math.random().toString(36).slice(2, 7) } = Astro.pr
     justify-content: center;
     gap: 6px;
   }
-  .channel-box { background: #eff6ff; border: 2px dashed #2563eb; }
+  .channel-box { background: var(--diag-accent-soft); border: 2px dashed var(--diag-accent); }
   .actor-icon { font-size: 2rem; }
   .packet-icon { font-size: 2.2rem; }
-  .actor-note, .channel-txt { font-size: 0.85rem; color: #334155; font-weight: 600; }
+  .actor-note, .channel-txt { font-size: 0.85rem; color: var(--diag-text); font-weight: 600; }
 </style>
 
 <script is:inline define:vars={{ id }}>

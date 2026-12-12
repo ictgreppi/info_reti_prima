@@ -47,19 +47,19 @@ const { id = 'sim-cpu-' + Math.random().toString(36).slice(2, 7) } = Astro.props
 
 <style>
   .cpu-card {
-    font-family: system-ui, -apple-system, sans-serif;
-    background: #f8fafc;
-    color: #0f172a;
-    border: 1px solid #cbd5e1;
+    font-family: var(--sl-font, system-ui, -apple-system, sans-serif);
+    background: var(--diag-bg);
+    color: var(--diag-text);
+    border: 1px solid var(--diag-border);
     border-radius: 14px;
     padding: 20px;
     margin: 1.5rem auto;
     max-width: 860px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--paper-card-glow, 0 4px 18px rgba(0, 0, 0, 0.16));
   }
   .cpu-header { text-align: center; margin-bottom: 14px; }
-  .cpu-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: #0f172a; }
-  .cpu-header p { margin: 0; font-size: 0.9rem; color: #475569; }
+  .cpu-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: var(--diag-accent); }
+  .cpu-header p { margin: 0; font-size: 0.9rem; color: var(--diag-muted); }
   .cpu-controls {
     display: flex;
     flex-wrap: wrap;
@@ -71,29 +71,33 @@ const { id = 'sim-cpu-' + Math.random().toString(36).slice(2, 7) } = Astro.props
   .cpu-btn {
     padding: 8px 16px;
     border-radius: 8px;
-    border: 1px solid #94a3b8;
-    background: #ffffff;
-    color: #0f172a;
+    border: 1px solid var(--diag-border);
+    background: var(--diag-surface);
+    color: var(--diag-text);
     font-weight: 700;
     cursor: pointer;
+    transition: all 0.15s ease;
   }
-  .cpu-btn.primary { background: #0f5682; color: #ffffff; border-color: #0f5682; }
+  .cpu-btn:hover { border-color: var(--diag-accent); background: var(--diag-surface-2); }
+  .cpu-btn.primary { background: var(--diag-accent); color: var(--diag-bg); border-color: var(--diag-accent); }
   .phase-pill {
     padding: 6px 14px;
     border-radius: 999px;
-    background: #e2e8f0;
-    color: #0f172a;
+    background: var(--diag-accent-soft);
+    color: var(--diag-accent);
+    border: 1px solid var(--diag-border);
     font-weight: 800;
     font-size: 0.85rem;
+    font-family: var(--sl-font-mono);
   }
   .cpu-narrative {
-    background: #eff6ff;
-    border-left: 4px solid #2563eb;
+    background: var(--diag-surface);
+    border-left: 4px solid var(--diag-accent);
     padding: 10px 14px;
     border-radius: 6px;
     font-size: 0.92rem;
     margin-bottom: 16px;
-    color: #1e3a8a;
+    color: var(--diag-text);
   }
   .cpu-diagram {
     display: grid;
@@ -105,12 +109,12 @@ const { id = 'sim-cpu-' + Math.random().toString(36).slice(2, 7) } = Astro.props
     .cpu-diagram { grid-template-columns: 1fr; }
   }
   .box-panel {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
+    background: var(--diag-surface);
+    border: 1px solid var(--diag-border);
     border-radius: 10px;
     padding: 12px;
   }
-  .box-panel h5 { margin: 0 0 10px 0; font-size: 0.92rem; text-align: center; color: #0f5682; }
+  .box-panel h5 { margin: 0 0 10px 0; font-size: 0.92rem; text-align: center; color: var(--diag-accent); }
   .reg-row, .ram-row {
     display: flex;
     justify-content: space-between;
@@ -118,35 +122,38 @@ const { id = 'sim-cpu-' + Math.random().toString(36).slice(2, 7) } = Astro.props
     padding: 7px 10px;
     margin-bottom: 6px;
     border-radius: 6px;
-    background: #f1f5f9;
+    background: var(--diag-surface-2);
+    color: var(--diag-text);
     font-size: 0.86rem;
+    font-family: var(--sl-font-mono);
     border: 2px solid transparent;
     transition: all 0.2s ease;
   }
   .reg-row.hi, .ram-row.hi {
-    background: #fef08a;
-    border-color: #ca8a04;
+    background: var(--diag-amber-soft);
+    border-color: var(--diag-amber);
+    color: var(--diag-text);
     font-weight: 700;
   }
-  .ram-row.data-cell { background: #ede9fe; }
+  .ram-row.data-cell { background: var(--diag-purple-soft); }
   .bus-panel {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: #e2e8f0;
+    background: var(--diag-surface);
     border-radius: 10px;
     padding: 12px;
-    border: 2px dashed #94a3b8;
+    border: 2px dashed var(--diag-border);
     transition: all 0.2s ease;
   }
   .bus-panel.hi {
-    background: #dcfce7;
-    border-color: #16a34a;
+    background: var(--diag-accent-soft);
+    border-color: var(--diag-accent);
   }
-  .bus-title { font-size: 0.75rem; font-weight: 800; color: #475569; margin-bottom: 8px; }
-  .bus-msg { font-size: 0.85rem; font-weight: 700; color: #0f172a; }
+  .bus-title { font-size: 0.75rem; font-weight: 800; color: var(--diag-muted); margin-bottom: 8px; }
+  .bus-msg { font-size: 0.85rem; font-weight: 700; color: var(--diag-text); font-family: var(--sl-font-mono); }
 </style>
 
 <script is:inline define:vars={{ id }}>

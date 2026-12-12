@@ -54,19 +54,19 @@ const numeri = Array.from({ length: 32 }, (_, i) => (i + 1) * 3);
 
 <style>
   .search-card {
-    font-family: system-ui, -apple-system, sans-serif;
-    background: #f8fafc;
-    color: #0f172a;
-    border: 1px solid #cbd5e1;
+    font-family: var(--sl-font, system-ui, -apple-system, sans-serif);
+    background: var(--diag-bg);
+    color: var(--diag-text);
+    border: 1px solid var(--diag-border);
     border-radius: 14px;
     padding: 20px;
     margin: 1.5rem auto;
     max-width: 880px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--paper-card-glow, 0 4px 18px rgba(0, 0, 0, 0.16));
   }
   .search-header { text-align: center; margin-bottom: 14px; }
-  .search-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: #0f172a; }
-  .search-header p { margin: 0; font-size: 0.9rem; color: #475569; }
+  .search-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: var(--diag-accent); }
+  .search-header p { margin: 0; font-size: 0.9rem; color: var(--diag-muted); }
   .search-controls {
     display: flex;
     flex-wrap: wrap;
@@ -75,30 +75,33 @@ const numeri = Array.from({ length: 32 }, (_, i) => (i + 1) * 3);
     justify-content: center;
     margin-bottom: 16px;
   }
-  .target-label { font-size: 0.9rem; font-weight: 700; color: #0f172a; }
+  .target-label { font-size: 0.9rem; font-weight: 700; color: var(--diag-text); }
   .target-label select {
     margin-left: 6px;
     padding: 6px 10px;
     border-radius: 6px;
-    border: 1px solid #94a3b8;
-    background: #ffffff;
-    color: #0f172a;
-    font-weight: 600;
+    border: 1px solid var(--diag-border);
+    background: var(--diag-surface);
+    color: var(--diag-text);
+    font-weight: 700;
+    font-family: var(--sl-font-mono);
   }
   .s-btn {
     padding: 8px 14px;
     border-radius: 8px;
-    border: 1px solid #94a3b8;
-    background: #ffffff;
-    color: #0f172a;
+    border: 1px solid var(--diag-border);
+    background: var(--diag-surface);
+    color: var(--diag-text);
     font-weight: 700;
     cursor: pointer;
+    transition: all 0.15s ease;
   }
-  .s-btn.primary { background: #0f5682; color: #ffffff; border-color: #0f5682; }
+  .s-btn:hover { border-color: var(--diag-accent); background: var(--diag-surface-2); }
+  .s-btn.primary { background: var(--diag-accent); color: var(--diag-bg); border-color: var(--diag-accent); }
   .lanes { display: flex; flex-direction: column; gap: 14px; }
   .lane {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
+    background: var(--diag-surface);
+    border: 1px solid var(--diag-border);
     border-radius: 10px;
     padding: 12px;
   }
@@ -114,9 +117,10 @@ const numeri = Array.from({ length: 32 }, (_, i) => (i + 1) * 3);
     border-radius: 999px;
     font-weight: 800;
     font-size: 0.85rem;
+    font-family: var(--sl-font-mono);
   }
-  .linear-cnt { background: #fee2e2; color: #991b1b; }
-  .bin-cnt { background: #dcfce7; color: #166534; }
+  .linear-cnt { background: var(--diag-rose-soft); color: var(--diag-rose); }
+  .bin-cnt { background: var(--diag-accent-soft); color: var(--diag-accent); }
   .arr-grid {
     display: grid;
     grid-template-columns: repeat(16, 1fr);
@@ -129,18 +133,19 @@ const numeri = Array.from({ length: 32 }, (_, i) => (i + 1) * 3);
     padding: 6px 2px;
     text-align: center;
     border-radius: 5px;
-    background: #e2e8f0;
-    color: #0f172a;
+    background: var(--diag-surface-2);
+    color: var(--diag-text);
+    border: 1px solid var(--diag-border);
     font-size: 0.78rem;
     font-weight: 700;
-    font-family: ui-monospace, monospace;
+    font-family: var(--sl-font-mono, ui-monospace, monospace);
     transition: all 0.15s ease;
   }
-  .cell.checked { background: #cbd5e1; color: #64748b; text-decoration: line-through; }
-  .cell.discarded { background: #f1f5f9; color: #cbd5e1; }
-  .cell.current { background: #facc15; color: #0f172a; transform: scale(1.08); }
-  .cell.found { background: #16a34a; color: #ffffff; transform: scale(1.1); }
-  .lane-status { margin-top: 8px; font-size: 0.85rem; font-weight: 600; color: #475569; }
+  .cell.checked { opacity: 0.45; text-decoration: line-through; }
+  .cell.discarded { opacity: 0.22; }
+  .cell.current { background: var(--diag-amber); color: #060b08; border-color: var(--diag-amber); transform: scale(1.08); }
+  .cell.found { background: var(--diag-accent); color: var(--diag-bg); border-color: var(--diag-accent); transform: scale(1.1); }
+  .lane-status { margin-top: 8px; font-size: 0.85rem; font-weight: 600; color: var(--diag-muted); }
 </style>
 
 <script is:inline define:vars={{ id, numeri }}>

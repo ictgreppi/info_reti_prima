@@ -36,19 +36,19 @@ const { id = 'sim-ipv4-' + Math.random().toString(36).slice(2, 7) } = Astro.prop
 
 <style>
   .ip-card {
-    font-family: system-ui, -apple-system, sans-serif;
-    background: #f8fafc;
-    color: #0f172a;
-    border: 1px solid #cbd5e1;
+    font-family: var(--sl-font, system-ui, -apple-system, sans-serif);
+    background: var(--diag-bg);
+    color: var(--diag-text);
+    border: 1px solid var(--diag-border);
     border-radius: 14px;
     padding: 20px;
     margin: 1.5rem auto;
     max-width: 840px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--paper-card-glow, 0 4px 18px rgba(0, 0, 0, 0.16));
   }
   .ip-header { text-align: center; margin-bottom: 14px; }
-  .ip-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: #0f172a; }
-  .ip-header p { margin: 0; font-size: 0.9rem; color: #475569; }
+  .ip-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: var(--diag-accent); }
+  .ip-header p { margin: 0; font-size: 0.9rem; color: var(--diag-muted); }
   .ip-presets {
     display: flex;
     flex-wrap: wrap;
@@ -59,14 +59,15 @@ const { id = 'sim-ipv4-' + Math.random().toString(36).slice(2, 7) } = Astro.prop
   .ip-pbtn {
     padding: 6px 12px;
     border-radius: 8px;
-    border: 1px solid #94a3b8;
-    background: #ffffff;
-    color: #0f172a;
+    border: 1px solid var(--diag-border);
+    background: var(--diag-surface);
+    color: var(--diag-text);
     font-weight: 600;
     font-size: 0.84rem;
     cursor: pointer;
+    transition: all 0.15s ease;
   }
-  .ip-pbtn:hover { background: #e2e8f0; }
+  .ip-pbtn:hover { background: var(--diag-surface-2); border-color: var(--diag-accent); color: var(--diag-accent); }
   .octets-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -77,8 +78,8 @@ const { id = 'sim-ipv4-' + Math.random().toString(36).slice(2, 7) } = Astro.prop
     .octets-grid { grid-template-columns: repeat(2, 1fr); }
   }
   .octet-box {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
+    background: var(--diag-surface);
+    border: 1px solid var(--diag-border);
     border-radius: 10px;
     padding: 12px 10px;
     display: flex;
@@ -86,24 +87,26 @@ const { id = 'sim-ipv4-' + Math.random().toString(36).slice(2, 7) } = Astro.prop
     align-items: center;
     gap: 8px;
   }
-  .oct-lbl { font-size: 0.78rem; font-weight: 700; color: #64748b; }
+  .oct-lbl { font-size: 0.78rem; font-weight: 700; color: var(--diag-muted); }
   .oct-num {
     width: 78px;
     padding: 6px;
     text-align: center;
     font-size: 1.15rem;
     font-weight: 800;
-    border: 2px solid #0f5682;
+    font-family: var(--sl-font-mono);
+    border: 2px solid var(--diag-accent);
     border-radius: 8px;
-    color: #0f172a;
-    background: #f8fafc;
+    color: var(--diag-text);
+    background: var(--diag-bg);
   }
-  .oct-rng { width: 100%; accent-color: #0f5682; }
+  .oct-rng { width: 100%; accent-color: var(--diag-accent); }
   .oct-bin {
     font-size: 0.92rem;
     font-weight: 700;
-    background: #eff6ff;
-    color: #1d4ed8;
+    font-family: var(--sl-font-mono);
+    background: var(--diag-accent-soft);
+    color: var(--diag-accent);
     padding: 4px 8px;
     border-radius: 6px;
     letter-spacing: 0.5px;
@@ -114,17 +117,18 @@ const { id = 'sim-ipv4-' + Math.random().toString(36).slice(2, 7) } = Astro.prop
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    background: #0f5682;
-    color: #ffffff;
+    background: var(--diag-surface-2);
+    border: 1px solid var(--diag-accent);
+    color: var(--diag-text);
     padding: 12px 18px;
     border-radius: 10px;
   }
-  .ip-dec { font-size: 1.35rem; font-weight: 800; font-family: ui-monospace, monospace; }
+  .ip-dec { font-size: 1.35rem; font-weight: 800; font-family: var(--sl-font-mono, ui-monospace, monospace); color: var(--diag-accent); }
   .ip-badge {
     padding: 5px 12px;
     border-radius: 999px;
-    background: #ffffff;
-    color: #0f5682;
+    background: var(--diag-accent);
+    color: var(--diag-bg);
     font-weight: 800;
     font-size: 0.85rem;
   }

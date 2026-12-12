@@ -4,19 +4,87 @@ tableOfContents: false
 ---
 import logoGreppi from '../../assets/greppi_net.png';
 
+export const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 
-<div style="text-align: center; display: flex; flex-direction: column; align-items: center; margin-top: 2rem;">
-  
-   {/* 1. L'IMMAGINE IN ALTO */}
-  <img src={logoGreppi.src} alt="Logo Villa Greppi" style="max-width: 200px; border-radius: 20px;" />
+export const moduli = [
+  {
+    badge: 'Modulo 1',
+    count: '1.1 – 1.12',
+    title: '⚙️ Architettura & OS',
+    desc: 'Storia dall’Abaco allo smartphone, hardware e binario, logica booleana, CA2, compressione, CPU/memorie, Sistema Operativo, licenze, File System, CLI e Cloud.',
+    href: `${base}/lezioni/architettura-os/00-overview1/`,
+  },
+  {
+    badge: 'Modulo 2',
+    count: '2.1 – 2.7',
+    title: '🧩 Algoritmi & Coding',
+    desc: 'Pensiero computazionale, diagrammi di flusso, selezione, cicli, algoritmi di ricerca, vettori e sottoprogrammi con Flowgorithm.',
+    href: `${base}/lezioni/algoritmi-coding/00-overview2/`,
+  },
+  {
+    badge: 'Modulo 3',
+    count: '3.1 – 3.8',
+    title: '🐍 Programmazione in Python',
+    desc: 'Dall’interprete e variabili alle strutture di controllo, liste, dizionari, funzioni, file di testo e gestione delle eccezioni.',
+    href: `${base}/lezioni/python/00-overview3/`,
+  },
+  {
+    badge: 'Modulo 4',
+    count: '4.1 – 4.6',
+    title: '🌐 Reti di Comunicazione',
+    desc: 'Topologie e mezzi trasmissivi, commutazione a pacchetto, indirizzamento MAC/IPv4/DNS, Web HTTP/HTTPS, Email/PEC/IoT e crittografia.',
+    href: `${base}/lezioni/reti/00-overview4/`,
+  },
+  {
+    badge: 'Trasversale',
+    count: '2 Percorsi',
+    title: '🤖 Educazione Civica',
+    desc: 'Uso consapevole dell’Intelligenza Artificiale e Sicurezza Informatica: malware, phishing, password sicure, 2FA e privacy.',
+    href: `${base}/civica/`,
+  },
+  {
+    badge: 'Pratica & Esercizi',
+    count: '7 Schede',
+    title: '🧪 Laboratorio & Esercizi',
+    desc: 'Missioni pratiche su PC, palestre Flowgorithm e Python, diagnostica di rete da terminale e attività su percorsi, backup e licenze.',
+    href: `${base}/lezioni/laboratorio/00-overview-lab/`,
+    highlight: true,
+  },
+];
 
-  {/* 2. IL TESTO IN MEZZO */}
-  <div style="font-size: 1.2rem; text-align: left; line-height: 1.8; max-width: 800px;">
-    Il presente materiale non rappresenta l'unica risorsa dalla quale studiare, si ribadisce:<br/>
-    • l'importanza di prendere appunti a lezione<br/>
-    • consultare il materiale presente su Teams
-  </div>
-  <div style="font-size: 1rem; text-align: right; line-height: 2; max-width: 800px;">
-    Dispensa a cura del Prof. Privitera
-  </div>
+<div class="home-dashboard not-content">
+  <section class="home-hero-card">
+    <img src={logoGreppi.src} alt="Logo Istituto Greppi" class="home-hero-logo" />
+    <div class="home-hero-body">
+      <span class="home-hero-kicker">Classe Prima · Informatica e Reti</span>
+      <p class="home-hero-lead">
+        Il presente materiale non rappresenta l'unica risorsa dalla quale studiare; si ribadisce l'importanza di:
+      </p>
+      <ul class="home-hero-list">
+        <li>prendere appunti durante le lezioni in aula</li>
+        <li>consultare il materiale condiviso su Teams</li>
+        <li>allenarsi con i simulatori interattivi e i ripassi di fine modulo</li>
+      </ul>
+      <p class="home-hero-author">Dispensa a cura del Prof. Privitera</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="home-section-title">Percorso del Corso</h2>
+    <div class="module-grid">
+      {moduli.map((m) => (
+        <a
+          href={m.href}
+          class={m.highlight ? 'module-card module-card--highlight' : 'module-card'}
+        >
+          <div class="module-card-top">
+            <span class="module-badge">{m.badge}</span>
+            <span class="module-count">{m.count}</span>
+          </div>
+          <h3 class="module-title">{m.title}</h3>
+          <p class="module-desc">{m.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
 </div>

@@ -1,68 +1,121 @@
-<div class="not-content no-print" style="font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; max-width: 800px; margin: 0 auto; color: #1e293b; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-  
-  <div style="text-align: center; margin-bottom: 24px;">
-    <h3 style="margin: 0 0 8px 0; font-size: 24px; color: #0f172a;">Simulatore: Il Transistor (Rubinetto Elettronico)</h3>
-    <p style="margin: 0 0 16px 0; font-size: 15px; color: #64748b;">Premi l'interruttore per applicare tensione alla Base.</p>
-    
-    <button id="mainSwitch" style="background: #ef4444; color: white; border: none; padding: 12px 32px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 12px rgba(239,68,68,0.3);">
+<div class="tr-card not-content no-print">
+  <div class="tr-header">
+    <h3>Simulatore: Il Transistor (Rubinetto Elettronico)</h3>
+    <p>Premi l'interruttore per applicare tensione alla Base.</p>
+
+    <button id="mainSwitch" type="button" class="tr-switch">
       BASE: SPENTA (0 Volt)
     </button>
   </div>
 
-  <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
-    
-    <div style="flex: 1; min-width: 300px; background: white; padding: 20px; border-radius: 12px; border: 1px solid #cbd5e1; text-align: center; display: flex; flex-direction: column; align-items: center;">
-      <h4 style="margin-top: 0; margin-bottom: 20px; color: #3b82f6; font-size: 20px;">Vista Idraulica</h4>
-      
-      <div style="display: flex; align-items: center; justify-content: center; height: 220px; width: 100%;">
-        <div style="text-align: right; margin-right: 15px;">
-          <div style="font-size: 14px; font-weight: bold; color: #64748b;">Manopola<br>(Base)</div>
-          <div style="width: 40px; height: 16px; background: #94a3b8; margin-top: 8px; margin-left: auto; position: relative; border-radius: 4px;">
-            <div id="valveBlocker" style="position: absolute; right: -25px; top: -12px; width: 30px; height: 40px; background: #475569; border-radius: 4px; transition: transform 0.4s ease-in-out;"></div>
+  <div class="tr-grid">
+    <div class="tr-panel">
+      <h4 class="tr-hydro-title">Vista Idraulica</h4>
+
+      <div class="tr-hydro-stage">
+        <div class="tr-knob-wrap">
+          <div class="tr-knob-lbl">Manopola<br />(Base)</div>
+          <div class="tr-knob-stem">
+            <div id="valveBlocker" class="tr-valve-blocker"></div>
           </div>
         </div>
-        
-        <div style="width: 60px; height: 100%; background: #e2e8f0; border-radius: 8px; border: 2px solid #94a3b8; position: relative; overflow: hidden; flex-shrink: 0;">
-          <div style="position: absolute; top: 0; width: 100%; height: 50%; background: #3b82f6;"></div>
-          <div id="waterFlow" style="position: absolute; top: 50%; width: 100%; height: 0%; background: #3b82f6; transition: height 0.4s ease-in-out;">
-            <div style="width: 100%; height: 200%; background: repeating-linear-gradient(0deg, transparent, transparent 10px, rgba(255,255,255,0.3) 10px, rgba(255,255,255,0.3) 20px); animation: flowDown 1s linear infinite;"></div>
+
+        <div class="tr-pipe">
+          <div class="tr-water-top"></div>
+          <div id="waterFlow" class="tr-water-flow">
+            <div class="tr-water-stripes"></div>
           </div>
         </div>
       </div>
-      
-      <p id="hydroStatus" style="font-weight: bold; color: #ef4444; margin-top: 20px; font-size: 16px;">Acqua bloccata</p>
+
+      <p id="hydroStatus" class="tr-status tr-off">Acqua bloccata</p>
     </div>
 
-    <div style="flex: 1; min-width: 300px; background: white; padding: 20px; border-radius: 12px; border: 1px solid #cbd5e1; text-align: center; display: flex; flex-direction: column; align-items: center;">
-      <h4 style="margin-top: 0; margin-bottom: 10px; color: #eab308; font-size: 20px;">Vista Circuito</h4>
-      
-      <div id="lightbulb" style="font-size: 45px; filter: grayscale(100%); transition: all 0.3s; margin-bottom: -15px; z-index: 2;">
-        💡
-      </div>
+    <div class="tr-panel">
+      <h4 class="tr-circuit-title">Vista Circuito</h4>
+
+      <div id="lightbulb" class="tr-bulb">💡</div>
 
       <svg width="220" height="220" viewBox="0 0 200 200" style="max-width: 100%;">
-        <path d="M 100 0 L 100 50" stroke="#94a3b8" stroke-width="4" fill="none" />
-        <path d="M 100 150 L 100 200" stroke="#94a3b8" stroke-width="4" fill="none" />
-        <path d="M 10 100 L 60 100" stroke="#94a3b8" stroke-width="4" fill="none" />
-        
-        <path id="electronFlow" d="M 100 0 L 100 50 M 100 150 L 100 200" stroke="#eab308" stroke-width="4" fill="none" stroke-dasharray="8,8" opacity="0" style="animation: dash 0.5s linear infinite;" />
+        <path d="M 100 0 L 100 50" stroke="var(--diag-muted)" stroke-width="4" fill="none" />
+        <path d="M 100 150 L 100 200" stroke="var(--diag-muted)" stroke-width="4" fill="none" />
+        <path d="M 10 100 L 60 100" stroke="var(--diag-muted)" stroke-width="4" fill="none" />
 
-        <circle cx="100" cy="100" r="45" stroke="#1e293b" stroke-width="4" fill="white" />
+        <path id="electronFlow" d="M 100 0 L 100 50 M 100 150 L 100 200" stroke="var(--diag-accent)" stroke-width="4" fill="none" stroke-dasharray="8,8" opacity="0" style="animation: dash 0.5s linear infinite;" />
 
-        <line x1="70" y1="75" x2="70" y2="125" stroke="#1e293b" stroke-width="6" /> <line x1="60" y1="100" x2="70" y2="100" stroke="#1e293b" stroke-width="4" /> <line x1="70" y1="90" x2="100" y2="50" stroke="#1e293b" stroke-width="4" /> <line x1="70" y1="110" x2="100" y2="150" stroke="#1e293b" stroke-width="4" /> <polygon points="100,150 88,140 95,133" fill="#1e293b" />
+        <circle cx="100" cy="100" r="45" stroke="var(--diag-text)" stroke-width="4" fill="var(--diag-bg)" />
 
-        <text x="110" y="40" font-size="14" font-family="sans-serif" font-weight="bold" fill="#334155">Collettore</text>
-        <text x="110" y="170" font-size="14" font-family="sans-serif" font-weight="bold" fill="#334155">Emettitore</text>
-        <text x="10" y="90" font-size="14" font-family="sans-serif" font-weight="bold" fill="#334155">Base</text>
+        <line x1="70" y1="75" x2="70" y2="125" stroke="var(--diag-text)" stroke-width="6" />
+        <line x1="60" y1="100" x2="70" y2="100" stroke="var(--diag-text)" stroke-width="4" />
+        <line x1="70" y1="90" x2="100" y2="50" stroke="var(--diag-text)" stroke-width="4" />
+        <line x1="70" y1="110" x2="100" y2="150" stroke="var(--diag-text)" stroke-width="4" />
+        <polygon points="100,150 88,140 95,133" fill="var(--diag-text)" />
+
+        <text x="110" y="40" font-size="14" font-family="system-ui,sans-serif" font-weight="bold" fill="var(--diag-text)">Collettore</text>
+        <text x="110" y="170" font-size="14" font-family="system-ui,sans-serif" font-weight="bold" fill="var(--diag-text)">Emettitore</text>
+        <text x="10" y="90" font-size="14" font-family="system-ui,sans-serif" font-weight="bold" fill="var(--diag-text)">Base</text>
       </svg>
 
-      <p id="circuitStatus" style="font-weight: bold; color: #ef4444; margin-top: 10px; font-size: 16px;">Stato Logico: 0 (Aperto)</p>
+      <p id="circuitStatus" class="tr-status tr-off">Stato Logico: 0 (Aperto)</p>
     </div>
-
   </div>
 </div>
 
 <style>
+  .tr-card {
+    font-family: var(--sl-font, system-ui, -apple-system, sans-serif);
+    background: var(--diag-bg);
+    color: var(--diag-text);
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--diag-border);
+    max-width: 820px;
+    margin: 1.5rem auto;
+    box-shadow: var(--paper-card-glow, 0 4px 18px rgba(0, 0, 0, 0.16));
+  }
+  .tr-header { text-align: center; margin-bottom: 22px; }
+  .tr-header h3 { margin: 0 0 8px 0; font-size: 1.25rem; color: var(--diag-accent); }
+  .tr-header p { margin: 0 0 16px 0; font-size: 0.92rem; color: var(--diag-muted); }
+  .tr-switch {
+    background: #ef4444;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 800;
+    font-family: var(--sl-font-mono);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  }
+  .tr-grid { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .tr-panel {
+    flex: 1;
+    min-width: 280px;
+    background: var(--diag-surface);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--diag-border);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tr-hydro-title { margin: 0 0 18px 0; color: #38bdf8; font-size: 1.05rem; }
+  .tr-circuit-title { margin: 0 0 10px 0; color: var(--diag-amber); font-size: 1.05rem; }
+  .tr-hydro-stage { display: flex; align-items: center; justify-content: center; height: 220px; width: 100%; }
+  .tr-knob-wrap { text-align: right; margin-right: 15px; }
+  .tr-knob-lbl { font-size: 14px; font-weight: 700; color: var(--diag-muted); }
+  .tr-knob-stem { width: 40px; height: 16px; background: var(--diag-muted); margin-top: 8px; margin-left: auto; position: relative; border-radius: 4px; }
+  .tr-valve-blocker { position: absolute; right: -25px; top: -12px; width: 30px; height: 40px; background: var(--diag-text); border-radius: 4px; transition: transform 0.4s ease-in-out; }
+  .tr-pipe { width: 60px; height: 100%; background: var(--diag-surface-2); border-radius: 8px; border: 2px solid var(--diag-border); position: relative; overflow: hidden; flex-shrink: 0; }
+  .tr-water-top { position: absolute; top: 0; width: 100%; height: 50%; background: #0284c7; }
+  .tr-water-flow { position: absolute; top: 50%; width: 100%; height: 0%; background: #0284c7; transition: height 0.4s ease-in-out; }
+  .tr-water-stripes { width: 100%; height: 200%; background: repeating-linear-gradient(0deg, transparent, transparent 10px, rgba(255,255,255,0.3) 10px, rgba(255,255,255,0.3) 20px); animation: flowDown 1s linear infinite; }
+  .tr-bulb { font-size: 45px; filter: grayscale(100%); transition: all 0.3s; margin-bottom: -15px; z-index: 2; }
+  .tr-status { font-weight: 800; margin-top: 14px; font-size: 0.98rem; font-family: var(--sl-font-mono); }
+  .tr-off { color: var(--diag-rose); }
   @keyframes flowDown {
     0% { transform: translateY(-50%); }
     100% { transform: translateY(0); }
@@ -72,52 +125,56 @@
   }
 </style>
 
-<script>
-  const mainSwitch = document.getElementById('mainSwitch');
-  const waterFlow = document.getElementById('waterFlow');
-  const valveBlocker = document.getElementById('valveBlocker');
-  const hydroStatus = document.getElementById('hydroStatus');
-  const electronFlow = document.getElementById('electronFlow');
-  const lightbulb = document.getElementById('lightbulb');
-  const circuitStatus = document.getElementById('circuitStatus');
-  
-  if (!mainSwitch || !waterFlow || !valveBlocker || !hydroStatus || !electronFlow || !lightbulb || !circuitStatus) {
-    console.warn('Transistor simulator elements not found.');
-  } else {
+<script is:inline>
+  (() => {
+    const mainSwitch = document.getElementById('mainSwitch');
+    const waterFlow = document.getElementById('waterFlow');
+    const valveBlocker = document.getElementById('valveBlocker');
+    const hydroStatus = document.getElementById('hydroStatus');
+    const electronFlow = document.getElementById('electronFlow');
+    const lightbulb = document.getElementById('lightbulb');
+    const circuitStatus = document.getElementById('circuitStatus');
+
+    if (!mainSwitch || !waterFlow || !valveBlocker || !hydroStatus || !electronFlow || !lightbulb || !circuitStatus) {
+      return;
+    }
+
     let isOn = false;
 
     mainSwitch.addEventListener('click', () => {
       isOn = !isOn;
-      
+
       if (isOn) {
-        mainSwitch.textContent = "BASE: ACCESA (5 Volt)";
-        mainSwitch.style.background = "#22c55e";
-        mainSwitch.style.boxShadow = "0 4px 12px rgba(34,197,94,0.3)";
-        
-        waterFlow.style.height = "50%";
-        valveBlocker.style.transform = "translateX(35px)";
-        hydroStatus.textContent = "Acqua in scorrimento!";
-        hydroStatus.style.color = "#3b82f6";
-        
-        electronFlow.style.opacity = "1";
-        lightbulb.style.filter = "grayscale(0%) drop-shadow(0 0 20px #eab308)";
-        circuitStatus.textContent = "Stato Logico: 1 (Chiuso)";
-        circuitStatus.style.color = "#22c55e";
+        mainSwitch.textContent = 'BASE: ACCESA (5 Volt)';
+        mainSwitch.style.background = '#00c853';
+        mainSwitch.style.color = '#060b08';
+        mainSwitch.style.boxShadow = '0 4px 14px rgba(0,230,118,0.35)';
+
+        waterFlow.style.height = '50%';
+        valveBlocker.style.transform = 'translateX(35px)';
+        hydroStatus.textContent = 'Acqua in scorrimento!';
+        hydroStatus.style.color = '#38bdf8';
+
+        electronFlow.style.opacity = '1';
+        lightbulb.style.filter = 'grayscale(0%) drop-shadow(0 0 20px #00e676)';
+        circuitStatus.textContent = 'Stato Logico: 1 (Chiuso)';
+        circuitStatus.style.color = 'var(--diag-accent)';
       } else {
-        mainSwitch.textContent = "BASE: SPENTA (0 Volt)";
-        mainSwitch.style.background = "#ef4444";
-        mainSwitch.style.boxShadow = "0 4px 12px rgba(239,68,68,0.3)";
-        
-        waterFlow.style.height = "0%";
-        valveBlocker.style.transform = "translateX(0px)";
-        hydroStatus.textContent = "Acqua bloccata";
-        hydroStatus.style.color = "#ef4444";
-        
-        electronFlow.style.opacity = "0";
-        lightbulb.style.filter = "grayscale(100%)";
-        circuitStatus.textContent = "Stato Logico: 0 (Aperto)";
-        circuitStatus.style.color = "#ef4444";
+        mainSwitch.textContent = 'BASE: SPENTA (0 Volt)';
+        mainSwitch.style.background = '#ef4444';
+        mainSwitch.style.color = '#ffffff';
+        mainSwitch.style.boxShadow = '0 4px 12px rgba(239,68,68,0.3)';
+
+        waterFlow.style.height = '0%';
+        valveBlocker.style.transform = 'translateX(0px)';
+        hydroStatus.textContent = 'Acqua bloccata';
+        hydroStatus.style.color = 'var(--diag-rose)';
+
+        electronFlow.style.opacity = '0';
+        lightbulb.style.filter = 'grayscale(100%)';
+        circuitStatus.textContent = 'Stato Logico: 0 (Aperto)';
+        circuitStatus.style.color = 'var(--diag-rose)';
       }
     });
-  }
+  })();
 </script>

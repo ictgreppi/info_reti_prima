@@ -48,19 +48,19 @@ const { id = 'sim-gate-' + Math.random().toString(36).slice(2, 7) } = Astro.prop
 
 <style>
   .gate-card {
-    font-family: system-ui, -apple-system, sans-serif;
-    background: #f8fafc;
-    color: #0f172a;
-    border: 1px solid #cbd5e1;
+    font-family: var(--sl-font, system-ui, -apple-system, sans-serif);
+    background: var(--diag-bg);
+    color: var(--diag-text);
+    border: 1px solid var(--diag-border);
     border-radius: 14px;
     padding: 20px;
     margin: 1.5rem auto;
-    max-width: 820px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    max-width: 840px;
+    box-shadow: var(--paper-card-glow, 0 4px 18px rgba(0, 0, 0, 0.16));
   }
   .gate-header { text-align: center; margin-bottom: 14px; }
-  .gate-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: #0f172a; }
-  .gate-header p { margin: 0; font-size: 0.9rem; color: #475569; }
+  .gate-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: var(--diag-accent); }
+  .gate-header p { margin: 0; font-size: 0.9rem; color: var(--diag-muted); }
   .gate-selector {
     display: flex;
     flex-wrap: wrap;
@@ -71,16 +71,18 @@ const { id = 'sim-gate-' + Math.random().toString(36).slice(2, 7) } = Astro.prop
   .gate-tab {
     padding: 7px 16px;
     border-radius: 999px;
-    border: 1px solid #94a3b8;
-    background: #ffffff;
-    color: #0f172a;
+    border: 1px solid var(--diag-border);
+    background: var(--diag-surface);
+    color: var(--diag-text);
     font-weight: 700;
     cursor: pointer;
+    transition: all 0.15s ease;
   }
+  .gate-tab:hover { border-color: var(--diag-accent); }
   .gate-tab.active {
-    background: #0f5682;
-    color: #ffffff;
-    border-color: #0f5682;
+    background: var(--diag-accent);
+    color: var(--diag-bg);
+    border-color: var(--diag-accent);
   }
   .gate-workspace {
     display: grid;
@@ -96,8 +98,8 @@ const { id = 'sim-gate-' + Math.random().toString(36).slice(2, 7) } = Astro.prop
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
+    background: var(--diag-surface);
+    border: 1px solid var(--diag-border);
     border-radius: 12px;
     padding: 18px 14px;
   }
@@ -105,18 +107,20 @@ const { id = 'sim-gate-' + Math.random().toString(36).slice(2, 7) } = Astro.prop
   .sw-btn {
     padding: 10px 14px;
     border-radius: 8px;
-    border: 2px solid #cbd5e1;
-    background: #e2e8f0;
-    color: #1e293b;
+    border: 2px solid var(--diag-border);
+    background: var(--diag-surface-2);
+    color: var(--diag-text);
     font-size: 0.95rem;
+    font-weight: 700;
+    font-family: var(--sl-font-mono);
     cursor: pointer;
     min-width: 132px;
     transition: all 0.15s ease;
   }
   .sw-btn.on {
-    background: #16a34a;
-    border-color: #15803d;
-    color: #ffffff;
+    background: var(--diag-accent);
+    border-color: var(--diag-accent);
+    color: var(--diag-bg);
   }
   .sw-btn:disabled {
     opacity: 0.35;
@@ -134,11 +138,12 @@ const { id = 'sim-gate-' + Math.random().toString(36).slice(2, 7) } = Astro.prop
     width: 82px;
     height: 62px;
     border-radius: 10px 32px 32px 10px;
-    background: #0f5682;
-    color: #ffffff;
+    background: var(--diag-accent);
+    color: var(--diag-bg);
     font-weight: 800;
     font-size: 1.05rem;
-    box-shadow: 0 3px 10px rgba(15, 86, 130, 0.3);
+    font-family: var(--sl-font-mono);
+    box-shadow: 0 0 14px var(--diag-accent-soft);
   }
   .output-col { text-align: center; min-width: 110px; }
   .bulb {
@@ -149,30 +154,30 @@ const { id = 'sim-gate-' + Math.random().toString(36).slice(2, 7) } = Astro.prop
   .bulb.lit {
     filter: none;
     transform: scale(1.12);
-    text-shadow: 0 0 18px #facc15;
+    text-shadow: 0 0 18px var(--diag-accent);
   }
-  .out-text { font-weight: 700; font-size: 0.9rem; margin-top: 6px; color: #334155; }
+  .out-text { font-weight: 700; font-size: 0.9rem; margin-top: 6px; color: var(--diag-text); font-family: var(--sl-font-mono); }
   .truth-table {
     width: 100%;
     border-collapse: collapse;
-    background: #ffffff;
+    background: var(--diag-surface);
     border-radius: 10px;
     overflow: hidden;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--diag-border);
     margin: 0 !important;
   }
   .truth-table th, .truth-table td {
     padding: 8px 10px;
     text-align: center;
-    border: 1px solid #e2e8f0;
-    color: #0f172a;
-    font-family: ui-monospace, monospace;
+    border: 1px solid var(--diag-border);
+    color: var(--diag-text);
+    font-family: var(--sl-font-mono, ui-monospace, monospace);
   }
-  .truth-table th { background: #e2e8f0; font-weight: 700; }
+  .truth-table th { background: var(--diag-surface-2); color: var(--diag-accent); font-weight: 700; }
   .truth-table tr.active-row td {
-    background: #fef08a;
+    background: var(--diag-accent-soft);
     font-weight: 800;
-    color: #0f172a;
+    color: var(--diag-accent);
   }
 </style>
 

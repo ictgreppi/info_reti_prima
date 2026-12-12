@@ -73,19 +73,19 @@ const { id = 'sim-ext-' + Math.random().toString(36).slice(2, 7) } = Astro.props
 
 <style>
   .ext-card {
-    font-family: system-ui, -apple-system, sans-serif;
-    background: #f8fafc;
-    color: #0f172a;
-    border: 1px solid #cbd5e1;
+    font-family: var(--sl-font, system-ui, -apple-system, sans-serif);
+    background: var(--diag-bg);
+    color: var(--diag-text);
+    border: 1px solid var(--diag-border);
     border-radius: 14px;
     padding: 20px;
     margin: 1.5rem auto;
     max-width: 880px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--paper-card-glow, 0 4px 18px rgba(0, 0, 0, 0.16));
   }
   .ext-header { text-align: center; margin-bottom: 14px; }
-  .ext-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: #0f172a; }
-  .ext-header p { margin: 0; font-size: 0.9rem; color: #475569; }
+  .ext-header h4 { margin: 0 0 6px 0; font-size: 1.15rem; color: var(--diag-accent); }
+  .ext-header p { margin: 0; font-size: 0.9rem; color: var(--diag-muted); }
   .ext-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -96,16 +96,18 @@ const { id = 'sim-ext-' + Math.random().toString(36).slice(2, 7) } = Astro.props
   .e-tab {
     padding: 8px 16px;
     border-radius: 999px;
-    border: 1px solid #94a3b8;
-    background: #ffffff;
-    color: #0f172a;
+    border: 1px solid var(--diag-border);
+    background: var(--diag-surface);
+    color: var(--diag-text);
     font-weight: 700;
     cursor: pointer;
+    transition: all 0.15s ease;
   }
+  .e-tab:hover { border-color: var(--diag-accent); }
   .e-tab.active {
-    background: #0f5682;
-    border-color: #0f5682;
-    color: #ffffff;
+    background: var(--diag-accent);
+    border-color: var(--diag-accent);
+    color: var(--diag-bg);
   }
   .score-bar {
     display: flex;
@@ -115,14 +117,16 @@ const { id = 'sim-ext-' + Math.random().toString(36).slice(2, 7) } = Astro.props
     gap: 8px;
     margin-bottom: 12px;
     font-size: 0.88rem;
-    color: #334155;
+    color: var(--diag-muted);
   }
   .score-pill {
-    background: #dbeafe;
-    color: #1e3a8a;
+    background: var(--diag-accent-soft);
+    color: var(--diag-accent);
+    border: 1px solid var(--diag-border);
     padding: 4px 12px;
     border-radius: 999px;
     font-size: 0.85rem;
+    font-family: var(--sl-font-mono);
   }
   .match-grid {
     display: grid;
@@ -134,19 +138,19 @@ const { id = 'sim-ext-' + Math.random().toString(36).slice(2, 7) } = Astro.props
     .match-grid { grid-template-columns: 1fr; }
   }
   .col-box {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
+    background: var(--diag-surface);
+    border: 1px solid var(--diag-border);
     border-radius: 10px;
     padding: 12px;
   }
-  .col-box h5 { margin: 0 0 10px 0; font-size: 0.9rem; color: #0f5682; text-align: center; }
+  .col-box h5 { margin: 0 0 10px 0; font-size: 0.9rem; color: var(--diag-accent); text-align: center; }
   .chip-list { display: flex; flex-direction: column; gap: 7px; }
   .ext-card :global(.m-item) {
     padding: 8px 12px;
     border-radius: 8px;
-    border: 2px solid #cbd5e1;
-    background: #f8fafc;
-    color: #0f172a;
+    border: 2px solid var(--diag-border);
+    background: var(--diag-surface-2);
+    color: var(--diag-text);
     font-size: 0.86rem;
     font-weight: 600;
     text-align: left;
@@ -154,51 +158,54 @@ const { id = 'sim-ext-' + Math.random().toString(36).slice(2, 7) } = Astro.props
     transition: all 0.15s ease;
   }
   .ext-card :global(.m-item:hover:not(:disabled)) {
-    border-color: #0f5682;
-    background: #eff6ff;
+    border-color: var(--diag-accent);
+    background: var(--diag-accent-soft);
   }
   .ext-card :global(.m-item.selected) {
-    border-color: #2563eb;
-    background: #dbeafe;
-    color: #1e3a8a;
+    border-color: var(--diag-amber);
+    background: var(--diag-amber-soft);
+    color: var(--diag-text);
   }
   .ext-card :global(.m-item.matched) {
-    border-color: #16a34a;
-    background: #dcfce7;
-    color: #14532d;
+    border-color: var(--diag-accent);
+    background: var(--diag-accent-soft);
+    color: var(--diag-accent);
     cursor: default;
   }
   .ext-card :global(.m-item.wrong) {
-    border-color: #dc2626;
-    background: #fee2e2;
-    color: #991b1b;
+    border-color: var(--diag-rose);
+    background: var(--diag-rose-soft);
+    color: var(--diag-rose);
   }
   .ext-feedback {
-    background: #eff6ff;
-    border-left: 4px solid #2563eb;
+    background: var(--diag-surface);
+    border-left: 4px solid var(--diag-accent);
     padding: 10px 14px;
     border-radius: 6px;
     font-size: 0.9rem;
-    color: #1e3a8a;
+    color: var(--diag-text);
     margin-bottom: 12px;
     font-weight: 600;
   }
-  .ext-feedback.ok { background: #f0fdf4; border-left-color: #16a34a; color: #166534; }
-  .ext-feedback.err { background: #fef2f2; border-left-color: #dc2626; color: #991b1b; }
+  .ext-feedback.ok { background: var(--diag-accent-soft); border-left-color: var(--diag-accent); color: var(--diag-text); }
+  .ext-feedback.err { background: var(--diag-rose-soft); border-left-color: var(--diag-rose); color: var(--diag-rose); }
   .ext-actions { text-align: center; }
   .e-btn {
     padding: 7px 14px;
     border-radius: 8px;
-    border: 1px solid #94a3b8;
-    background: #ffffff;
-    color: #0f172a;
+    border: 1px solid var(--diag-border);
+    background: var(--diag-surface);
+    color: var(--diag-text);
     font-weight: 700;
     font-size: 0.86rem;
+    font-family: var(--sl-font-mono);
     cursor: pointer;
+    transition: all 0.15s ease;
   }
-  .e-btn.active { background: #0f5682; border-color: #0f5682; color: #ffffff; }
+  .e-btn:hover { border-color: var(--diag-accent); }
+  .e-btn.active { background: var(--diag-accent); border-color: var(--diag-accent); color: var(--diag-bg); }
   .trick-top { text-align: center; margin-bottom: 14px; }
-  .trick-label { font-size: 0.9rem; font-weight: 700; color: #334155; margin-bottom: 8px; }
+  .trick-label { font-size: 0.9rem; font-weight: 700; color: var(--diag-muted); margin-bottom: 8px; }
   .trick-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .trick-stage {
     display: grid;
@@ -209,8 +216,8 @@ const { id = 'sim-ext-' + Math.random().toString(36).slice(2, 7) } = Astro.props
     .trick-stage { grid-template-columns: 1fr; }
   }
   .os-view, .disk-view {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
+    background: var(--diag-surface);
+    border: 1px solid var(--diag-border);
     border-radius: 10px;
     padding: 16px;
     text-align: center;
@@ -221,27 +228,29 @@ const { id = 'sim-ext-' + Math.random().toString(36).slice(2, 7) } = Astro.props
     gap: 8px;
   }
   .file-icon { font-size: 2.6rem; }
-  .file-name { font-size: 1.1rem; font-family: ui-monospace, monospace; color: #0f5682; }
-  .os-app { font-size: 0.9rem; font-weight: 700; color: #334155; }
+  .file-name { font-size: 1.1rem; font-family: var(--sl-font-mono, ui-monospace, monospace); color: var(--diag-accent); }
+  .os-app { font-size: 0.9rem; font-weight: 700; color: var(--diag-text); }
   .os-res {
     padding: 8px 12px;
     border-radius: 8px;
     font-size: 0.85rem;
     font-weight: 700;
   }
-  .os-res.ok { background: #dcfce7; color: #166534; }
-  .os-res.err { background: #fee2e2; color: #991b1b; }
-  .disk-view h5 { margin: 0; font-size: 0.92rem; color: #0f5682; }
+  .os-res.ok { background: var(--diag-accent-soft); color: var(--diag-accent); }
+  .os-res.err { background: var(--diag-rose-soft); color: var(--diag-rose); }
+  .disk-view h5 { margin: 0; font-size: 0.92rem; color: var(--diag-accent); }
   .raw-txt, .raw-bin {
-    background: #0f172a;
-    color: #38bdf8;
+    background: var(--paper-code-bg);
+    color: var(--paper-code-text);
+    border: 1px solid var(--diag-border);
     padding: 6px 10px;
     border-radius: 6px;
     font-size: 0.82rem;
+    font-family: var(--sl-font-mono);
     width: 100%;
     box-sizing: border-box;
   }
-  .disk-note { margin: 4px 0 0 0; font-size: 0.84rem; color: #475569; }
+  .disk-note { margin: 4px 0 0 0; font-size: 0.84rem; color: var(--diag-muted); }
 </style>
 
 <script is:inline define:vars={{ id }}>
