@@ -46,7 +46,7 @@ Questo meccanismo rende Internet straordinariamente **efficiente** (nessun cavo 
 #### 3. Protocolli e Modello a Strati (Cenni a TCP/IP)
 Perché due computer di marche e sistemi operativi diversi (es. un iPhone e un server Linux) riescano a capirsi senza ambiguità, devono rispettare un **Protocollo di Comunicazione**: un insieme rigoroso di regole che stabiliscono il formato dei pacchetti, l'ordine dei messaggi e come gestire eventuali errori di trasmissione.
 
-Esattamente come il Sistema Operativo usa l'astrazione "a cipolla" (`1.6`), anche le reti suddividono la comunicazione in **strati (livelli)** indipendenti. Il modello reale su cui gira Internet è il **Modello TCP/IP** (4 livelli):
+Esattamente come il Sistema Operativo usa l'astrazione "a cipolla" (`1.10`), anche le reti suddividono la comunicazione in **strati (livelli)** indipendenti. Il modello reale su cui gira Internet è il **Modello TCP/IP** (4 livelli):
 
 1.  **Livello Applicazione:** I protocolli vicini all'utente e ai programmi (es. `HTTP/HTTPS` per il Web, `SMTP/IMAP` per le email, `DNS` per i nomi).
 2.  **Livello Trasporto (`TCP` / `UDP`):** Divide i dati in segmenti/pacchetti e garantisce che arrivino integri e nell'ordine giusto (`TCP`, affidabile — usato per web ed email) oppure privilegia la massima velocità senza attendere ritrasmissioni (`UDP` — usato per videochiamate live e giochi online).

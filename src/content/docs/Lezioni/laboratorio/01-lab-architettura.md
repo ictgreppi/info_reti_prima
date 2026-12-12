@@ -15,7 +15,7 @@ In questo modulo abbandoneremo i concetti teorici ed entreremo direttamente nel 
 
 #### Missione 1: Gli Esploratori del File System (La Linea di Comando - CLI)
 *   **Obiettivo:** Comprendere la differenza tra GUI e CLI, imparando a navigare nell'albero del File System senza usare il mouse.
-*   **Collegamento Teorico:** Modulo 1.6 (Interfacce e Astrazione).
+*   **Collegamento Teorico:** Modulo 1.10 (Interfacce e Astrazione).
 *   **Strumento:** Prompt dei comandi (Windows).
 
 **Istruzioni Passo-Passo:**
@@ -36,7 +36,7 @@ In questo modulo abbandoneremo i concetti teorici ed entreremo direttamente nel 
 
 #### Missione 2: I "Vigili Urbani" della RAM (Task Manager e Processi)
 *   **Obiettivo:** Osservare la differenza tra un programma (inattivo su disco) e un processo (attivo in RAM), comprendendo il ruolo dello Scheduler.
-*   **Collegamento Teorico:** Modulo 1.6 (Processi, RAM, CPU e Multitasking).
+*   **Collegamento Teorico:** Modulo 1.10 (Processi, RAM, CPU e Multitasking).
 *   **Strumento:** Gestione Attività (Task Manager) di Windows.
 
 **Istruzioni Passo-Passo:**
@@ -131,7 +131,7 @@ In questo modulo abbandoneremo i concetti teorici ed entreremo direttamente nel 
 
 #### Missione 6: Il Mistero delle Estensioni (Come l'OS Legge i File)
 *   **Obiettivo:** Capire che l'estensione di un file è solo un'etichetta di astrazione per il Sistema Operativo e che il vero contenuto di un file è determinato dalla sua codifica interna.
-*   **Collegamento Teorico:** Modulo 1.6 (Astrazione, File System).
+*   **Collegamento Teorico:** Moduli 1.10 e 1.12 (Astrazione, File System ed Estensioni).
 *   **Strumento:** File System di Windows, Blocco Note.
 
 **Istruzioni Passo-Passo:**

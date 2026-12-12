@@ -14,7 +14,7 @@ Qui sotto trovate **18 tracce graduate in 4 livelli crescenti**, ciascuna proget
 ### Livello 1: Input, Casting e Operatori (Moduli 3.1 - 3.2)
 
 1. **Convertitore di Valuta:** Chiedi all'utente un importo in Euro (`float`) e convertilo in Dollari (tasso `1.08`) e Sterline (tasso `0.85`), stampando i risultati con due cifre decimali tramite f-string (`:.2f`).
-2. **Calcolo Peso Immagine RGB:** Riprendendo la lezione `1.9`, chiedi larghezza e altezza in pixel (`int`) di una foto non compressa a 24 bit (`3 Byte` per pixel) e stampa il peso totale in **Byte**, **KB** (dividendo per `1000`) e **MB** (`1_000_000`).
+2. **Calcolo Peso Immagine RGB:** Riprendendo la lezione `1.7`, chiedi larghezza e altezza in pixel (`int`) di una foto non compressa a 24 bit (`3 Byte` per pixel) e stampa il peso totale in **Byte**, **KB** (dividendo per `1000`) e **MB** (`1_000_000`).
 3. **Tempo di Download:** Riprendendo la lezione `4.1`, leggi la dimensione di un file in `MB` e la velocità della linea in `Mbps`. Converti la banda in `MB/s` (dividendo per `8`) e calcola quanti secondi occorrono teoricamente al minimo per scaricarlo.
 4. **Scomposizione del Resto:** Chiedi un importo intero in Euro (es. `137`) e calcola il numero minimo di banconote da `50 €`, `20 €`, `10 €`, `5 €` e monete da `1 €` usando `//` e `%`.
 

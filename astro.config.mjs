@@ -4,7 +4,7 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://ProfPrivi.github.io',
+    site: 'https://ictgreppi.github.io',
     base: '/info_reti_prima', // (ricorda lo slash iniziale!)
     integrations: [
         starlight({

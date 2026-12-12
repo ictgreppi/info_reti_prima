@@ -1,164 +1,192 @@
 ---
-title: 1.9 Peso dell'Informazione e Compressione (Lossless vs Lossy)
-description: Calcolo teorico della dimensione di file testuali, immagini raster e audio non compressi; principi della compressione senza perdita (Lossless) e con perdita (Lossy).
+title: 1.9 La Comunicazione Uomo-Macchina e il Codice Macchina
+description: La Comunicazione Uomo-Macchina e il Codice Macchina
 ---
 
 ### Introduzione
 
-Nelle lezioni `1.3` e `1.4` abbiamo scoperto come il computer digitalizza il mondo reale: i testi diventano codici ASCII o Unicode, le fotografie diventano griglie di pixel RGB, e il suono viene fotografato decine di migliaia di volte al secondo tramite campionamento e quantizzazione.
+Nella lezione `1.1` abbiamo visto come Alan Turing abbia immaginato una macchina capace di eseguire istruzioni, e nella lezione `1.8` abbiamo osservato la CPU prelevare ed eseguire istruzioni dalla memoria RAM. Ma sorge ora un problema fondamentale: **come facciamo noi esseri umani a parlare con questa macchina?** Quando comunichiamo con un nostro simile, diamo per scontate moltissime cose. Se diciamo *"Prendi la sedia"*, l'interlocutore comprende all'istante quale sedia prendere basandosi sul contesto, sulla direzione del nostro sguardo o sulla situazione della stanza. Con un calcolatore questo processo intuitivo è impossibile. I computer non possiedono intuito, non provano emozioni, non hanno esperienza del mondo reale e, soprattutto, operano in modo rigorosamente letterale: eseguono *esattamente* ciò che viene ordinato loro di fare, non ciò che *intendevamo* comunicare. 
 
-Sorge però subito una domanda concretissima: **quanto spazio occupano tutti questi bit?** Se proviamo a calcolare il peso reale di una fotografia o di un minuto di musica non compressi, scopriamo numeri enormi. Senza un trucco matematico per "restringere" i dati, sullo smartphone entrerebbero pochissime foto e guardare un video in streaming su Internet sarebbe impossibile.
-
-In questa lezione impareremo prima a **calcolare teoricamente il peso** di un'informazione digitale grezza, e poi esploreremo la scienza della **Compressione dei Dati**, distinguendo le due grandi filosofie che governano tutti i formati moderni: **Lossless** (senza perdita) e **Lossy** (con perdita).
+Per interagire efficacemente con l'elaboratore, occorre comprendere le basi della teoria della comunicazione e il motivo per cui l'hardware richieda un linguaggio formalizzato all'estremo: il **Codice Macchina**.
 
 ---
 
 ### Sviluppo dell'Argomento
 
-#### 1. Quanto Pesa l'Informazione Non Compressa?
-Conoscendo le regole di codifica della lezione `1.4`, possiamo calcolare alla lavagna la dimensione teorica di qualsiasi file "grezzo" (non compresso):
+#### 1. Lo Schema Fondamentale della Comunicazione
+Per analizzare l'interazione tra essere umano e macchina, è utile ricorrere allo schema formale elaborato negli anni '40 dai matematici Claude Shannon e Warren Weaver. Ogni processo di trasmissione dell'informazione coinvolge sei componenti essenziali:
 
-##### A. Il Peso di un Testo
-In codifica ASCII estesa (1 Byte per carattere), un testo di `10.000` caratteri pesa esattamente `10.000 Byte` (circa `10 KB`). Il testo puro è estremamente leggero: l'intera Divina Commedia (circa 550.000 caratteri) occupa poco più di mezzo Megabyte!
+1. **Mittente (Encoder):** L'entità che genera l'informazione originaria e la codifica sotto forma di messaggio.
+2. **Destinatario (Decoder):** L'entità che riceve il segnale e lo decodifica per estrarne il significato.
+3. **Messaggio:** Il contenuto informativo concreto che si intende trasmettere.
+4. **Canale:** Il mezzo fisico attraverso cui viaggia il messaggio (es. l'aria per le onde sonore, un cavo in rame, una fibra ottica o le onde elettromagnetiche).
+5. **Codice (o Protocollo):** L'insieme di convenzioni e simboli condivisi sia dal mittente sia dal destinatario per interpretare i segnali (es. la lingua italiana, l'alfabeto Morse, la codifica binaria).
+6. **Rumore (Interferenza):** Qualsiasi disturbo di natura fisica o logica che degrada o altera il messaggio lungo il canale (es. il frastuono ambientale, un'interferenza termica o una fluttuazione di tensione elettrica).
 
-##### B. Il Peso di un'Immagine Bitmap (RGB)
-La formula teorica è:
-> **Peso (in Byte) = Larghezza (pixel) × Altezza (pixel) × Byte per pixel**
+> **Esempio pratico:** Se uno studente (Mittente) pronuncia la parola "Presente" (Messaggio) rivolgendosi al docente (Destinatario) attraverso l'aria dell'aula scolastica (Canale), la comunicazione ha successo solo se entrambi condividono la lingua italiana (Codice) e se il rumore di fondo non copre la voce impedendone la corretta ricezione.
 
-Ricordando che un'immagine a colori RGB usa `3 Byte` per ogni pixel (1 Byte per il Rosso, 1 per il Verde, 1 per il Blu — ovvero 24 bit, *True Color*):
-*   Una foto Full HD (`1920 × 1080` pixel) contiene `2.073.600` pixel.
-*   Moltiplicando per `3 Byte`: `2.073.600 × 3 = 6.220.800 Byte` ≈ **6,2 MB** (o ~`5,93 MiB`) per una **singola** immagine non compressa!
-*   E un video a 30 fotogrammi al secondo? `6,2 MB × 30 = 186 MB` per **ogni singolo secondo** di filmato (oltre 11 GB al minuto!).
+#### 2. Il Linguaggio Naturale e la Trappola dell'Ambiguità
+Gli esseri umani comunicano per mezzo dei **linguaggi naturali** (italiano, inglese, spagnolo, ecc.). Tali idiomi si sono evoluti nel corso dei secoli per massimizzare l'espressività all'interno di una comunità di individui che condividono contesti culturali e percettivi. Pur essendo flessibili e ricchi di sfumature, i linguaggi naturali manifestano un limite insormontabile per i sistemi di elaborazione automatica: l'**ambiguità semantica e sintattica**.
 
-##### C. Il Peso di un Audio Non Compresso (Qualità CD)
-La formula teorica per un segnale audio digitale è:
-> **Peso (in bit) = Frequenza di campionamento (Hz) × Risoluzione (bit per campione) × Canali × Durata (secondi)**
+> **Esempio di ambiguità linguistica:** Si consideri la frase:
+> *"La vecchia porta la sbarra"*
+> Indica una donna anziana che sta trasportando una sbarra metallica, oppure un'antica porta in legno che ostruisce un passaggio?
+> 
+> Un analogo esempio in ambito informatico: *"Sposta il mouse sul tavolo"*. Significa muovere il puntatore grafico al di sopra dell'immagine di un tavolo visualizzata sullo schermo, oppure afferrare fisicamente la periferica hardware per poggiarla sulla scrivania?
 
-Per un CD Audio standard (`44.100 Hz`, `16 bit` per campione, `2` canali stereo):
-*   In 1 secondo: `44.100 × 16 × 2 = 1.411.200 bit/s` ≈ `176.400 Byte/s` (~`176 KB/s`).
-*   In una canzone di 3 minuti (`180` secondi): `176.400 × 180 ≈ 31,7 MB`!
+Un essere umano dissipa il dubbio istantaneamente osservando la situazione circostante. Un calcolatore elettronico, privo di senso comune, entrerebbe in uno stato di stallo logico: l'ambiguità è incompatibile con il funzionamento dell'hardware.
 
-È evidente perché l'informatica moderna non potrebbe esistere senza algoritmi capaci di ridurre drasticamente questi volumi di dati.
+#### 3. Il Codice Macchina: Il linguaggio dell'hardware
+A causa della struttura dei propri circuiti elettronici, il calcolatore necessita di un **linguaggio formale**, caratterizzato da regole sintattiche rigide, matematiche e prive di eccezioni o interpretazioni alternative.
 
-#### 2. Che Cos'è la Compressione dei Dati?
-La **Compressione** è il processo matematico e algoritmico che consente di rappresentare la stessa informazione (o un'informazione percettivamente equivalente) utilizzando un **numero inferiore di bit**, eliminando le **ridondanze** (ripetizioni inutili) o i dettagli superflui.
+Questo linguaggio di base prende il nome di **Codice Macchina** (*Machine Code*). Si tratta dell'unico linguaggio che l'unità centrale di elaborazione (la CPU) è strutturalmente progettata per eseguire in modo nativo. In codice macchina non esistono sinonimi: ogni singola stringa binaria corrisponde a una precisa commutazione di stati elettrici all'interno delle porte logiche.
 
-Per misurare l'efficacia di una compressione si definisce il **Rapporto di Compressione** (rapporto tra dimensione originale e dimensione compressa): se un file da `10 MB` diventa `2 MB`, abbiamo ottenuto una compressione di `5:1` (riduzione dell'80%).
+**Il divario tra programmatore e processore:**
+Si consideri una semplice addizione aritmetica: *"Somma il numero 3 al numero 2"*.
 
-Esistono due famiglie radicalmente diverse di algoritmi di compressione: **Lossless** e **Lossy**.
+* **In un linguaggio ad alto livello (Python):** `risultato = 3 + 2`
+* **In Codice Macchina:** La CPU riceve sequenze di cifre binarie (bit) strutturate in codice operativo (*OpCode*) e argomenti (*Operandi*):
+  * `10000011` *(Istruzione di configurazione interna per l'addizione aritmetica)*
+  * `00000011` *(Caricamento del valore 3 nel registro della CPU)*
+  * `00000010` *(Caricamento del valore 2 ed esecuzione del calcolo)*
 
-#### 3. Compressione Lossless (Senza Perdita di Informazione)
-La compressione **Lossless** (*letteralmente "senza perdita"*) è **completamente reversibile**: quando decomprimiamo il file, recuperiamo bit per bit l'esatta copia identica del file originale, senza perdere nemmeno una virgola.
+Se per i registri in silicio questa sequenza costituisce l'unico comando intelligibile, per un programmatore umano scrivere interi applicativi complessi digitando milioni di zero e uno risulterebbe un'attività impraticabile e ingestibile.
 
-*   **Quando è obbligatoria?** Sempre quando anche un solo bit modificato distruggerebbe il file: **testi, documenti di lavoro, codice sorgente, programmi eseguibili (`.exe`), fogli di calcolo, archivi sanitari o bancari**. Non potete permettervi che un algoritmo "approssimi" il saldo del vostro conto o una riga di codice!
-*   **Formati tipici:** `.zip`, `.rar`, `.7z`, `.png` (immagini), `.flac` (audio ad alta fedeltà).
+#### 4. La Scelta del Binario: Perché proprio 0 e 1?
+La ragione per cui i calcolatori moderni si basano sull'algebra binaria (cifre 0 e 1) è strettamente legata alle proprietà fisiche dei semiconduttori. All'interno dei microprocessori operano miliardi di transistor che fungono da micro-interruttori elettronici.
 
-##### Come funziona? Due idee intuitive alla lavagna
-1.  **Run-Length Encoding (RLE — Codifica a lunghezze di corsa):** Sostituisce lunghe sequenze dello stesso simbolo ripetuto con la coppia `(quantità, simbolo)`.
-    *   *Esempio:* La riga di pixel di un cielo azzurro `AAAAAAAAAABBBBBCCCCCCCC` (23 caratteri) diventa `10A5B8C` (7 caratteri). Alla decompressione si ricostruisce fedelmente l'originale! È efficacissima su disegni tecnici, icone o schermate con ampie zone di colore uniforme.
-2.  **Codifica a Dizionario e di Huffman (principio di ZIP):** Assegna codici binari **più corti** ai simboli o alle parole che compaiono molto spesso (come la lettera `e` o la parola `che` in italiano) e codici **più lunghi** ai simboli rari (come `z` o `k`), esattamente come fa il Codice Morse (dove la `E` è un solo punto `.`!).
+Se si fosse adottata una rappresentazione basata sulla numerazione decimale (cifre da 0 a 9), i progettisti avrebbero dovuto ripartire il segnale di alimentazione in dieci intervalli distinti di tensione elettrica (Volt). Ipotizzando una scala convenzionale, un valore di 5 Volt avrebbe rappresentato il numero 5, mentre 4 Volt avrebbero indicato il 4. Tuttavia, nei circuiti integrati reali, fattori quali la dissipazione termica, l'invecchiamento dei componenti e le interferenze elettromagnetiche (il "rumore") causano fluttuazioni continue di tensione. Un segnale generato a 5 Volt potrebbe giungere a destinazione con un valore degradato di 4,5 Volt, inducendo il sistema in errore nell'identificare se si tratti di un 4 o di un 5.
 
-#### 4. Compressione Lossy (Con Perdita di Informazione)
-La compressione **Lossy** (*"con perdita"*) è **irreversibile**: scarta definitivamente una parte delle informazioni originali per ottenere file molto più piccoli (spesso ridotti dell'80%–95%). Una volta salvato in formato lossy, i bit eliminati non possono più essere recuperati.
+Per prevenire ambiguità fisiche e malfunzionamenti catastrofici, l'architettura digitale definisce **due soli stati discreti** nettamente separati da un ampio intervallo di tolleranza:
+* **Livello logico 0:** Fascia di tensione bassa (es. compresa tra 0 e 1,5 Volt).
+* **Livello logico 1:** Fascia di tensione alta (es. compresa tra 3,5 e 5 Volt).
 
-*   **Come fa a funzionare senza rovinare tutto?** Sfrutta i **limiti biologici della percezione umana** (modelli *psicoacustici* e *psicovisivi*):
-    *   **Nell'Audio (MP3, AAC):** L'orecchio umano non percepisce frequenze oltre una certa soglia né suoni debolissimi coperti contemporaneamente da un suono molto più forte (effetto di *mascheramento*). L'algoritmo MP3 elimina semplicemente quei suoni che il nostro cervello non sentirebbe comunque, portando la canzone da `31 MB` a circa `3 MB`.
-    *   **Nelle Immagini (JPEG, WebP):** L'occhio umano è molto sensibile alle variazioni di luminosità (chiaro/scuro), ma molto meno sensibile alle sfumature microscopiche di colore tra pixel vicini. L'algoritmo JPEG semplifica queste micro-sfumature riducendo una foto da `6 MB` a `300 KB` con una perdita quasi invisibile a occhio nudo.
-    *   **Nei Video (MP4 / H.264):** Oltre a comprimere ogni singolo fotogramma, non risalva l'intera immagine 30 volte al secondo: memorizza un fotogramma completo (*keyframe*) e per i fotogrammi successivi salva **solo ciò che si è mosso** rispetto all'istante precedente (lo sfondo fermo non viene ripetuto!).
+L'intervallo compreso tra 1,5 Volt e 3,5 Volt è qualificato come "zona d'ombra" o transitoria: nessun segnale stabilizzato può permanere in tale fascia. In questo modo, anche qualora un segnale logico alto a 5 Volt subisse una consistente caduta di potenziale scendendo a 3,8 Volt, il circuito continuerebbe a decodificarlo come "1" logico in modo deterministico.
 
-##### Tabella di Confronto: Lossless vs Lossy
+#### 5. I Linguaggi di Programmazione: Alto Livello vs Basso Livello
+Per colmare il divario tra la logica umana e i requisiti dell'hardware sono stati concepiti i **linguaggi di programmazione**, strumenti formali caratterizzati da diversi **livelli di astrazione** rispetto ai circuiti fisici del calcolatore.
 
-| Caratteristica | Compressione Lossless | Compressione Lossy |
+Per comprendere chiaramente tale principio, confrontiamo l'approccio risolutivo adottato per il medesimo problema – **trovare il valore massimo all'interno di una sequenza di numeri** – mediante un linguaggio ad alto livello (Python) e uno a basso livello (Assembly Z80).
+
+##### A. Linguaggio ad Alto Livello: Python
+I linguaggi ad alto livello sono progettati per privilegiare l'espressività umana, l'aderenza alla logica algebrica e la rapidità di implementazione dello sviluppatore.
+
+* **Astrazione totale:** Il programmatore non deve conoscere la collocazione fisica dei dati nella memoria RAM né la configurazione interna della CPU.
+* **Sintassi orientata all'utente:** Impiega parole chiave derivate dalla lingua inglese (`if`, `for`, `print`) strutturate in costrutti leggibili e compatti.
+* **Gestione trasparente della memoria:** L'allocazione e la deallocazione dei blocchi di RAM avvengono automaticamente tramite sottosistemi dedicati (*Garbage Collector*).
+* **Portabilità multipiattaforma:** Lo stesso listato può essere eseguito senza modifiche su architetture eterogenee (processori x86, ARM, dispositivi mobili o server).
+
+```python
+numeri = [5, 12, 3, 8]
+massimo = numeri[0]
+
+for n in numeri:
+    if n > massimo:
+        massimo = n
+
+print(massimo)
+```
+
+In sole sette righe, il codice dichiara la struttura dei dati, esegue l'iterazione e applica la selezione condizionale senza mai fare riferimento a indirizzi di memoria fisici o registri elettronici.
+
+##### B. Linguaggio a Basso Livello: Assembly Z80
+I linguaggi a basso livello sacrificano la semplicità di lettura per garantire al programmatore il pieno controllo microscopico sull'hardware e l'ottimizzazione assoluta delle prestazioni.
+
+* **Astrazione assente:** Il programmatore dialoga direttamente con gli elementi architetturali del microprocessore (registri accumulatori, puntatori, registri contatori e flag logici).
+* **Corrispondenza quasi unitaria:** Ogni riga di codice Assembly descrive pressoché una singola operazione atomica del chip.
+* **Mappatura esplicita della RAM:** È compito del programmatore indicare gli indirizzi fisici di memoria in formato esadecimale in cui leggere o scrivere i byte.
+* **Stretta dipendenza hardware:** Un listato redatto per lo storico processore Zilog Z80 non possiede alcuna compatibilità con l'architettura di un processore moderno Intel Core o ARM.
+
+```txt
+; HL = Indirizzo di inizio della lista in RAM | B = Numero totale di elementi
+        LD A, (HL)      ; Carica il primo valore dalla RAM nel registro accumulatore A
+        DEC B           ; Decrementa il contatore degli elementi rimanenti nel registro B
+        JR Z, FINE      ; Se la lista conteneva un solo elemento, salta direttamente alla fine
+
+LOOP:   INC HL          ; Sposta il puntatore hardware all'indirizzo RAM del byte successivo
+        LD C, (HL)      ; Carica il nuovo numero nel registro ausiliario C
+        CP C            ; Compara il registro A con C (tramite sottrazione interna A - C)
+        JR NC, PROSSIMO ; Se il valore in A è maggiore o uguale a C, non aggiornare
+        LD A, C         ; Se C è maggiore di A, trasferisci il valore di C nel registro A
+
+PROSSIMO:
+        DJNZ LOOP       ; Decrementa B: se il conteggio non è zero, esegui un nuovo ciclo
+
+FINE:   LD ($C000), A   ; Salva il valore massimo memorizzato in A all'indirizzo fisico 0xC000
+        RET             ; Restituisce il controllo al programma chiamante
+```
+
+Come si osserva, per eseguire la medesima selezione logica del valore massimo, il programmatore Assembly deve governare manualmente i trasferimenti di byte, i flag algebrici di riporto (*Carry*) e gli indirizzi fisici della RAM.
+
+##### C. Quadro Comparativo Sinottico
+
+| Parametro | Alto Livello (es. Python) | Basso Livello (es. Assembly Z80) |
 | :--- | :--- | :--- |
-| **Perdita di dati** | **Nessuna** (ricostruzione identica al 100%) | **Presente e irreversibile** |
-| **Riduzione del peso** | Moderata (in genere 20% – 60%) | Molto elevata (fino al 90% – 95%) |
-| **Principio teorico** | Eliminazione delle ridondanze matematiche | Eliminazione dei dettagli poco percepibili dai sensi umani |
-| **Dati adatti** | Testi, programmi, archivi, loghi, radiografie | Fotografie, musica in streaming, video |
-| **Formati comuni** | `.zip`, `.png`, `.flac` | `.jpg` (JPEG), `.mp3`, `.mp4` |
+| **Punto di contatto** | Vicino all'utente e alla logica del problema | Vicino ai registri fisici e ai bus del silicio |
+| **Leggibilità del sorgente** | **Elevata:** leggibile e immediatamente intuibile | **Bassa:** vincolata alla comprensione tecnica del chip |
+| **Tempi di sviluppo** | **Rapidi:** alta densità di significato per riga di codice | **Prolungati:** decine di istruzioni per elaborazioni elementari |
+| **Gestione della memoria** | Completamente automatizzata dal motore di runtime | Manuale, indirizzata cella per cella dal programmatore |
+| **Efficienza esecutiva** | Minore, a causa dell'overhead dello strato software | Massima, poiché convertito direttamente in binario |
+| **Portabilità del software** | Indipendente dalla CPU sottostante | Limitata alla specifica architettura hardware target |
 
-#### 5. Storia della Compressione in Rete: Dai Modem 56k a Napster, Kazaa e lo Streaming
-La straordinaria diffusione della compressione *lossy* audio e video non è nata per caso nei laboratori universitari, ma ha ricevuto una spinta decisiva a cavallo tra gli anni '90 e i primi anni 2000, durante l'avvento dell'Internet domestico e delle prime piattaforme di scambio file **Peer-to-Peer (P2P)** (che approfondiremo nella lezione `4.2`).
+##### Ambiti di Applicazione
+* **L'Alto Livello** domina lo sviluppo applicativo contemporaneo: algoritmi di intelligenza artificiale, piattaforme web, data engineering, applicazioni gestionali e mobile, contesti nei quali la manutenibilità e i tempi di sviluppo prevalgono sull'economia del singolo byte.
+* **Il Basso Livello** (e linguaggi vicini alla macchina come il C) risulta insostituibile nella stesura di kernel per sistemi operativi, firmware industriali per sistemi embedded (elettrodomestici, centraline automobilistiche), driver di periferica e software a bassissima latenza.
 
-Alla fine degli anni '90 le connessioni casalinghe avvenivano tramite **modem analogici `56 kbps`** (linea telefonica fissa occupata durante la navigazione), con una velocità reale di scaricamento intorno ai **`5 KB/s`**:
-*   Scaricare una singola canzone da CD non compressa (`31,7 MB`) richiedeva **quasi 1 ora e 45 minuti** — del tutto impraticabile!
-*   Grazie alla compressione *lossy* **MP3** (codificata tipicamente a `128 kbps`, rapporto circa `10:1`), la stessa canzone scendeva a **`3 – 4 MB`**: diventava scaricabile in circa **10 minuti**.
+#### 6. Gli Strumenti di Traduzione: Compilatori e Interpreti
+Dato che il microprocessore comprende unicamente il Codice Macchina, qualsiasi sorgente redatto in linguaggi ad alto o basso livello deve subire un'elaborazione prima di poter essere eseguito. La trasformazione viene operata da due famiglie principali di software:
 
-Nel **1999** questa combinazione diede vita a **Napster**, la prima grande piattaforma P2P musicale di massa. Osservando l'interfaccia storica di Napster qui sotto, si ritrovano esattamente tutti i parametri tecnici studiati in questo modulo: la frequenza di campionamento di Nyquist (`44100 Hz`), il **bitrate** compresso (`128 kbps`), la dimensione ridotta (`~3,6 MB`) e persino la colonna della velocità di connessione (`56K Modem`).
-
-<figure style="text-align: center;">
-  <img src="/info_reti_prima/immagini/napster_search.jpg" alt="Interfaccia di ricerca di Napster v2.0 BETA 5 con bitrate 128 kbps, frequenza 44100 Hz e colonna 56K Modem" style="max-width: 680px; width: 100%; border-radius: 8px; border: 1px solid var(--sl-color-gray-5);" />
-  <figcaption><em>Figura 1: Interfaccia di ricerca di Napster (1999–2000). Si notino i parametri tecnici in bella vista: 44100 Hz, bitrate 128 kb/s, file da ~3,6 MB e connessioni 56K Modem.</em></figcaption>
-</figure>
-
-Dopo la chiusura giudiziaria di Napster nel 2001 (che usava un server centrale per indicizzare i brani), la scena si spostò su reti P2P **decentralizzate** come **Kazaa** ed **eMule**. In quegli stessi anni l'arrivo delle prime linee ADSL spinse un secondo grande salto nella compressione, questa volta sul **video**: grazie a codec *lossy* come **DivX** e **XviD** (antenati diretti dei moderni **MP4 / H.264**), un intero film da un DVD (`4,7 GB`) veniva compresso fino a **`700 MB`** — la dimensione esatta di un singolo **CD-R** masterizzabile!
-
-<figure style="text-align: center;">
-  <img src="/info_reti_prima/immagini/kazaa_interface.jpg" alt="Interfaccia di Kazaa Media Desktop con oltre 3 milioni di utenti online sulla rete P2P" style="max-width: 680px; width: 100%; border-radius: 8px; border: 1px solid var(--sl-color-gray-5);" />
-  <figcaption><em>Figura 2: Interfaccia di Kazaa Media Desktop nei primi anni 2000. Nella barra inferiore si leggono oltre 3 milioni di utenti online che condividono più di 576 milioni di file compressi.</em></figcaption>
-</figure>
-
-:::note[Tecnologia, Pirateria e Nascita dello Streaming Legale]
-È fondamentale distinguere la **tecnologia** (che è neutra: gli algoritmi di compressione MP3/MP4 e l'architettura P2P sono strumenti ingegneristici legittimi) dal suo **uso illecito**: condividere musica e film protetti da copyright senza autorizzazione era ed è **pirateria informatica** (approfondita nella lezione `1.11` sulle licenze). Quello shock tecnologico, però, costrinse l'intera industria musicale e cinematografica a trasformarsi, dando origine prima ai negozi digitali legali (come *iTunes*) e poi ai moderni servizi di **streaming** (*Spotify*, *Netflix*, *YouTube*), che oggi usano l'evoluzione diretta di quegli stessi algoritmi di compressione *lossy*.
-:::
-
-:::tip[Idea chiave]
-Scegli **Lossless** quando ogni singolo bit è insostituibile (testi, codice, programmi, archivi); scegli **Lossy** quando conta il risparmio di spazio su contenuti multimediali destinati a occhi e orecchie umani (foto, musica, video).
-:::
-
-:::caution[Errore tipico in verifica]
-Una volta salvato un file in un formato **Lossy** (es. JPEG o MP3), riconvertirlo in un formato Lossless (es. PNG o WAV) **non ripristina la qualità persa**: i bit scartati non esistono più!
-:::
+1. **Il Compilatore (es. linguaggi C, C++):** Analizza l'intero programma sorgente in una fase preventiva, eseguendo controlli di coerenza sintattica e traducendolo globalmente in un modulo in codice macchina eseguibile autonomo (es. file con estensione `.exe`). Il processo è paragonabile alla traduzione completa e alla successiva stampa di un libro.
+2. **L'Interprete (es. linguaggio Python):** Non genera un file binario permanente, ma legge il listato riga dopo riga, ne decodifica il contenuto all'istante, lo fa eseguire alla CPU e prosegue con l'istruzione successiva. L'azione è del tutto assimilabile a quella di un interprete linguistico in simultanea.
 
 ---
 
-### Esercizi Carta e Penna
+:::tip[Idea chiave]
+La scelta del binario (`0` e `1`) non è un capriccio matematico: è una necessità **fisica** per rendere i circuiti elettronici immuni alle fluttuazioni di tensione e al rumore elettromagnetico.
+:::
+
+:::caution[Errore tipico in verifica]
+Non confondere **Assembly** con **Codice Macchina**: il codice macchina è fatto solo di `0` e `1`, mentre l'Assembly usa sigle mnemoniche leggibili (`LD`, `ADD`, `INC`) che vanno comunque tradotte in binario da un assemblatore.
+:::
+
+### Mettiti alla prova (Domande Flash)
 
 <details>
-  <summary><strong>Esercizio 1:</strong> Calcola il peso teorico (in Byte e in KB decimali) di un'immagine RGB non compressa di dimensioni <code>100 × 100</code> pixel.</summary>
-  <br />
-  <strong>Risultato: <code>30.000 Byte</code> (<code>30 KB</code>)</strong><br />
-  <em>Spiegazione:</em> <code>100 × 100 = 10.000</code> pixel. Ogni pixel RGB occupa <code>3 Byte</code> (24 bit). Quindi <code>10.000 × 3 = 30.000 Byte</code> = <code>30 KB</code>.
+  <summary><strong>1. Domanda rapida:</strong> Nel modello di Shannon-Weaver, cos'è il "Rumore"?</summary>
+  <p>Qualsiasi disturbo fisico o interferenza (es. rumore ambientale, sbalzo di tensione, disturbo elettromagnetico) che può degradare o alterare il messaggio lungo il canale.</p>
 </details>
 
 <details>
-  <summary><strong>Esercizio 2:</strong> Applica la compressione Lossless RLE alla sequenza <code>WWWWWWWWBBBBWWWWW</code>. Quanti caratteri risparmi?</summary>
-  <br />
-  <strong>Risultato: <code>8W4B5W</code> (da 17 a 6 caratteri: risparmiati 11 caratteri)</strong><br />
-  <em>Spiegazione:</em> Contiamo le ripetizioni consecutive: 8 lettere <code>W</code>, 4 lettere <code>B</code>, 5 lettere <code>W</code>.
+  <summary><strong>2. Vero o Falso:</strong> Un programma scritto in Assembly Z80 funziona senza modifiche su qualsiasi processore moderno.</summary>
+  <p><strong>Falso.</strong> I linguaggi a basso livello dipendono strettamente dall'architettura fisica della specifica CPU; la portabilità è un vantaggio tipico dei linguaggi ad alto livello.</p>
 </details>
 
 <details>
-  <summary><strong>Esercizio 3:</strong> Perché non ha alcun senso comprimere un file di codice Python (<code>.py</code>) con un algoritmo Lossy?</summary>
-  <br />
-  <strong>Risultato:</strong> Perché un algoritmo Lossy scarterebbe o altererebbe dei bit in modo irreversibile; nel codice sorgente anche un singolo carattere alterato provoca un errore di sintassi o un comportamento completamente sbagliato del programma. Per il codice serve rigorosamente compressione Lossless (es. <code>.zip</code>).
-</details>
-
-<details>
-  <summary><strong>Esercizio 4:</strong> Con un vecchio modem 56k da <code>5 KB/s</code> reali, quanti minuti servivano per scaricare un brano MP3 da <code>3.000 KB</code> (3 MB) rispetto allo stesso brano CD non compresso da <code>30.000 KB</code> (30 MB)?</summary>
-  <br />
-  <strong>Risultato: <code>10 minuti</code> per l'MP3 contro <code>100 minuti</code> (1 ora e 40 minuti) per il file non compresso.</strong><br />
-  <em>Spiegazione:</em> <code>3.000 / 5 = 600 secondi</code> (<code>10 minuti</code>); <code>30.000 / 5 = 6.000 secondi</code> (<code>100 minuti</code>). La compressione 10:1 rese concretamente possibile scaricare musica sulle prime linee Internet domestiche.
+  <summary><strong>3. Domanda rapida:</strong> Qual è la differenza operativa tra un Compilatore e un Interprete?</summary>
+  <p>Il compilatore traduce tutto il sorgente in anticipo producendo un eseguibile autonomo; l'interprete legge ed esegue il programma istruzione per istruzione in tempo reale.</p>
 </details>
 
 ---
 
 ### Sintesi
 
-*   **Dimensione dei File Grezzi:** Testi puri pesano pochissimo, mentre immagini bitmap RGB (`L × H × 3 Byte`), audio campionato e soprattutto video generano volumi di dati enormi.
-*   **Compressione:** Riduce i bit necessari a memorizzare o trasmettere un file, rendendo sostenibili l'archiviazione e lo streaming su Internet.
-*   **Lossless (Senza Perdita):** Reversibile al 100%, sfrutta ripetizioni e frequenze statistiche (es. RLE, Huffman/ZIP). Indispensabile per testi, programmi e dati sensibili.
-*   **Lossy (Con Perdita):** Irreversibile ma molto più aggressiva, elimina informazioni poco percepibili dall'occhio o dall'orecchio umano (es. JPEG, MP3, MP4).
-*   **Spinta Storica (Napster, Kazaa e Streaming):** Le connessioni lente di fine anni '90 (`56 kbps`) resero indispensabili codec *lossy* come MP3 e DivX sulle prime reti P2P, aprendo la strada (dopo la crisi della pirateria) agli attuali modelli di streaming legale.
+* **Modello Comunicativo:** Qualsiasi passaggio di informazione si fonda sull'interazione di Mittente, Destinatario, Messaggio, Canale e Codice, operanti in presenza di fattori di disturbo definiti Rumore.
+* **Linguaggio Naturale vs Formale:** I linguaggi umani sono intrinsecamente ricchi di ambiguità e dipendono dal contesto, risultando inadatti a pilotare un elaboratore; il calcolatore esige linguaggi formali deterministici.
+* **Motivazione del Sistema Binario:** L'uso di due stati logici (0 e 1) è imposto dall'esigenza circuitale di mappare l'informazione su due soli intervalli netti di potenziale elettrico, garantendo elevata immunità ai disturbi termici ed elettromagnetici.
+* **I Livelli di Astrazione:** I linguaggi ad alto livello garantiscono produttività, leggibilità e portabilità astraendo i vincoli dell'hardware; i linguaggi a basso livello offrono controllo millimetrico sulle risorse della macchina a fronte di una notevole complessità di scrittura.
+* **Software di Conversione:** La mediazione tra la scrittura dell'uomo e l'esecuzione della CPU è affidata a programmi traduttori: i compilatori (traduzione complessiva a monte in file eseguibile) e gli interpreti (decodifica ed esecuzione sequenziale riga per riga).
 
 ---
 
 ### Glossario
 
-*   **Ridondanza:** Presenza di dati ripetuti o prevedibili all'interno di un file che possono essere rappresentati in forma più compatta senza perdere informazione.
-*   **Rapporto di Compressione:** Misura dell'efficacia di un algoritmo, espressa come rapporto tra la dimensione del file originale e quella del file compresso.
-*   **Compressione Lossless:** Tecnica di compressione reversibile che consente, in fase di decompressione, di ricostruire esattamente tutti i bit originali.
-*   **Compressione Lossy:** Tecnica di compressione irreversibile che raggiunge elevate riduzioni di peso eliminando dettagli ritenuti poco rilevanti per la percezione umana.
-*   **RLE (*Run-Length Encoding*):** Semplice algoritmo lossless che sostituisce sequenze consecutive di simboli identici con il numero di ripetizioni seguito dal simbolo stesso.
-*   **Keyframe (Fotogramma Chiave):** Nella compressione video, fotogramma memorizzato per intero rispetto al quale i fotogrammi successivi registrano soltanto le variazioni di movimento.
-*   **Bitrate:** Quantità di bit utilizzati per rappresentare un secondo di audio o video compresso (es. `128 kbps` per un classico MP3): più è alto il bitrate, maggiore è la qualità ma anche il peso del file.
-*   **Codec (*Coder-Decoder*):** Algoritmo o software incaricato di comprimere (codificare) un flusso audio/video e di decomprimerlo (decodificarlo) durante la riproduzione (es. MP3, AAC, DivX, H.264).
+* **Linguaggio Naturale:** Sistema linguistico sviluppatosi spontaneamente nelle società umane per la comunicazione interpersonale, caratterizzato da ampiezza espressiva ma soggetto ad ambiguità di interpretazione.
+* **Linguaggio Formale:** Sistema simbolico rigoroso dotato di un lessico e di regole sintattiche univoche e non suscettibili di interpretazioni soggettive.
+* **Codice Macchina:** Linguaggio nativo della CPU composto unicamente da istruzioni binarie (sequenze di 0 e 1) direttamente elaborate dai circuiti elettronici.
+* **Livello Logico:** Rappresentazione astratta dei valori booleani (0 o 1) associata a definiti intervalli di tensione elettrica all'interno di un circuito digitale.
+* **Linguaggio ad Alto Livello:** Linguaggio di programmazione ad elevata astrazione logica che adotta una sintassi comprensibile all'essere umano, mascherando i dettagli fisici del calcolatore.
+* **Assembly:** Linguaggio di programmazione a basso livello che sostituisce i codici operativi binari con espressioni mnemoniche testuali, mantenendo una corrispondenza diretta con l'architettura dei registri della CPU.
+* **Registro della CPU:** Memoria interna al chip del processore caratterizzata da tempi di accesso istantanei, adibita a contenere i dati e gli indirizzi su cui l'unità operativa sta svolgendo calcoli immediati.
+* **Portabilità:** Caratteristica di un programma software di poter essere compilato ed eseguito su differenti architetture hardware e sistemi operativi senza rendere necessaria la riscrittura del codice.
+* **Compilatore:** Programma di traduzione che converte un intero codice sorgente in codice macchina binario eseguibile prima della sua effettiva esecuzione.
+* **Interprete:** Programma applicativo che legge, converte ed esegue in tempo reale le istruzioni del codice sorgente una per volta.

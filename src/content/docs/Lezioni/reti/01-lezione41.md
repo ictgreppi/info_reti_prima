@@ -7,7 +7,7 @@ description: Definizione di rete di calcolatori, classificazione geografica (PAN
 
 Nelle prime tre unità abbiamo studiato il computer come una macchina isolata: un processore che esegue istruzioni in codice binario, una memoria che conserva i dati, un sistema operativo che gestisce i processi e programmi capaci di risolvere problemi. Eppure oggi un computer scollegato dalla rete ci sembra quasi inutile: lavoriamo su piattaforme condivise, scambiamo messaggi in tempo reale, guardiamo video in streaming e salviamo documenti nel cloud.
 
-La rivoluzione contemporanea nasce quando i calcolatori imparano a **comunicare tra loro**. Riprendendo lo schema della comunicazione di Shannon-Weaver visto nella lezione `1.2` (Mittente, Destinatario, Messaggio, Canale, Codice e Rumore), in questa prima lezione dell'Unità 4 scopriremo che cos'è una **Rete di Comunicazione**, come si classificano le reti per estensione e forma geometrica (**Topologia**), su quali **mezzi fisici** viaggiano i bit e cosa significano davvero i numeri che leggiamo nelle offerte di connessione (**Banda** e **Latenza**).
+La rivoluzione contemporanea nasce quando i calcolatori imparano a **comunicare tra loro**. Riprendendo lo schema della comunicazione di Shannon-Weaver visto nella lezione `1.9` (Mittente, Destinatario, Messaggio, Canale, Codice e Rumore), in questa prima lezione dell'Unità 4 scopriremo che cos'è una **Rete di Comunicazione**, come si classificano le reti per estensione e forma geometrica (**Topologia**), su quali **mezzi fisici** viaggiano i bit e cosa significano davvero i numeri che leggiamo nelle offerte di connessione (**Banda** e **Latenza**).
 
 ---
 

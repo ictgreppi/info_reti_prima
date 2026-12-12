@@ -16,7 +16,7 @@ Prima di digitare la nostra prima riga di codice, è fondamentale porsi una doma
 ### Sviluppo dell'Argomento
 
 #### 1. Il Modello Esecutivo di Python: Compilazione vs Interpretazione
-Nel Modulo 1.2 abbiamo contrapposto i linguaggi puramente compilati (come il C o il C++) ai linguaggi interpretati.
+Nel Modulo 1.9 abbiamo contrapposto i linguaggi puramente compilati (come il C o il C++) ai linguaggi interpretati.
 *   Nei linguaggi **compilati**, un programma speciale (il compilatore) esamina l'intero file sorgente e genera direttamente un file eseguibile binario (codice macchina nativo) specifico per il microprocessore in uso. Il programma è velocissimo, ma non è portabile: un file `.exe` compilato per Windows su architettura Intel x86 non può funzionare su un computer Apple o su un server Linux senza essere interamente ricompilato.
 *   Nei linguaggi **interpretati puri**, un programma traduttore legge il testo sorgente riga per riga e lo converte al volo in operazioni per la CPU. Questo garantisce massima portabilità, ma rende l'esecuzione molto lenta, poiché il testo deve essere continuamente riletto e analizzato a ogni singolo giro di un ciclo.
 

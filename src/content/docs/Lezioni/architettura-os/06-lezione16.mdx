@@ -1,0 +1,201 @@
+---
+title: 1.6 Aritmetica Binaria, Numeri Negativi e Overflow
+description: Addizione binaria, collegamento con le porte logiche, rappresentazione dei numeri relativi (Modulo e Segno, Complemento a 2), Overflow e multipli decimali vs binari.
+---
+
+import SimulatoreBinario from '/src/components/SimulatoreBinario.astro';
+
+### Introduzione
+
+Nella lezione `1.4` abbiamo imparato a convertire i numeri interi positivi tra base decimale, binaria ed esadecimale. Tuttavia, un calcolatore non si limita a "tradurre" numeri positivi: deve saperci **fare i conti** (sommare, sottrarre) e deve poter rappresentare anche **numeri negativi** (pensate a una temperatura invernale di `-5 °C` o a un saldo bancario in rosso).
+
+Ma come fa una macchina che possiede soltanto i simboli `0` e `1` a scrivere un segno meno (`-`), se il trattino non esiste nel suo alfabeto? E cosa accade quando il risultato di un'addizione è troppo grande per entrare nel numero fisso di bit disponibili in un registro della CPU?
+
+In questa lezione scopriremo le regole dell'**aritmetica binaria**, il meccanismo ingegnoso del **Complemento a 2**, il fenomeno dell'**Overflow** e chiariremo una volta per tutte la differenza tra **Kilobyte (`KB`)** e **Kibibyte (`KiB`)**.
+
+---
+
+### Sviluppo dell'Argomento
+
+#### 1. L'Addizione Binaria e il Ponte con le Porte Logiche
+Sommare due numeri in base 2 funziona esattamente come la somma in colonna imparata alle elementari in base 10, con una sola differenza: invece di "riportare 1" quando raggiungiamo 10, **riportiamo 1 appena raggiungiamo 2** (che in binario si scrive `10`).
+
+Le quattro regole elementari bit a bit sono:
+*   `0 + 0 = 0` *(con riporto `0`)*
+*   `0 + 1 = 1` *(con riporto `0`)*
+*   `1 + 0 = 1` *(con riporto `0`)*
+*   `1 + 1 = 0` *(con **riporto `1`** alla colonna successiva!)*
+
+*Nota:* Se a una colonna arriva anche un riporto precedente e ci troviamo a fare `1 + 1 + 1`, il risultato è `1` con **riporto `1`** (perché `3` in binario si scrive `11`).
+
+**Esempio passo-passo (`5 + 3 = 8` su 4 bit):**
+```text
+  Riporti:    1 1 1 0
+               0 1 0 1   (5 in decimale)
+             + 0 0 1 1   (3 in decimale)
+             ---------
+             = 1 0 0 0   (8 in decimale)
+```
+
+##### Il Collegamento con la Lezione 1.5 (Il Semi-Sommatore)
+Osservate attentamente la tabella dell'addizione tra due bit `A` e `B`:
+*   Il bit della **Somma** vale `1` solo quando `A` e `B` sono diversi (`0+1` oppure `1+0`) → è esattamente una porta **XOR**!
+*   Il bit del **Riporto (Carry)** vale `1` solo quando entrambi i bit sono `1` (`1+1`) → è esattamente una porta **AND**!
+
+Unendo una porta `XOR` e una porta `AND` otteniamo il **Semi-Sommatore (*Half Adder*)**, il primo circuito aritmetico reale all'interno dell'ALU di ogni processore: è così che le porte logiche della lezione `1.5` diventano capaci di fare matematica.
+
+#### 2. Come Rappresentare i Numeri Negativi?
+In memoria non esiste il simbolo `-`: abbiamo solo bit `0` e `1`. Supponiamo di lavorare con registri a **8 bit** (1 Byte). Esistono due approcci storici per codificare i numeri relativi (con segno):
+
+##### A. Modulo e Segno (l'idea intuitiva, ma imperfetta)
+Il bit più a sinistra (**MSB**, *Most Significant Bit*) viene riservato al segno:
+*   `0` = numero positivo (`+`)
+*   `1` = numero negativo (`-`)
+I restanti 7 bit indicano il valore assoluto (modulo). Esempio su 8 bit: `+5` = `00000101`, `-5` = `10000101`.
+
+*Perché i computer NON usano Modulo e Segno per gli interi?* Per due difetti gravi:
+1.  **Doppio Zero:** Esistono due rappresentazioni diverse dello zero (`00000000` = `+0` e `10000000` = `-0`), che complicano i confronti.
+2.  **Circuiti complicati:** Sommando `+5` e `-5` in colonna con le normali regole binarie non si ottiene `0`, costringendo la CPU ad avere circuiti separati per addizioni e sottrazioni.
+
+##### B. Il Complemento a 2 (lo standard universale)
+Tutti i computer moderni rappresentano gli interi negativi in **Complemento a 2 (CA2)**.
+*   I numeri **positivi** (e lo `0`) iniziano con il bit di segno `0` e si scrivono normalmente in binario.
+*   Per trovare la rappresentazione di un numero **negativo** `-N` su un numero fisso di bit (es. 8 bit), si seguono due passaggi rapidissimi:
+    1.  **Inversione (Complemento a 1):** Si scrivono i bit del numero positivo `+N` e si invertono tutti gli `0` in `1` e tutti gli `1` in `0` (operazione `NOT`).
+    2.  **Aggiunta di 1:** Si somma `1` al risultato ottenuto.
+
+**Esempio pratico: rappresentare `-5` su 8 bit in Complemento a 2**
+1.  Scriviamo `+5` su 8 bit: `00000101`
+2.  Invertiamo tutti i bit (Complemento a 1): `11111010`
+3.  Sommiamo `1`: `11111010 + 1 = 11111011` → Questo è **`-5`** in CA2!
+
+*La magia del Complemento a 2:* Provate ora a sommare `+5` e `-5` usando una normalissima addizione binaria:
+```text
+    00000101  (+5)
+  + 11111011  (-5)
+  ----------
+  (1)00000000  --> scartando il 9° bit uscente, resta esattamente 00000000 (0)!
+```
+Grazie al Complemento a 2, **lo zero è unico** (`00000000`) e la CPU non ha nemmeno bisogno di un circuito separato per la sottrazione: per calcolare `A - B`, trasforma semplicemente `B` in `-B` e usa lo stesso sommatore per fare `A + (-B)`!
+
+**Intervallo di rappresentazione su `N` bit:**
+*   Senza segno (*unsigned*): da `0` a `2^N - 1` (su 8 bit: da `0` a `255` → **`256` valori**).
+*   Con segno in CA2 (*signed*): da `-2^(N-1)` a `+2^(N-1) - 1` (su 8 bit: da **`-128`** a **`+127`** → sempre **`256` valori**!).
+
+Attenzione a un fraintendimento molto comune: **usare il bit più significativo (MSB) per il segno NON riduce la quantità di numeri rappresentabili!** Con 8 bit le combinazioni possibili restano sempre `2^8 = 256`: la prima metà (`MSB = 0`, cioè `0 .. +127`) rimane esattamente al suo posto, mentre la seconda metà (`MSB = 1`, che senza segno valeva `128 .. 255`) viene semplicemente **spostata a sinistra** nell'arco dei numeri negativi (`-128 .. -1`).
+
+<figure class="schema-svg">
+  <svg viewBox="0 0 700 268" width="680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spostamento a barra dello spazio di rappresentazione su 8 bit da 0..255 a -128..+127">
+  <line x1="250" y1="26" x2="250" y2="216" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" />
+  <line x1="450" y1="26" x2="450" y2="216" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" />
+  <text x="450" y="19" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#0f5682">Senza segno (Unsigned): da 0 a 255 — Ampiezza: 256 valori (2⁸)</text>
+  <rect x="250" y="30" width="200" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="350" y="49" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#1e3a8a">0 .. 127 (MSB = 0)</text>
+  <text x="350" y="65" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#1e40af">128 combinazioni</text>
+  <rect x="450" y="30" width="200" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="550" y="49" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#92400e">128 .. 255 (MSB = 1)</text>
+  <text x="550" y="65" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#b45309">128 combinazioni</text>
+  <line x1="350" y1="74" x2="350" y2="146" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3" />
+  <polygon points="344,142 356,142 350,151" fill="#2563eb" />
+  <rect x="292" y="88" width="116" height="20" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="350" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">Resta invariata</text>
+  <path d="M 550 74 L 550 126 L 150 126 L 150 146" fill="none" stroke="#ea580c" stroke-width="2.5" />
+  <polygon points="144,142 156,142 150,151" fill="#ea580c" />
+  <rect x="216" y="115" width="268" height="22" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <text x="350" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#9a3412">Metà MSB = 1 traslata nei negativi (-256)</text>
+  <rect x="50" y="152" width="200" height="44" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+  <text x="150" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#9a3412">-128 .. -1 (MSB = 1)</text>
+  <text x="150" y="187" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#c2410c">128 combinazioni</text>
+  <rect x="250" y="152" width="200" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="350" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#1e3a8a">0 .. +127 (MSB = 0)</text>
+  <text x="350" y="187" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#1e40af">128 combinazioni</text>
+  <line x1="50" y1="214" x2="650" y2="214" stroke="#334155" stroke-width="2" />
+  <line x1="50" y1="208" x2="50" y2="220" stroke="#334155" stroke-width="2" />
+  <line x1="250" y1="208" x2="250" y2="220" stroke="#0f172a" stroke-width="2.5" />
+  <line x1="450" y1="208" x2="450" y2="220" stroke="#334155" stroke-width="2" />
+  <line x1="650" y1="208" x2="650" y2="220" stroke="#334155" stroke-width="2" />
+  <text x="50" y="236" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="#9a3412">-128</text>
+  <text x="250" y="236" text-anchor="middle" font-family="ui-monospace,monospace" font-size="13" font-weight="900" fill="#0f172a">0</text>
+  <text x="450" y="236" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="#334155">+127 | 128</text>
+  <text x="650" y="236" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="800" fill="#0f5682">+255</text>
+  <text x="350" y="258" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#c2410c">Con segno CA2: stessa lunghezza totale (256 numeri), semplicemente traslata a sinistra!</text>
+  </svg>
+  <figcaption>Confronto a barra tra 8 bit senza segno (0..255) e 8 bit in Complemento a 2 (-128..+127): l'ampiezza resta identica (256 combinazioni), cambia solo la posizione sull'asse dei numeri.</figcaption>
+</figure>
+
+<SimulatoreBinario showRangeShift={true} />
+
+:::caution[Errore tipico in verifica]
+Su 8 bit in Complemento a 2 l'intervallo è **asimmetrico**: va da **`-128`** a **`+127`** (non `+128`!), perché lo `0` occupa una delle combinazioni con bit di segno `0`.
+:::
+
+#### 3. Il Fenomeno dell'Overflow
+A differenza della matematica su carta (dove i numeri sono infiniti), nel computer ogni registro e ogni variabile intera a dimensione fissa occupa un numero **finito** di bit (8, 16, 32 o 64 bit).
+
+Si parla di **Overflow** (traboccamento) quando il risultato di un'operazione aritmetica supera il valore massimo (o scende sotto il minimo) rappresentabile con i bit a disposizione.
+*   *Esempio su 8 bit senza segno (massimo `255`):* se sommiamo `255 + 1` (`11111111 + 00000001`), il risultato reale è `100000000` (9 bit), ma il 9° bit "cade fuori" dal registro e nella cella a 8 bit rimane **`00000000`** (`0`)!
+*   *Esempio su 8 bit in Complemento a 2 (massimo `+127`):* sommando `127 + 1` (`01111111 + 00000001`), si ottiene `10000000`, che in CA2 rappresenta **`-128`**! Un numero positivo enorme diventa improvvisamente negativo.
+
+Questo spiega perché la scelta della dimensione dei dati è cruciale nell'ingegneria del software: celebri guasti storici (come l'esplosione del razzo europeo *Ariane 5* nel 1996, o il futuro problema dell'*Anno 2038* nei sistemi a 32 bit) sono nati proprio da errori di overflow non gestiti.
+
+#### 4. Multipli Decimali (`KB`) vs Multipli Binari (`KiB`)
+Un ultimo dettaglio teorico che genera spesso confusione riguarda le unità di misura della memoria.
+Nel Sistema Internazionale (metrico decimale), il prefisso *Kilo* significa esattamente `1.000` (`10^3`). Poiché però i computer indirizzano la memoria tramite potenze di `2`, i primi informatici notarono che `2^10 = 1.024` era molto vicino a `1.000` e iniziarono a chiamare `1.024 Byte` "un Kilobyte".
+
+Per eliminare l'ambiguità (per cui un disco venduto come "1 TB" appare su Windows come circa "931 GB"), la commissione internazionale IEC ha definito due famiglie di prefissi distinte:
+
+| Sistema Decimale (SI — Base 10) | Valore in Byte | Sistema Binario (IEC — Base 2) | Valore in Byte |
+| :--- | :--- | :--- | :--- |
+| **Kilobyte (`KB`)** | `10^3` = 1.000 Byte | **Kibibyte (`KiB`)** | `2^10` = 1.024 Byte |
+| **Megabyte (`MB`)** | `10^6` = 1.000.000 Byte | **Mebibyte (`MiB`)** | `2^20` = 1.048.576 Byte |
+| **Gigabyte (`GB`)** | `10^9` = 1 miliardo di Byte | **Gibibyte (`GiB`)** | `2^30` = 1.073.741.824 Byte |
+| **Terabyte (`TB`)** | `10^12` = 1.000 miliardi di Byte | **Tebibyte (`TiB`)** | `2^40` ≈ 1,10 × 10^12 Byte |
+
+*In pratica:* I produttori di dischi rigidi e le compagnie telefoniche usano i multipli decimali (`1000`), mentre i sistemi operativi e la RAM lavorano nativamente con potenze di `2` (`1024`).
+
+---
+
+### Esercizi Carta e Penna
+*Prova a risolvere su carta prima di aprire la risposta.*
+
+<details>
+  <summary><strong>Esercizio 1:</strong> Esegui l'addizione binaria <code>0110 + 0101</code> (su 4 bit senza segno) e verifica in decimale.</summary>
+  <br />
+  <strong>Risultato: <code>1011</code> (11 in decimale)</strong><br />
+  <em>Spiegazione:</em> <code>0110</code> vale 6, <code>0101</code> vale 5. Sommando da destra: 0+1=1; 1+0=1; 1+1=0 (riporto 1); 0+0+1=1. Totale: <code>1011</code> = 8 + 2 + 1 = 11.
+</details>
+
+<details>
+  <summary><strong>Esercizio 2:</strong> Rappresenta <code>-12</code> su 8 bit in Complemento a 2.</summary>
+  <br />
+  <strong>Risultato: <code>11110100</code></strong><br />
+  <em>Spiegazione:</em> <code>+12</code> su 8 bit è <code>00001100</code>. Invertendo tutti i bit otteniamo <code>11110011</code>. Aggiungendo <code>1</code> otteniamo <code>11110100</code>.
+</details>
+
+<details>
+  <summary><strong>Esercizio 3:</strong> Su 8 bit con segno (CA2), la somma <code>100 + 50</code> genera Overflow? Perché?</summary>
+  <br />
+  <strong>Risultato: Sì, genera Overflow.</strong><br />
+  <em>Spiegazione:</em> Su 8 bit in Complemento a 2 il massimo numero positivo rappresentabile è <code>+127</code>. Poiché <code>150 > 127</code>, il risultato non entra nell'intervallo positivo e finisce per invadere il bit del segno, risultando erroneamente negativo.
+</details>
+
+---
+
+### Sintesi
+
+*   **Addizione Binaria:** Segue la stessa logica del decimale, generando un riporto ogni volta che la somma raggiunge `2` (`1 + 1 = 0` con riporto `1`). A livello hardware è realizzata combinando porte `XOR` e `AND`.
+*   **Complemento a 2:** È lo standard per i numeri interi negativi: si invertono tutti i bit del valore positivo e si somma `1`. Elimina il doppio zero e permette di trasformare le sottrazioni in semplici addizioni.
+*   **Intervallo e Overflow:** Su `N` bit in CA2 si rappresentano numeri da `-2^(N-1)` a `+2^(N-1) - 1`. Superare questi confini produce un errore di **Overflow**, con risultati completamente falsati.
+*   **Base 10 vs Base 2 nei Multipli:** `KB/MB/GB` usano potenze di `1000`, mentre `KiB/MiB/GiB` usano potenze di `1024` (`2^10`).
+
+---
+
+### Glossario
+
+*   **Riporto (Carry):** Bit in eccedenza generato dalla somma di una colonna che viene trasferito alla colonna immediatamente più significativa a sinistra.
+*   **Semi-Sommatore (*Half Adder*):** Circuito logico elementare composto da una porta `XOR` (per il bit di somma) e una porta `AND` (per il bit di riporto).
+*   **MSB (*Most Significant Bit*):** Il bit più a sinistra in una sequenza binaria; nei numeri con segno indica il segno del numero (`0` positivo, `1` negativo).
+*   **Modulo e Segno:** Codifica in cui il bit più a sinistra indica il segno e i restanti il valore assoluto; poco usata per gli interi a causa del doppio zero e della complessità aritmetica.
+*   **Complemento a 2 (CA2):** Metodo standard per rappresentare numeri interi relativi in binario, ottenuto invertendo tutti i bit del corrispondente valore positivo (Complemento a 1) e sommando `1`.
+*   **Overflow:** Condizione di errore aritmetico che si verifica quando il risultato di un calcolo eccede la capacità massima (o minima) rappresentabile dal numero fisso di bit allocati.
+*   **Kibibyte (`KiB`), Mebibyte (`MiB`), Gibibyte (`GiB`):** Unità di misura binarie definite dallo standard IEC basate su potenze di `1024` (`2^10`, `2^20`, `2^30`), distinte dai prefissi decimali `KB`, `MB`, `GB`.

@@ -10,7 +10,7 @@ Questa sezione raccoglie **tutte le attività pratiche, le missioni al PC e le p
 
 | Scheda Laboratoriale | Modulo Teorico Collegato | Strumenti e Attività Principali |
 | :--- | :--- | :--- |
-| [**Lab 1 - Architettura, Logica e OS**](/info_reti_prima/lezioni/laboratorio/01-lab-architettura/) | Modulo 1 (`1.3 – 1.6`) | Prompt dei comandi (`cmd`), Task Manager, simulatore porte logiche, Audacity, Paint RGB, estensioni file |
+| [**Lab 1 - Architettura, Logica e OS**](/info_reti_prima/lezioni/laboratorio/01-lab-architettura/) | Modulo 1 (`1.3 – 1.5, 1.10, 1.12`) | Prompt dei comandi (`cmd`), Task Manager, simulatore porte logiche, Audacity, Paint RGB, estensioni file |
 | [**Lab 2.1 - Palestra Flowgorithm (Base)**](/info_reti_prima/lezioni/laboratorio/02-es-algoritmi-base/) | Modulo 2 (`2.1 – 2.3`) | 40 esercizi graduati in Flowgorithm su sequenza, selezione e cicli |
 | [**Lab 2.2 - Palestra Flowgorithm (Avanzata)**](/info_reti_prima/lezioni/laboratorio/03-es-algoritmi-avanzati/) | Modulo 2 (`2.5 – 2.6`) | 20 sfide in Flowgorithm su vettori, procedure, funzioni e passaggio per riferimento |
 | [**Lab 3.1 - Raccolta Script Python**](/info_reti_prima/lezioni/laboratorio/04-lab-python-script/) | Modulo 3 (`3.2 – 3.6`) | 15 script Python completi, commentati e pronti da eseguire e modificare |

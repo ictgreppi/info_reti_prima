@@ -5,7 +5,7 @@ description: "Classificazione del software (di base, applicativo, di sviluppo), 
 
 ### Introduzione
 
-Nella lezione `1.6` abbiamo tracciato la distinzione tra **Hardware** (il corpo fisico) e **Software** (la mente logica) e abbiamo conosciuto il Sistema Operativo. Quando però utilizziamo un computer o uno smartphone, entriamo in contatto ogni giorno con decine di programmi diversissimi tra loro: sistemi operativi, browser, videogiochi, ambienti di programmazione, app gratuite, abbonamenti e risorse scaricate da Internet.
+Nella lezione `1.10` abbiamo tracciato la distinzione tra **Hardware** (il corpo fisico) e **Software** (la mente logica) e abbiamo conosciuto il Sistema Operativo. Quando però utilizziamo un computer o uno smartphone, entriamo in contatto ogni giorno con decine di programmi diversissimi tra loro: sistemi operativi, browser, videogiochi, ambienti di programmazione, app gratuite, abbonamenti e risorse scaricate da Internet.
 
 Per un futuro tecnico informatico, conoscere il mondo del software significa capire due aspetti fondamentali: **come si classificano i software** in base al loro ruolo nella macchina, e **quali diritti e doveri legali** (le **Licenze**) regolano l'uso, la copia e la modifica del codice e dei contenuti digitali. Scopriremo in particolare perché **"gratuito"** e **"Open Source"** non significano affatto la stessa cosa.
 
@@ -25,7 +25,7 @@ Tutto il software che gira su un computer si divide in tre grandi famiglie funzi
 3.  **Software di Sviluppo (Strumenti per Programmatori):** È la categoria "ponte" usata dagli informatici per creare nuovi programmi: editor di codice, **IDE** (come Visual Studio Code), **compilatori**, **interpreti** (come Python) e strumenti di debugging.
 
 #### 2. Codice Sorgente vs Codice Eseguibile
-Per capire come funzionano le licenze software, bisogna prima ricordare una distinzione tecnica chiave (introdotta nella lezione `1.2`):
+Per capire come funzionano le licenze software, bisogna prima ricordare una distinzione tecnica chiave (introdotta nella lezione `1.9`):
 *   **Codice Sorgente (*Source Code*):** È il testo leggibile scritto dal programmatore (es. file `.py`, `.c`, `.java`). È la "ricetta" completa del programma: chi possiede il sorgente può capire esattamente cosa fa il software, verificare che non contenga errori o funzioni nascoste e modificarlo.
 *   **Codice Eseguibile (Binario):** È la versione tradotta in codice macchina (`0` e `1`, es. file `.exe`) pronta per la CPU. Chi riceve solo l'eseguibile può usare il programma ("mangiare la torta"), ma non può leggerne né modificarne facilmente la ricetta!
 

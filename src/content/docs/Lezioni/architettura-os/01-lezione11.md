@@ -1,6 +1,6 @@
 ---
-title: 1.1 Le Radici dell'Informatica, gli Automi, la Macchina di Turing e l'Architettura di Von Neumann
-description: Dalla Macchina di Turing all'Architettura di Von Neumann
+title: "1.1 Le Radici dell'Informatica: Dall'Abaco ad Ada Lovelace, Turing e Von Neumann"
+description: "Dall'Abaco e la Pascalina al Turco Meccanico, da Babbage e Ada Lovelace alla Macchina di Turing fino all'Architettura di Von Neumann."
 ---
 
 ### Introduzione
@@ -45,12 +45,17 @@ Sembrava il primo esempio di Intelligenza Artificiale, ma era un trucco: all'int
   <figcaption><em>Figura 3: Il Turco Meccanico</em></figcaption>
 </figure>
 
-**4. La Sfida di Hilbert: Automatizzare il pensiero**
+**4. La Macchina Analitica di Charles Babbage e Ada Lovelace (1843)**
+Il primo vero salto da semplice calcolatrice a **computer programmabile** avvenne nell'Ottocento grazie al matematico inglese **Charles Babbage**, che progettò la **Macchina Analitica** (*Analytical Engine*): un ambizioso calcolatore meccanico dotato di memoria, unità di calcolo e **schede perforate** per impartire istruzioni variabili. Pur non essendo mai stata costruita per intero a causa dei limiti della meccanica dell'epoca, conteneva già tutte le idee chiave di un computer moderno.
+
+A comprenderne fino in fondo la portata rivoluzionaria fu la matematica britannica **Ada Lovelace** (1815–1852). Nelle sue celebri note del 1843 scrisse il **primo algoritmo della storia pensato per essere eseguito da una macchina** (per calcolare i numeri di Bernoulli) ed ebbe un'intuizione profetica: capì che un computer non avrebbe manipolato solo numeri, ma qualsiasi simbolo (musica, testo, immagini) purché codificato con regole matematiche. Per questo è riconosciuta come la **prima programmatrice della storia**.
+
+**5. La Sfida di Hilbert: Automatizzare il pensiero**
 Negli anni '20 del Novecento, non si cercava più di costruire ingranaggi, ma si ragionava sui limiti della matematica stessa. Il grande matematico tedesco **David Hilbert** lanciò una sfida formidabile chiamata *Entscheidungsproblem* (Il Problema della Decisione).
 Hilbert chiese: *Esiste una procedura meccanica, un metodo a prova di errore fatto di passaggi precisi, che ci permetta di decidere in modo automatico se una qualsiasi affermazione matematica è vera o falsa?*
 Hilbert sognava una sorta di "ricetta infallibile" in cui inserire un problema matematico per ottenere sempre una risposta esatta, senza bisogno dell'intuizione umana.
 
-**5. L'Intuizione di Alan Turing e la sua Macchina**
+**6. L'Intuizione di Alan Turing e la sua Macchina**
 Nel 1936, un giovanissimo matematico inglese di nome **Alan Turing** distrusse il sogno di Hilbert. Dimostrò matematicamente che *non* può esistere un metodo automatico per risolvere tutti i problemi. Ma per dimostrarlo, Turing dovette inventare sulla carta la macchina calcolatrice perfetta.
 
 Immaginò un dispositivo astratto, oggi noto come **Macchina di Turing**. Come funziona? Immaginate tre componenti semplicissimi:
@@ -65,12 +70,12 @@ Immaginò un dispositivo astratto, oggi noto come **Macchina di Turing**. Come f
 
 Turing dimostrò una cosa che cambiò la storia dell'umanità: non serve costruire una macchina diversa per ogni tipo di calcolo. Inventò la **Macchina di Turing Universale**, capace di simulare qualsiasi altra macchina. Come? Semplicemente scrivendo le "tabelle di regole" *direttamente sul nastro*, insieme ai dati da calcolare. La macchina legge prima le istruzioni, e poi le esegue sui dati. Senza saperlo, **Alan Turing aveva appena inventato il Software (i programmi) e lo aveva separato dall'Hardware (la macchina fisica)**. Il nostro computer non è altro che una Macchina di Turing Universale!
 
-**6. Dall'Idea alla Realtà: L'Architettura di Von Neumann**
+**7. Dall'Idea alla Realtà: L'Architettura di Von Neumann**
 L'idea di Turing era perfetta sulla carta, ma come si costruiva fisicamente? Negli anni '40, per far eseguire un calcolo diverso ai primissimi calcolatori elettronici (come l'ENIAC), gli ingegneri dovevano letteralmente staccare e riattaccare fisicamente chilometri di cavi elettrici. L'hardware andava riprogrammato a mano.
 
 Nel 1945, il matematico John von Neumann scrisse un documento in cui delineava l'erede diretta e fisica della Macchina di Turing: l'**Architettura di Von Neumann**. La sua idea rivoluzionaria prese il nome di "Modello a Programma Memorizzato". Riprendendo l'intuizione di Turing di mettere le regole sul nastro, Von Neumann stabilì che le istruzioni (il software) e i dati (i numeri da calcolare) dovevano risiedere insieme nella stessa identica memoria elettronica. Da quel momento, non ci fu più bisogno di spostare cavi: bastava semplicemente caricare un programma diverso nella memoria!
 
-**7. I Componenti dell'Architettura di Von Neumann**
+**8. I Componenti dell'Architettura di Von Neumann**
 Il modello di Von Neumann standardizza la costruzione di un computer dividendolo in blocchi essenziali. Per comprenderli, usiamo la metafora di uno chef in una cucina:
 
 *   **La Memoria Centrale (RAM):** È il piano di lavoro della cucina. Qui vengono salvati e appoggiati sia gli "ingredienti" (i Dati), sia la "ricetta" da seguire (le Istruzioni del programma). *(Nel modello teorico, questo ruolo era svolto proprio dal nastro infinito di carta di Turing)*.
@@ -100,8 +105,8 @@ Non confondere le direzioni dei Bus: il **Bus dei Dati** è *bidirezionale* (i d
 ### Mettiti alla prova (Domande Flash)
 
 <details>
-  <summary><strong>1. Vero o Falso:</strong> La Pascalina era già un computer programmabile perché usava ruote dentate.</summary>
-  <p><strong>Falso.</strong> Eseguiva solo addizioni e sottrazioni meccaniche grazie al riporto automatico, ma non poteva memorizzare né cambiare programmi.</p>
+  <summary><strong>1. Domanda rapida:</strong> Perché Ada Lovelace è considerata la prima programmatrice della storia, mentre la Pascalina non era ancora un computer programmabile?</summary>
+  <p>La Pascalina eseguiva solo addizioni e sottrazioni meccaniche fisse; nel 1843 <strong>Ada Lovelace</strong> scrisse invece il primo algoritmo destinato alla <em>Macchina Analitica</em> di Babbage, intuendo che una macchina programmabile può elaborare qualsiasi simbolo, non solo numeri.</p>
 </details>
 
 <details>
@@ -120,6 +125,7 @@ Non confondere le direzioni dei Bus: il **Bus dei Dati** è *bidirezionale* (i d
 
 *   **Il bisogno storico:** Fin dall'invenzione dell'Abaco e della Pascalina, l'uomo ha cercato di usare la tecnologia per velocizzare i calcoli e ridurre la fatica mentale, partendo da ingranaggi meccanici.
 *   **L'illusione vs Realtà:** Storie come il Turco Meccanico dimostrano quanto l'uomo sognasse macchine pensanti, ricorrendo persino all'inganno quando la tecnologia non era pronta.
+*   **I Pionieri della Programmabilità:** Nell'Ottocento **Charles Babbage** progettò la *Macchina Analitica* e **Ada Lovelace** scrisse il primo algoritmo della storia, intuendo il valore universale dell'elaborazione simbolica.
 *   **La svolta logica:** Per rispondere a un problema matematico impossibile posto da David Hilbert, Alan Turing inventò un modello teorico di calcolatore.
 *   **L'invenzione del computer:** La Macchina di Turing si basa su un nastro (memoria), una testina (elaboratore) e un set di regole. L'idea di caricare le regole direttamente nella memoria ha dato vita alla distinzione moderna tra l'hardware (fisso e immutabile) e il software (i programmi flessibili e intercambiabili).
 *   **L'Architettura di Von Neumann:** È la traduzione costruttiva dell'idea di Turing. Introduce il concetto di "Modello a Programma Memorizzato" e divide la macchina in quattro blocchi interconnessi: Memoria Centrale, CPU (CU, ALU, Registri), dispositivi I/O e Bus.
@@ -133,6 +139,7 @@ Non confondere le direzioni dei Bus: il **Bus dei Dati** è *bidirezionale* (i d
 *   **Abaco:** Antico strumento di calcolo manuale; funge da supporto alla memoria umana, non automatizza il calcolo.
 *   **Pascalina:** Prima calcolatrice meccanica in grado di eseguire addizioni e sottrazioni tramite un sistema di riporto automatico con ruote dentate.
 *   **Turco Meccanico:** Celebre falso storico del XVIII secolo; un finto automa giocatore di scacchi azionato da un essere umano nascosto al suo interno.
+*   **Macchina Analitica:** Progetto ottocentesco di Charles Babbage per un calcolatore meccanico programmabile tramite schede perforate, su cui Ada Lovelace scrisse il primo algoritmo della storia (1843).
 *   **Macchina di Turing:** Modello matematico e teorico ideato nel 1936, dotato di un nastro infinito e una testina di lettura/scrittura. È considerato il capostipite ideale di tutti i computer.
 *   **Modello a Programma Memorizzato:** Principio rivoluzionario introdotto da Von Neumann per cui i dati da elaborare e le istruzioni del programma convivono fisicamente all'interno della medesima memoria centrale.
 *   **Architettura di Von Neumann:** Paradigma progettuale su cui si basano i moderni computer, formato da CPU, Memoria, Input/Output e Bus di Sistema.
