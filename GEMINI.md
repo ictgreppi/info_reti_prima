@@ -13,6 +13,7 @@ Questo sito ospita le dispense teoriche di **Informatica e Reti** per la Classe 
 
 ## Regole Tecniche
 - **Stampa PDF centralizzata e Dock di lettura:** gestiti da `src/components/PageFooter.astro` + `@media print` in `src/styles/custom.css`. Non inserire `<button onclick="window.print()">` nei file Markdown.
+- **Badge revisione e changelog in home:** a ogni modifica significativa ai contenuti didattici aggiungere una nuova voce in cima a `src/data/changelog.json` (`date` in formato `YYYY-MM-DD`, `version` e `changes` chiare per gli studenti), letta automaticamente da `src/components/RevisionBadge.astro` nella home `src/content/docs/index.mdx`.
 - **Schemi SVG in `.md`:** racchiusi in `<figure class="schema-svg">`, **senza righe vuote interne** e con indentazione massima di 2 spazi.
 - **MDX e Simulatori LIM:** nei file `.mdx` chiudere sempre i tag vuoti (`<img ... />`, `<br />`), usare `style={{ ... }}` e mantenere `markdown: { gfm: true }` in `astro.config.mjs`. I componenti in `src/components/` usano la classe `not-content no-print`, le variabili CSS del tema *Matrix Terminale Curato* (`--diag-*`) e script IIFE isolati per `id`.
 - **YAML e Codifica:** racchiudere tra virgolette `"..."` i titoli YAML con `: `; mantenere codifica UTF-8 rigorosa (non usare PowerShell `Get-Content` senza `-Encoding UTF8`); evitare `$...$` LaTeX (KaTeX non è configurato).

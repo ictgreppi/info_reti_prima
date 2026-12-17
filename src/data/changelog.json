@@ -1,0 +1,27 @@
+[
+  {
+    "date": "2026-12-17",
+    "version": "2.2",
+    "changes": [
+      "Riorganizzati i laboratori all'interno di ciascun modulo (🧪 Laboratorio Modulo 1–4), con una nuova palestra di conversioni in Lab 1.2.",
+      "Sdoppiato il Sistema Operativo nelle lezioni 1.10 e 1.11, alleggerite le lezioni lunghe per la spiegazione in 1 ora e aggiornato il Ripasso del Modulo 1.",
+      "Corretta la lezione 2.6 sui sottoprogrammi in Flowgorithm e aggiornata Educazione Civica sull'IA (AI Act, fonti e Green Computing)."
+    ]
+  },
+  {
+    "date": "2026-12-12",
+    "version": "2.1",
+    "changes": [
+      "Nuova veste grafica \"Matrix Terminale Curato\" con tema scuro, tema chiaro Salva-LIM, font ad alta leggibilità e nuova home a schede.",
+      "Riordinato il Modulo 1 riunendo tutta la storia dell'informatica nelle lezioni 1.1 e 1.2 (dall'Abaco e Ada Lovelace a Faggin, Olivetti P101 e smartphone)."
+    ]
+  },
+  {
+    "date": "2026-12-07",
+    "version": "2.0",
+    "changes": [
+      "Aggiunti nuovi simulatori interattivi per la LIM: barra del Complemento a 2 (0..255 ⇄ -128..+127), estensioni file e mini-terminale CLI Windows vs Linux.",
+      "Arricchita la lezione sulla compressione con MP3, Napster, Kazaa e streaming, e completati i moduli con Licenze, File System, Backup 3-2-1, Crittografia e Sicurezza Digitale."
+    ]
+  }
+]
