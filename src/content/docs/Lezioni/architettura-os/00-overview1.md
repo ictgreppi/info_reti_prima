@@ -28,10 +28,11 @@ In questa prima unità scopriamo **la storia, l'architettura interna e l'utilizz
 | **1.7** | Peso e Compressione | Calcolo peso file grezzi, Compressione Lossless (RLE/ZIP) vs Lossy (JPEG/MP3/MP4), P2P |
 | **1.8** | CPU e Memorie | Clock, Ciclo Fetch–Decode–Execute, Collo di Bottiglia, Piramide Cache/RAM/SSD/HDD |
 | **1.9** | Comunicazione e Codice | Modello Shannon-Weaver, Codice Macchina, Alto vs Basso livello, Compilatore/Interprete |
-| **1.10** | Il Sistema Operativo | Bootstrap/BIOS, Astrazione, Kernel, Interfacce GUI vs CLI, Scheduler e Multitasking |
-| **1.11** | Software e Licenze | Categorie software, Sorgente vs Eseguibile, Proprietario, Freeware, Open Source, Creative Commons |
-| **1.12** | File System, CLI e Cloud | File System, estensioni, percorsi assoluti/relativi, CLI Windows vs Linux, Cloud e Backup 3-2-1 |
+| **1.10** | Il Sistema Operativo (1) | Hardware vs Software, Firmware BIOS/UEFI, Bootstrap, Astrazione e Modello a Cipolla |
+| **1.11** | Il Sistema Operativo (2) | Interfacce GUI vs CLI, Programma vs Processo, PID, Scheduler e Multitasking |
+| **1.12** | Software e Licenze | Categorie software, Sorgente vs Eseguibile, Proprietario, Freeware, Open Source, Creative Commons |
+| **1.13** | File System, CLI e Cloud | File System, estensioni, percorsi assoluti/relativi, CLI Windows vs Linux, Cloud e Backup 3-2-1 |
 
 :::tip[Collegamento con il Laboratorio]
-Le attività pratiche collegate a questa unità sono raccolte nella sezione dedicata: [**Lab 1 - Architettura, Logica e OS**](/info_reti_prima/lezioni/laboratorio/01-lab-architettura/) e [**Lab 5 - Percorsi, Backup, Phishing e Licenze**](/info_reti_prima/lezioni/laboratorio/07-lab-sicurezza-cloud/).
+Le attività pratiche collegate a questa unità si trovano nel sottomodulo dedicato: [**Lab 1.1 - Architettura, Logica e OS**](/info_reti_prima/lezioni/architettura-os/lab/01-lab-architettura/), [**Lab 1.2 - Esercizi di Conversione (Binario ed Esadecimale)**](/info_reti_prima/lezioni/architettura-os/lab/02-lab-conversioni/) e [**Lab 1.3 - Percorsi, Backup, Phishing e Licenze**](/info_reti_prima/lezioni/architettura-os/lab/03-lab-sicurezza-cloud/).
 :::

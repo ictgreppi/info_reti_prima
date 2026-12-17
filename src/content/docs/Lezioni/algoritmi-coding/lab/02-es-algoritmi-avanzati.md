@@ -5,7 +5,7 @@ description: Palestra algoritmica dedicata ad array monodimensionali, procedure,
 
 ### Introduzione
 
-Nella prima palestra algoritmica ([Lab 2.1 - Palestra Flowgorithm](/info_reti_prima/lezioni/laboratorio/02-es-algoritmi-base/)) avete allenato sequenze, selezioni e cicli lavorando su singole variabili scalari. Con le lezioni `2.5` e `2.6` avete però acquisito due strumenti da veri progettisti software: i **Vettori (Array)**, per gestire intere collezioni di dati sotto un unico nome, e i **Sottoprogrammi** (**Procedure** e **Funzioni**), per scomporre problemi complessi in moduli ordinati e riutilizzabili.
+Nella prima palestra algoritmica ([Lab 2.1 - Palestra Flowgorithm](/info_reti_prima/lezioni/algoritmi-coding/lab/01-es-algoritmi-base/)) avete allenato sequenze, selezioni e cicli lavorando su singole variabili scalari. Con le lezioni `2.5` e `2.6` avete però acquisito due strumenti da veri progettisti software: i **Vettori (Array)**, per gestire intere collezioni di dati sotto un unico nome, e i **Sottoprogrammi** (**Procedure** e **Funzioni**), per scomporre problemi complessi in moduli ordinati e riutilizzabili.
 
 Questo modulo raccoglie **20 sfide pratiche** suddivise in 3 livelli crescenti, da progettare e testare in **Flowgorithm**. Ogni livello include un piccolo suggerimento a scomparsa per aiutarvi a impostare la struttura corretta senza rovinarvi il piacere della scoperta.
 

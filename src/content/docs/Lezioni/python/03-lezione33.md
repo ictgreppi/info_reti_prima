@@ -180,7 +180,7 @@ Le strutture annidate sono preziose per implementare la **validazione dei dati d
 ---
 
 :::tip[Script completi di laboratorio]
-Gli script completi di questo modulo (`biglietteria_cinema.py`, `anno_bisestile.py`, `calcolatrice_sicura.py`) sono disponibili nella sezione [**Lab 3 - Script Python (Modulo 3.3)**](/info_reti_prima/lezioni/laboratorio/04-lab-python-script/#modulo-33--strutture-decisionali-e-operatori-logici).
+Gli script completi di questo modulo (`biglietteria_cinema.py`, `anno_bisestile.py`, `calcolatrice_sicura.py`) sono disponibili nel sottomodulo [**Lab 3.1 - Script Python (Modulo 3.3)**](/info_reti_prima/lezioni/python/lab/01-lab-python-script/#modulo-33--strutture-decisionali-e-operatori-logici).
 :::
 
 :::caution[Errore tipico in verifica]

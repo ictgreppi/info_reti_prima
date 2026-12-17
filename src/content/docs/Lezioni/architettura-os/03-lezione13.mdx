@@ -1,89 +1,54 @@
 ---
 title: 1.3 La Scelta del Binario e l'Evoluzione dell'Hardware
-description: La Scelta del Binario e l'Evoluzione dell'Hardware
---- 
+description: Perché i computer usano 0 e 1, dai relè alle valvole fino al transistor a stato solido, analogico vs digitale, campionamento, quantizzazione e Teorema di Nyquist.
+---
 
 import Transistor from '/src/components/transistor.astro';
 
 ### Introduzione
 
-Nelle lezioni `1.1` e `1.2` abbiamo percorso la storia del calcolatore dall'Abaco fino ai microprocessori moderni fatti di miliardi di transistor, e sappiamo che all'interno della macchina tutto viaggia in formato binario (`0` e `1`). Ora dobbiamo rispondere alla domanda più affascinante di tutte: **perché i computer usano solo due simboli e come facciamo a intrappolare la logica di Alan Turing dentro dei circuiti elettrici?**
-
-Se potessimo prendere una potentissima lente di ingrandimento e guardare dentro il processore (la CPU) del vostro smartphone, non troveremmo piccoli ingranaggi che girano. Troveremmo semplicemente **miliardi di microscopici interruttori**. Il computer, nella sua essenza più profonda, non è un "cervello", ma un'immensa e velocissima rete di interruttori che si accendono e si spengono, incanalando l'elettricità per eseguire calcoli matematici.
-
-### Sviluppo
-
-#### 1. L'Interruttore: Il fondamento infallibile del sistema binario
-Pensate all'interruttore della luce della vostra camera. Ha solo due posizioni possibili:
-* **Spento (Circuito Aperto):** I fili sono staccati, la corrente non passa. Questo stato fisico corrisponde allo **0 logico**.
-* **Acceso (Circuito Chiuso):** I fili si toccano, la corrente passa. Questo corrisponde all'**1 logico**.
-
-Ma perché la tecnologia informatica si basa proprio sul "tutto o niente" invece di usare un interruttore a rotella (come il *dimmer*) per rappresentare i numeri da 0 a 9 in base all'intensità della corrente? 
-
-La risposta è l'**affidabilità contro il rumore**.
-Immaginate di essere a un concerto rock molto rumoroso e di dover comunicare con un amico in lontananza. Se provaste a urlare un numero da 1 a 10 usando un volume di voce diverso per ogni numero, il vostro amico si confonderebbe subito a causa della musica. Ma se invece usate una torcia accendendola e spegnendola, il messaggio arriverà perfetto. 
-Nei circuiti elettrici accade lo stesso: la corrente subisce continuamente cali, interferenze e dispersioni. Se il computer dovesse distinguere 10 livelli di tensione sottilissimi, commetterebbe errori in continuazione. Con solo due stati diametralmente opposti (Acceso e Spento), gli errori di calcolo vengono azzerati.
-
-#### 2. L'Evoluzione degli Interruttori: Da Golia a Davide
-Se un computer è fatto di interruttori, la storia dell'hardware è semplicemente la storia di come l'uomo ha cercato di rendere questi interruttori sempre più piccoli, più veloci e meno affamati di energia. Ci sono state tre grandi "ere" tecnologiche:
-
-**A. L'Era Elettromeccanica: I Relè (Anni '30 - '40)**
-I primi calcolatori non erano silenziosi, ma facevano un frastuono assordante. Usavano i **relè**, ovvero interruttori meccanici mossi da una calamita. Quando passava corrente, un'elettrocalamita attirava un braccetto di metallo che, muovendosi fisicamente, andava a sbattere contro un altro contatto per chiudere il circuito (*CLICK!*).
-* **Il problema:** Poiché dovevano muovere pezzi di metallo reali, erano lenti (potevano fare solo circa 50 click al secondo) e si usuravano o si incastravano continuamente.
-* **L'aneddoto storico:** Nel 1947, il gigantesco computer *Harvard Mark II* si bloccò improvvisamente. La geniale informatica Grace Hopper andò a ispezionare i relè e scoprì che una falena (un insetto) era rimasta schiacciata tra i contatti di metallo, impedendo alla corrente di passare. La falena fu incollata sul diario di bordo con la scritta *"Primo caso reale di bug trovato"*. Da quel giorno, ogni errore informatico viene chiamato **Bug** (insetto).
-
-**B. L'Era Elettronica: Le Valvole Termoioniche (Anni '40 - '50)**
-Per eliminare i lenti pezzi di metallo in movimento, gli scienziati iniziarono a usare le **valvole termoioniche**. Sembravano delle normali lampadine di vetro a incandescenza. Al loro interno, nel vuoto assoluto, riuscivano a far passare (1) o bloccare (0) un raggio invisibile di elettroni. Questo permetteva loro di "scattare" alla velocità della luce, migliaia di volte al secondo.
-* **Il problema:** Il primo vero computer della storia, l'ENIAC (1945), usava quasi 18.000 di queste valvole. Occupava una stanza di 160 metri quadrati, consumava l'energia di una piccola città (150 kilowatt) e generava così tanto calore da richiedere giganteschi condizionatori. Inoltre, proprio come le vecchie lampadine, le valvole si fulminavano di continuo: un team di tecnici doveva correre tutto il giorno per i corridoi del computer con dei carrelli pieni di valvole nuove per sostituire quelle bruciate, altrimenti il computer si fermava.
-
-**C. L'Era dello Stato Solido: Il Miracolo del Transistor (Dal 1947 a oggi)**
-La vera rivoluzione dell'informatica avvenne nei Laboratori Bell nel 1947, con l'invenzione del **Transistor**, considerata l'invenzione più importante del XX secolo.
-Il transistor fa esattamente lo stesso lavoro di un relè o di una valvola (blocca o fa passare la corrente per creare 0 e 1), ma è fatto di un piccolo blocco solido di materiale, senza vuoto e senza parti mobili. 
-Di cosa è fatto? Di **Silicio**, un semiconduttore ricavato dalla comune sabbia. I semiconduttori hanno una proprietà magica: normalmente non conducono elettricità (come la plastica), ma se vengono stimolati in un certo modo, diventano conduttori (come il rame).
-
-#### 3. Il Transistor: Il "Rubinetto" Elettronico
-Come funziona un transistor? Non servono formule complesse, basta immaginarlo come un **rubinetto dell'acqua**. Ma attenzione: invece dell'acqua, gestisce l'elettricità, e invece di aprirlo ruotando la manopola con la mano, lo aprite usando un'altra piccola scossa elettrica!
-
-Un transistor ha tre terminali (tre "tubi" di collegamento):
-1. **Collettore:** L'ingresso principale (il tubo dell'acqua che arriva dal muro).
-2. **Emettitore:** L'uscita (il lavandino dove cade l'acqua).
-3. **Base:** La manopola del rubinetto.
-
-Il trucco è tutto nella **Base**. 
-* Se **NON** inviamo corrente alla Base (0 Volt), il rubinetto resta chiuso. La corrente principale non può passare dal Collettore all'Emettitore. Il circuito è aperto: abbiamo uno **0 logico**.
-* Se inviamo una piccolissima corrente alla Base, il rubinetto si apre istantaneamente. La corrente principale fluisce liberamente verso l'Emettitore. Il circuito è chiuso: abbiamo un **1 logico**.
-
-Essendo realizzati scolpendo al microscopio dei minuscoli cristalli di silicio, i transistor possono essere rimpiccioliti a dismisura. Oggi, nel processore del vostro smartphone non ci sono 18.000 ingombranti valvole come nell'ENIAC, ma ci sono **miliardi di transistor invisibili a occhio nudo**, capaci di accendersi e spegnersi miliardi di volte al secondo senza mai generare troppo calore e senza mai rompersi. È questo il vero segreto della potenza della tecnologia moderna.
-
-#### 4. Il Mondo Reale: Analogico vs Digitale
-Tutto ciò che abbiamo visto finora (0, 1, interruttori) appartiene al mondo **Digitale** (dal termine inglese *digit*, cifra/numero). Un sistema digitale lavora a scatti, a gradini, usando valori discreti e finiti. 
-
-Tuttavia, il mondo in cui viviamo è **Analogico**. Un segnale analogico (come la luce, la temperatura o il suono della nostra voce) è continuo, varia in modo fluido nel tempo e può assumere infiniti valori. 
-*   **La Metafora:** Pensate di dover scendere di un piano. Il mondo analogico è uno **scivolo** (si passa per tutti gli infiniti punti di altezza in modo fluido e continuo). Il mondo digitale è una **rampa di scale** (o siete sul gradino 1 o sul gradino 2, non potete fermarvi a mezz'aria).
-*   **L'Esempio visivo:** Un orologio a lancette è analogico (la lancetta scivola coprendo ogni frazione di spazio). Un orologio a numeri che scattano (10:00, 10:01) è digitale.
-
-#### 5. La Digitalizzazione (Campionamento e Linee di Livello)
-Come fa il computer a registrare il suono continuo della vostra voce (analogico) e a salvarlo nel suo hard disk fatto di transistor (digitale)? Deve usare un dispositivo chiamato **ADC** (Analog-to-Digital Converter), che esegue due passaggi fondamentali:
-
-1.  **Campionamento (Asse del Tempo):** Il computer non può registrare tutti gli infiniti istanti di tempo di un suono. Quindi, scatta delle "fotografie" al segnale a intervalli di tempo regolari e rapidissimi. Ogni fotografia è un *campione* (sample).
-2.  **Quantizzazione (Linee di Livello):** Il valore dell'onda sonora "fotografato" potrebbe essere, ad esempio, 4,37549 Volt (con infiniti decimali). Il computer sovrappone al segnale una griglia rigida di **linee di livello** prefissate (i gradini della scala). Il valore analogico viene brutalmente **arrotondato** alla linea di livello più vicina (ad esempio, 4,37549 diventa semplicemente 4). Ora è un numero intero preciso, pronto per essere convertito in codice binario!
-
-#### 6. Il Teorema di Nyquist-Shannon
-Se per convertire il suono scattiamo "fotografie" nel tempo, quante dobbiamo scattarne per non perdere l'informazione? Se ne scattiamo troppe, esauriamo subito la memoria. Se ne scattiamo poche, quando uniremo i puntini otterremo un'onda completamente diversa da quella originale (un difetto distorsivo chiamato *Aliasing*).
-
-Negli anni '20, lo scienziato Harry Nyquist formulò una regola d'oro, il **Teorema del Campionamento**:
-Per poter ricostruire perfettamente un segnale analogico senza distorsioni, la frequenza di campionamento (f<sub>c</sub>) deve essere almeno il doppio della frequenza massima (f<sub>max</sub>) contenuta nel segnale stesso. 
-
-In formula: **f<sub>c</sub> ≥ 2 · f<sub>max</sub>**
-
-**L'esempio perfetto (I CD Audio):** 
-L'orecchio umano riesce a sentire suoni fino a una frequenza massima di **20.000 Hz**. 
-Per registrare un CD musicale perfetto, applicando il Teorema di Nyquist, gli ingegneri del suono devono campionare la musica almeno al doppio di quella frequenza (20.000 moltiplicato per 2 = 40.000). 
-Per questo motivo lo standard mondiale dei CD Audio prevede di registrare la musica scattando esattamente **44.100 campioni al secondo** (44.1 kHz).
+Nelle lezioni `1.1` e `1.2` abbiamo percorso la storia del computer dall'Abaco ai microprocessori moderni fatti di miliardi di transistor. Ora rispondiamo a due domande chiave: **perché i computer usano solo `0` e `1`?** E **come fanno a catturare il mondo reale (suoni, voci, luce) dentro una rete di microscopici interruttori elettronici?**
 
 ---
 
+### Sviluppo dell'Argomento
+
+#### 1. Perché Solo `0` e `1`? L'Affidabilità Contro il Rumore
+Dentro un processore non ci sono ingranaggi, ma miliardi di **interruttori** con due soli stati:
+*   **Spento (Circuito Aperto):** La corrente non passa → **`0` logico**.
+*   **Acceso (Circuito Chiuso):** La corrente passa → **`1` logico**.
+
+Perché non usare 10 livelli diversi di tensione per le cifre `0..9`? Per **resistere al rumore elettrico**! Immaginate di dover comunicare a un concerto rock: urlare 10 volumi di voce diversi creerebbe errori continui, mentre accendere o spegnere una torcia è inequivocabile. Con due soli stati ben separati (tensione bassa = `0`, tensione alta = `1`), anche se il segnale subisce interferenze o cali di tensione, il computer non si confonde mai.
+
+#### 2. L'Evoluzione degli Interruttori: Relè, Valvole e Transistor
+1.  **Relè elettromeccanici (anni '30–'40):** Piccoli braccetti metallici mossi da una calamita (`CLICK!`). Lenti (~50 scatti/secondo) e soggetti a usura. Nel 1947 una falena rimasta schiacciata in un relè del computer *Harvard Mark II* (documentata da **Grace Hopper**) diede origine al termine **Bug** ("insetto") per indicare un errore informatico.
+2.  **Valvole termoioniche (anni '40–'50):** Simili a lampadine di vetro che controllavano elettroni nel vuoto. Molto più veloci, ma enormi, bollenti e fragilissime (l'ENIAC ne usava quasi 18.000!).
+3.  **Transistor a stato solido (dal 1947 a oggi):** Inventati ai Laboratori Bell usando il **Silicio** (un **semiconduttore** ricavato dalla sabbia, capace di comportarsi da isolante o da conduttore su comando). Nessuna parte mobile, nessun vetro, miniaturizzabili a miliardi su un singolo chip!
+
+#### 3. Il Transistor come "Rubinetto Elettronico"
+Un transistor ha tre terminali e funziona come un **rubinetto controllato dall'elettricità**:
+*   **Collettore:** Ingresso della corrente principale (il tubo dell'acqua);
+*   **Emettitore:** Uscita della corrente;
+*   **Base:** La "manopola". Se alla Base non arriva corrente (`0 V`), il passaggio è bloccato (**`0` logico**); se arriva una piccola corrente sulla Base, il rubinetto si apre e la corrente scorre liberamente (**`1` logico**).
+
 <Transistor />
+
+#### 4. Mondo Reale vs Computer: Analogico vs Digitale
+*   **Segnale Analogico:** Continuo e fluido, può assumere infiniti valori nel tempo (es. la voce, la temperatura, un orologio a lancette). È come uno **scivolo**.
+*   **Segnale Digitale:** Discreto, procede per valori finiti a scatti (es. bit `0`/`1`, orologio numerico `10:00 → 10:01`). È come una **rampa di scale**.
+
+#### 5. Digitalizzazione (ADC) e Teorema di Nyquist-Shannon
+Per trasformare un suono analogico in bit, un circuito chiamato **ADC** (*Analog-to-Digital Converter*) esegue due operazioni:
+1.  **Campionamento (*Sampling* — tempo):** Scatta "fotografie" (campioni) all'onda sonora a intervalli regolari.
+2.  **Quantizzazione (ampiezza):** Arrotonda ogni valore misurato al gradino numerico (livello) più vicino per tradurlo in binario.
+
+**Quanti campioni al secondo servono?** Lo stabilisce il **Teorema di Nyquist-Shannon**: per ricostruire un segnale senza distorsioni (*Aliasing*), la frequenza di campionamento (`fc`) deve essere **almeno il doppio** della frequenza massima (`fmax`) del segnale:
+
+**f<sub>c</sub> ≥ 2 · f<sub>max</sub>**
+
+*Esempio reale (CD Audio):* l'orecchio umano percepisce suoni fino a **`20.000 Hz`**. Applicando Nyquist serve campionare almeno a `40.000 Hz`: per questo lo standard CD Audio campiona esattamente a **`44.100 Hz`** (`44,1 kHz`).
+
+---
 
 :::tip[Idea chiave]
 Digitalizzare un segnale analogico richiede sempre due passi distinti: **Campionamento** (discretizza il *tempo*) e **Quantizzazione** (discretizza l'*ampiezza* arrotondando ai livelli disponibili).
@@ -110,27 +75,23 @@ Nel Teorema di Nyquist la frequenza di campionamento deve essere **almeno il dop
   <p><strong>Falso.</strong> Procede per valori discreti a scatti: è un perfetto esempio di sistema <strong>digitale</strong>.</p>
 </details>
 
+---
+
 ### Sintesi
 
-* **Il Binario contro il rumore:** Usare solo due stati fisici (Acceso/Spento) garantisce l'assoluta affidabilità. Nessuna interferenza elettrica può trasformare un segnale chiaramente acceso in uno spento.
-* **I Relè:** I primi interruttori dei computer erano elettromeccanici. Muovevano pezzi di metallo reali, risultando lenti, rumorosi e soggetti a usura (da qui nasce il termine "Bug" a causa di un insetto incastrato).
-* **Le Valvole Termoioniche:** Molto più veloci dei relè perché spostavano elettroni nel vuoto, ma enormi, affamate di energia e caldissime (si bruciavano come vecchie lampadine).
-* **Il Transistor:** L'invenzione a "stato solido" in Silicio che ha permesso l'informatica moderna. Si comporta come un rubinetto elettronico in cui una piccolissima corrente (nella Base) apre o chiude un flusso più grande (tra Collettore ed Emettitore). 
-* **Analogico vs Digitale:** Il mondo analogico è continuo e infinito (come uno scivolo). Il mondo digitale è discreto e fatto a salti (come le scale).
-* **ADC (Convertitore):** Trasforma la realtà analogica in digitale. Il *Campionamento* fotografa il segnale a intervalli di tempo regolari, mentre la *Quantizzazione* arrotonda i valori continui alle linee di livello binarie prefissate.
-* **Teorema di Nyquist:** Stabilisce che per convertire correttamente un'onda analogica senza distorcerla, la frequenza di campionamento deve essere sempre almeno il doppio della frequenza massima del segnale originale.
+*   **Binario contro il Rumore:** Due soli stati fisici (`0` e `1`) rendono i circuiti immuni alle interferenze elettriche.
+*   **Relè → Valvole → Transistor:** La miniaturizzazione a stato solido in silicio ha portato da pochi interruttori rumorosi a miliardi di transistor velocissimi per chip.
+*   **Analogico vs Digitale:** Analogico = continuo (scivolo); Digitale = discreto (scale).
+*   **ADC e Nyquist:** Un convertitore ADC digitalizza tramite *Campionamento* e *Quantizzazione* rispettando `fc ≥ 2 · fmax`.
+
 ---
 
 ### Glossario
 
-* **Semiconduttore:** Materiale (come il Silicio) che ha caratteristiche intermedie tra un conduttore e un isolante, la cui conduttività può essere controllata artificialmente.
-* **Stato Solido:** Tecnologia elettronica che non utilizza parti meccaniche in movimento né fragili tubi a vuoto di vetro.
-* **Relè:** Dispositivo elettromeccanico rumoroso e lento in cui un elettromagnete muove fisicamente un contatto di metallo per chiudere un circuito.
-* **Valvola Termoionica:** Antico componente elettronico in vetro che controlla il flusso di elettroni nel vuoto; veloce ma ingombrante e molto fragile.
-* **Transistor:** Componente elettronico a stato solido a base di Silicio. Funge da interruttore rapidissimo ed è il "mattoncino" fondamentale di tutti i computer odierni.
-* **Bug:** Termine inglese (insetto) usato universalmente per indicare un errore o un malfunzionamento in un sistema informatico, nato da un guasto meccanico causato da una vera falena.
-* **Segnale Analogico:** Grandezza fisica che varia in modo continuo nel tempo, potendo assumere un numero infinito di valori.
-* **Segnale Digitale:** Grandezza che può assumere solo un numero limitato e finito di valori discreti.
-* **ADC (Analog-to-Digital Converter):** Circuito elettronico che converte un segnale analogico continuo in una serie di valori numerici digitali.
-* **Campionamento (Sampling):** Processo di misurazione e prelievo di campioni da un segnale continuo a intervalli di tempo regolari.
-* **Quantizzazione:** Processo di arrotondamento del valore campionato alla linea di livello discreta più vicina.
+*   **Semiconduttore:** Materiale (come il silicio) la cui conducibilità elettrica può essere controllata artificialmente.
+*   **Relè / Valvola Termoionica:** Antichi interruttori rispettivamente elettromeccanici (lenti, da cui il termine *Bug*) ed elettronici a vetro (fragili e bollenti).
+*   **Transistor:** Interruttore elettronico a stato solido in silicio con tre terminali (Base, Collettore, Emettitore).
+*   **Segnale Analogico / Digitale:** L'analogico varia con continuità su infiniti valori; il digitale assume solo valori discreti e finiti.
+*   **ADC (*Analog-to-Digital Converter*):** Circuito che trasforma segnali analogici in sequenze di bit.
+*   **Campionamento / Quantizzazione:** Il campionamento misura il segnale a intervalli di tempo regolari; la quantizzazione arrotonda ogni misura al livello discreto più vicino.
+*   **Teorema di Nyquist:** Regola secondo cui la frequenza di campionamento deve essere almeno il doppio della frequenza massima del segnale per evitare *Aliasing*.

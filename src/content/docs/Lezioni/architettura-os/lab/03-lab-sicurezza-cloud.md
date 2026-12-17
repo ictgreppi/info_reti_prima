@@ -1,16 +1,16 @@
 ---
-title: "Lab 5 - Percorsi, Backup 3-2-1, Phishing e Licenze"
+title: "Lab 1.3 - Percorsi, Backup 3-2-1, Phishing e Licenze"
 description: "Cinque missioni pratiche guidate su percorsi assoluti e relativi, progettazione di un piano Backup 3-2-1, analisi di email di phishing, entropia password e licenze Creative Commons."
 ---
 
 ### Introduzione
 
-Questo laboratorio accompagna le lezioni `1.11` (*Software e Licenze*), `1.12` (*Percorsi, Backup e Cloud*) e la pagina di Educazione Civica (*Sicurezza Informatica e Difesa Digitale*). Attraverso **5 missioni pratiche** — svolgibili sia al PC sia in piccoli gruppi con discussione in aula — trasformeremo i principi teorici in abitudini professionali concrete.
+Questo laboratorio accompagna le lezioni `1.12` (*Software e Licenze*), `1.13` (*Percorsi, Backup e Cloud*) e la pagina di Educazione Civica (*Sicurezza Informatica e Difesa Digitale*). Attraverso **5 missioni pratiche** — svolgibili sia al PC sia in piccoli gruppi con discussione in aula — trasformeremo i principi teorici in abitudini professionali concrete.
 
 ---
 
 ### Missione 1: Navigazione nel File System con Percorsi Assoluti e Relativi
-*   **Collegamento Teorico:** Modulo 1.12 (Albero del File System, `.` e `..`).
+*   **Collegamento Teorico:** Modulo 1.13 (Albero del File System, `.` e `..`).
 *   **Strumento:** Prompt dei Comandi (`cmd`).
 
 **Istruzioni Passo-Passo:**
@@ -32,7 +32,7 @@ Questo laboratorio accompagna le lezioni `1.11` (*Software e Licenze*), `1.12` (
 ---
 
 ### Missione 2: Progettare un Piano di Backup 3-2-1
-*   **Collegamento Teorico:** Modulo 1.12 (Sincronizzazione ≠ Backup, Regola 3-2-1).
+*   **Collegamento Teorico:** Modulo 1.13 (Sincronizzazione ≠ Backup, Regola 3-2-1).
 
 **Scenario:** Immagina di lavorare per 3 mesi alla tua tesina di fine anno (documenti, codice Python e immagini). Valuta questi tre piani di salvataggio proposti da tre compagni e indica quali regole della **3-2-1** rispettano o violano:
 
@@ -103,7 +103,7 @@ Classifica queste quattro credenziali dalla **più debole** alla **più sicura**
 ---
 
 ### Missione 5: Trovare Risorse Legali con Licenza Creative Commons
-*   **Collegamento Teorico:** Modulo 1.11 (Diritto d'Autore e Creative Commons).
+*   **Collegamento Teorico:** Modulo 1.12 (Diritto d'Autore e Creative Commons).
 *   **Strumento:** Browser Web.
 
 **Istruzioni Passo-Passo:**

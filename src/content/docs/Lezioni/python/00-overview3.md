@@ -14,10 +14,10 @@ In questa unità passiamo dalla logica visiva dei diagrammi di flusso a un vero 
 | **3.3** | Decisioni e Logica | `if / elif / else`, indentazione PEP 8, `and/or/not`, *short-circuit* |
 | **3.4** | Iterazione | `while`, `for`, `range()`, `break`, `continue`, clausola `else` |
 | **3.5** | Liste | Array dinamici, indici negativi, slicing, mutabilità, `enumerate()` |
-| **3.6** | Strutture Avanzate | `tuple` (immutabilità/unpacking), `set` (insiemi), `dict` (tabelle hash) |
+| **3.6** | Tuple, Dizionari e Insiemi | `tuple` (immutabilità/unpacking), `dict` (chiave-valore e `.get()`), cenni a `set` |
 | **3.7** | Funzioni e Scope | `def`, `return`/`None`, riferimento all'oggetto, regola LEGB, moduli |
 | **3.8** | Errori e Qualità | Sintassi vs Runtime vs Logica, `try/except`, principio DRY e *edge cases* |
 
 :::tip[Collegamento con il Laboratorio]
-Gli script completi e commentati (`3.2 – 3.6`) e le 18 tracce di esercizi graduati sono raccolti nella sezione dedicata: [**Lab 3.1 - Raccolta Script Python**](/info_reti_prima/lezioni/laboratorio/04-lab-python-script/) e [**Lab 3.2 - Palestra Python**](/info_reti_prima/lezioni/laboratorio/05-lab-python-esercizi/).
+Gli script completi e commentati (`3.2 – 3.6`) e le 18 tracce di esercizi graduati si trovano nel sottomodulo dedicato: [**Lab 3.1 - Raccolta Script Python**](/info_reti_prima/lezioni/python/lab/01-lab-python-script/) e [**Lab 3.2 - Palestra Python**](/info_reti_prima/lezioni/python/lab/02-lab-python-esercizi/).
 :::

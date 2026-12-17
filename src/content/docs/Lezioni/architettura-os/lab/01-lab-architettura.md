@@ -1,5 +1,5 @@
 ---
-title: Lab 1 - Architettura, Logica e OS
+title: Lab 1.1 - Architettura, Logica e OS
 description: Sei missioni pratiche di laboratorio su CLI, processi, porte logiche, campionamento audio, pixel RGB ed estensioni file.
 ---
 
@@ -15,7 +15,7 @@ In questo modulo abbandoneremo i concetti teorici ed entreremo direttamente nel 
 
 #### Missione 1: Gli Esploratori del File System (La Linea di Comando - CLI)
 *   **Obiettivo:** Comprendere la differenza tra GUI e CLI, imparando a navigare nell'albero del File System senza usare il mouse.
-*   **Collegamento Teorico:** Modulo 1.10 (Interfacce e Astrazione).
+*   **Collegamento Teorico:** Modulo 1.11 (Interfacce GUI vs CLI).
 *   **Strumento:** Prompt dei comandi (Windows).
 
 **Istruzioni Passo-Passo:**
@@ -36,7 +36,7 @@ In questo modulo abbandoneremo i concetti teorici ed entreremo direttamente nel 
 
 #### Missione 2: I "Vigili Urbani" della RAM (Task Manager e Processi)
 *   **Obiettivo:** Osservare la differenza tra un programma (inattivo su disco) e un processo (attivo in RAM), comprendendo il ruolo dello Scheduler.
-*   **Collegamento Teorico:** Modulo 1.10 (Processi, RAM, CPU e Multitasking).
+*   **Collegamento Teorico:** Modulo 1.11 (Processi, RAM, CPU e Multitasking).
 *   **Strumento:** Gestione Attività (Task Manager) di Windows.
 
 **Istruzioni Passo-Passo:**
@@ -96,8 +96,8 @@ In questo modulo abbandoneremo i concetti teorici ed entreremo direttamente nel 
 4. Ad un certo punto, la linea fluida scomparirà. Al suo posto, vedrete una serie di piccoli punti grigi o blu collegati da segmenti dritti. Ognuno di quei punti è un **campione** (*sample*): una misurazione numerica della vostra voce scattata in una frazione infinitesimale di secondo.
 
 > **La Sfida della Missione (Rompere il Teorema di Nyquist):**
-> Ascoltate la vostra registrazione a velocità normale: la qualità è ottima perché il file è registrato a $44.100\text{ Hz}$ (44.100 "fotografie" del suono al secondo).
-> Ora andate nel menu in basso a sinistra o nelle impostazioni di esportazione della traccia e cambiate la frequenza di campionamento (*Project Rate*) impostando un valore bassissimo, ad esempio **$8.000\text{ Hz}$** o addirittura **$2.000\text{ Hz}$**.
+> Ascoltate la vostra registrazione a velocità normale: la qualità è ottima perché il file è registrato a **`44.100 Hz`** (44.100 "fotografie" del suono al secondo).
+> Ora andate nel menu in basso a sinistra o nelle impostazioni di esportazione della traccia e cambiate la frequenza di campionamento (*Project Rate*) impostando un valore bassissimo, ad esempio **`8.000 Hz`** o addirittura **`2.000 Hz`**.
 > Riproducete l'audio. Noterete che la voce è diventata metallica, gracchiante, quasi robotica. Avendo ridotto drasticamente il numero di campioni al secondo, avete violato la regola di Nyquist: il computer non ha più abbastanza punti per ricostruire fedelmente l'onda sonora originale, generando distorsione.
 
 ---
@@ -109,7 +109,7 @@ In questo modulo abbandoneremo i concetti teorici ed entreremo direttamente nel 
 
 **Istruzioni Passo-Passo:**
 1. Aprite il classico programma **Microsoft Paint** (o *Paint.NET*).
-2. Andate su *File -> Proprietà* (o ridimensiona immagine) e impostate la dimensione dell'immagine a esattamente **$20 \times 20\text{ pixel}$**. Lo spazio di lavoro diventerà un quadratino microscopico al centro dello schermo.
+2. Andate su *File -> Proprietà* (o ridimensiona immagine) e impostate la dimensione dell'immagine a esattamente **`20 × 20 pixel`**. Lo spazio di lavoro diventerà un quadratino microscopico al centro dello schermo.
 3. Selezionate lo strumento zoom e ingrandite al massimo l'area di lavoro (fino all'800%). Se state usando un programma avanzato, attivate l'opzione "Mostra griglia dei pixel".
 4. Selezionate lo strumento matita, scegliete un colore e fate un singolo clic sulla tela. Noterete che non avete tracciato una linea fluida, ma avete colorato un singolo, perfetto quadratino. Quello è un **Pixel** (*Picture Element*), l'unità fondamentale delle immagini Raster.
 5. Disegnate una faccina sorridente (*smiley*) colorando i singoli quadratini uno a uno (Pixel Art). Notate come le linee diagonali appaiano a "gradini" (effetto *aliasing*).
@@ -131,7 +131,7 @@ In questo modulo abbandoneremo i concetti teorici ed entreremo direttamente nel 
 
 #### Missione 6: Il Mistero delle Estensioni (Come l'OS Legge i File)
 *   **Obiettivo:** Capire che l'estensione di un file è solo un'etichetta di astrazione per il Sistema Operativo e che il vero contenuto di un file è determinato dalla sua codifica interna.
-*   **Collegamento Teorico:** Moduli 1.10 e 1.12 (Astrazione, File System ed Estensioni).
+*   **Collegamento Teorico:** Moduli 1.10 e 1.13 (Astrazione, File System ed Estensioni).
 *   **Strumento:** File System di Windows, Blocco Note.
 
 **Istruzioni Passo-Passo:**

@@ -63,7 +63,7 @@ Il processore sa solo fare calcoli matematici. Come facciamo a salvare una parol
 
 *   **1. Codice ASCII (7 bit):** Negli anni '60, i pionieri dell'informatica in America crearono l'American Standard Code for Information Interchange. Usando 7 bit, forniva 128 combinazioni. Erano sufficienti per l'alfabeto inglese (senza accenti), i numeri, la punteggiatura e i comandi per le telescriventi (come "vai a capo"). In ASCII, la lettera maiuscola "A" equivale al decimale 65 (in binario `1000001`).
 *   **2. ASCII Esteso (8 bit):** Quando i computer arrivarono in Europa, c'era un problema: mancavano le lettere accentate (è, à, ù) e simboli locali come la £. Aggiungendo un ottavo bit (arrivando a un Byte intero), si passò a 256 combinazioni. Tuttavia, i russi usavano quei nuovi spazi per il cirillico, i greci per l'alfabeto greco. Un documento salvato a Roma risultava illeggibile se aperto a Mosca.
-*   **3. Unicode e UTF-8 (Fino a 32 bit):** L'arrivo di Internet rese inaccettabile la frammentazione. Nel 1991 nacque Unicode, uno standard globale monumentale. Usando fino a 4 Byte per carattere, Unicode può rappresentare oltre 4 miliardi di combinazioni. Contiene tutti gli alfabeti del mondo (inclusi Kanji giapponesi, geroglifici egizi) e, ovviamente, tutte le **Emoji**. Quando mandate l'emoji della pizza, state inviando il codice Unicode `U+1F355`, che ogni telefono del mondo sa tradurre in pixel.
+*   **3. Unicode e UTF-8 (Fino a 4 Byte per carattere):** L'arrivo di Internet rese inaccettabile la frammentazione. Nel 1991 nacque Unicode, uno standard globale monumentale. Lo spazio dei codici Unicode definisce esattamente **1.114.112 simboli** (`U+0000`–`U+10FFFF`, cioè 21 bit utili; nella codifica **UTF-8**, che usa da 1 a 4 Byte per carattere, alcuni bit di prefisso indicano quanti byte compongono il simbolo). Unicode contiene tutti gli alfabeti del mondo (inclusi Kanji giapponesi e geroglifici egizi) e, ovviamente, tutte le **Emoji**: quando mandate l'emoji della pizza, state inviando il codice Unicode `U+1F355`, che ogni telefono del mondo sa tradurre in pixel.
 
 #### 4. La Rappresentazione delle Immagini: Bitmap vs Vettoriale
 Anche fotografie e disegni devono essere digitalizzati (tradotti in bit). Esistono due grandi filosofie per farlo:
@@ -89,103 +89,29 @@ Invece di avere mille pixel neri per disegnare un cerchio, il file contiene una 
 
 ---
 
-### Esercizi Interattivi
-*Usa un foglio di carta per fare i calcoli, poi clicca sulla riga per scoprire il risultato e la spiegazione.*
+:::tip[Idea chiave]
+Qualsiasi informazione nel computer — numeri, testi (`ASCII`/`Unicode`) o immagini (`Bitmap RGB` vs `Vettoriale`) — è una sequenza di bit interpretata secondo una precisa **convenzione di codifica**.
+:::
 
-#### 1. Da Binario a Decimale (Base 2 ➔ Base 10)
+:::tip[Palestra di conversioni in laboratorio]
+Per allenarti con 12 esercizi guidati su tutte le conversioni (Base 2, Base 10 e Base 16), apri la scheda [**Lab 1.2 - Esercizi di Conversione**](/info_reti_prima/lezioni/architettura-os/lab/02-lab-conversioni/).
+:::
+
+### Mettiti alla prova (Domande Flash)
 
 <details>
-  <summary><strong>Esercizio 1.1:</strong> Quanto vale in decimale il numero binario <code>1010</code>?</summary>
-  <br />
-  <strong>Risultato: 10</strong>
-  <br /><em>Spiegazione:</em> Applicando le potenze di 2 da destra (1, 2, 4, 8): (1 x 8) + (0 x 4) + (1 x 2) + (0 x 1) = 8 + 2 = 10.
+  <summary><strong>1. Domanda rapida:</strong> Quanto vale in decimale il numero binario <code>10110</code>?</summary>
+  <p>Vale <strong>22</strong>: <code>(1 × 16) + (0 × 8) + (1 × 4) + (1 × 2) + (0 × 1) = 16 + 4 + 2 = 22</code>.</p>
 </details>
 
 <details>
-  <summary><strong>Esercizio 1.2:</strong> Quanto vale in decimale il numero binario <code>10011</code>?</summary>
-  <br />
-  <strong>Risultato: 19</strong>
-  <br /><em>Spiegazione:</em> Le potenze da destra sono 1, 2, 4, 8, 16. Quindi: (1 x 16) + (0 x 8) + (0 x 4) + (1 x 2) + (1 x 1) = 16 + 2 + 1 = 19.
-</details>
-
-#### 2. Da Decimale a Binario (Base 10 ➔ Base 2)
-
-<details>
-  <summary><strong>Esercizio 2.1:</strong> Traduci il numero decimale <code>14</code> in binario.</summary>
-  <br />
-  <strong>Risultato: 1110</strong>
-  <br /><em>Spiegazione:</em> Divisioni successive per 2: 14 / 2 = 7 (Resto 0); 7 / 2 = 3 (Resto 1); 3 / 2 = 1 (Resto 1); 1 / 2 = 0 (Resto 1). Leggendo i resti dal basso verso l'alto: 1110.
+  <summary><strong>2. Domanda rapida:</strong> Perché un programmatore preferisce scrivere <code>FF</code> in esadecimale invece di <code>11111111</code> in binario?</summary>
+  <p>Perché ogni cifra esadecimale riassume esattamente <strong>4 bit</strong> (<code>16 = 2⁴</code>), rendendo le sequenze lunghe 4 volte più compatte e facili da leggere senza perdere il legame diretto col binario.</p>
 </details>
 
 <details>
-  <summary><strong>Esercizio 2.2:</strong> Traduci il numero decimale <code>25</code> in binario.</summary>
-  <br />
-  <strong>Risultato: 11001</strong>
-  <br /><em>Spiegazione:</em> 25 / 2 = 12 (Resto 1); 12 / 2 = 6 (Resto 0); 6 / 2 = 3 (Resto 0); 3 / 2 = 1 (Resto 1); 1 / 2 = 0 (Resto 1). Letti dal basso: 11001.
-</details>
-
-#### 3. Da Binario a Esadecimale (Base 2 ➔ Base 16)
-
-<details>
-  <summary><strong>Esercizio 3.1:</strong> Converti il numero binario <code>11010101</code> in Esadecimale.</summary>
-  <br />
-  <strong>Risultato: D5</strong>
-  <br /><em>Spiegazione:</em> Dividiamo in gruppi di quattro bit: <code>1101</code> e <code>0101</code>. Il primo gruppo (1101) vale 13, ovvero la lettera <strong>D</strong>. Il secondo (0101) vale <strong>5</strong>. Unendoli otteniamo D5.
-</details>
-
-<details>
-  <summary><strong>Esercizio 3.2:</strong> Converti il numero binario <code>101011</code> in Esadecimale.</summary>
-  <br />
-  <strong>Risultato: 2B</strong>
-  <br /><em>Spiegazione:</em> Dato che i bit sono sei, aggiungiamo due zeri a sinistra per fare gruppi da 4: <code>0010</code> e <code>1011</code>. Il primo gruppo vale <strong>2</strong>. Il secondo vale 11, ovvero <strong>B</strong>. Risultato: 2B.
-</details>
-
-#### 4. Da Esadecimale a Binario (Base 16 ➔ Base 2)
-
-<details>
-  <summary><strong>Esercizio 4.1:</strong> Converti il valore esadecimale <code>A3</code> in Binario.</summary>
-  <br />
-  <strong>Risultato: 10100011</strong>
-  <br /><em>Spiegazione:</em> Si traduce ogni singola cifra in 4 bit esatti. <strong>A</strong> (10) diventa <code>1010</code>. <strong>3</strong> diventa <code>0011</code>. Unendoli si ottiene 10100011.
-</details>
-
-<details>
-  <summary><strong>Esercizio 4.2:</strong> Converti il valore esadecimale <code>1F</code> in Binario.</summary>
-  <br />
-  <strong>Risultato: 00011111 (o semplicemente 11111)</strong>
-  <br /><em>Spiegazione:</em> <strong>1</strong> diventa <code>0001</code>. <strong>F</strong> (15) diventa <code>1111</code>. Risultato: 00011111.
-</details>
-
-#### 5. Da Decimale a Esadecimale (Base 10 ➔ Base 16)
-
-<details>
-  <summary><strong>Esercizio 5.1:</strong> Converti il decimale <code>45</code> in Esadecimale.</summary>
-  <br />
-  <strong>Risultato: 2D</strong>
-  <br /><em>Spiegazione:</em> Si divide per 16. 45 / 16 = 2 con il resto di 13. Il resto 13 corrisponde alla lettera <strong>D</strong>. L'ultimo quoziente è <strong>2</strong>. Letti al contrario: 2D.
-</details>
-
-<details>
-  <summary><strong>Esercizio 5.2:</strong> Converti il decimale <code>255</code> in Esadecimale.</summary>
-  <br />
-  <strong>Risultato: FF</strong>
-  <br /><em>Spiegazione:</em> 255 / 16 = 15 con il resto di 15. Il quoziente 15 è <strong>F</strong>, e il resto 15 è anch'esso <strong>F</strong>. Risultato: FF (il massimo valore di un Byte).
-</details>
-
-#### 6. Da Esadecimale a Decimale (Base 16 ➔ Base 10)
-
-<details>
-  <summary><strong>Esercizio 6.1:</strong> Quanto vale in decimale la stringa esadecimale <code>2A</code>?</summary>
-  <br />
-  <strong>Risultato: 42</strong>
-  <br /><em>Spiegazione:</em> Si moltiplica ogni cifra per le potenze di 16 (da destra a sinistra). <strong>A</strong> (10) moltiplicato per 1 = 10. <strong>2</strong> moltiplicato per 16 = 32. Sommiamo: 32 + 10 = 42.
-</details>
-
-<details>
-  <summary><strong>Esercizio 6.2:</strong> Quanto vale in decimale la stringa esadecimale <code>C4</code>?</summary>
-  <br />
-  <strong>Risultato: 196</strong>
-  <br /><em>Spiegazione:</em> <strong>4</strong> moltiplicato per 1 = 4. La lettera <strong>C</strong> (12) moltiplicata per 16 = 192. Sommiamo: 192 + 4 = 196.
+  <summary><strong>3. Vero o Falso:</strong> Un'immagine vettoriale (es. <code>.svg</code>) sgrana se viene ingrandita al 1000% su un cartellone pubblicitario.</summary>
+  <p><strong>Falso.</strong> A differenza delle immagini Bitmap (fatte di pixel), le immagini vettoriali salvano formule geometriche matematiche e mantengono nitidezza perfetta a qualsiasi ingrandimento.</p>
 </details>
 
 ---

@@ -1,113 +1,94 @@
 ---
-title: "1.11 Il Mondo del Software: Categorie, Diritto d'Autore e Licenze"
-description: "Classificazione del software (di base, applicativo, di sviluppo), codice sorgente vs eseguibile, diritto d'autore, software proprietario, freeware, Open Source e licenze Creative Commons."
+title: "1.11 Interfacce (GUI vs CLI), Processi, Scheduler e Multitasking"
+description: "Confronto tra interfaccia grafica (GUI) e riga di comando (CLI), distinzione tra Programma e Processo, identificativo PID, ruolo dello Scheduler e funzionamento del Multitasking."
 ---
 
 ### Introduzione
 
-Nella lezione `1.10` abbiamo tracciato la distinzione tra **Hardware** (il corpo fisico) e **Software** (la mente logica) e abbiamo conosciuto il Sistema Operativo. Quando però utilizziamo un computer o uno smartphone, entriamo in contatto ogni giorno con decine di programmi diversissimi tra loro: sistemi operativi, browser, videogiochi, ambienti di programmazione, app gratuite, abbonamenti e risorse scaricate da Internet.
+Nella lezione `1.10` abbiamo esplorato il Sistema Operativo dall'interno — scoprendo il Bootstrap, l'Astrazione e il Modello a Cipolla — e ci siamo fermati sulla sua "buccia" esterna: la **Shell (Interfaccia Utente)**.
 
-Per un futuro tecnico informatico, conoscere il mondo del software significa capire due aspetti fondamentali: **come si classificano i software** in base al loro ruolo nella macchina, e **quali diritti e doveri legali** (le **Licenze**) regolano l'uso, la copia e la modifica del codice e dei contenuti digitali. Scopriremo in particolare perché **"gratuito"** e **"Open Source"** non significano affatto la stessa cosa.
+Oggi facciamo il passo successivo e rispondiamo a due domande concrete che riguardano l'uso quotidiano del PC: **in quali modi possiamo dare ordini al Sistema Operativo?** (mouse e finestre contro terminale testuale) e **come riesce il computer a far girare contemporaneamente Spotify, il browser con dieci schede aperte e l'antivirus senza andare in tilt?** Scopriremo **GUI vs CLI**, la differenza tra **Programma** e **Processo**, il ruolo dello **Scheduler** e il segreto del **Multitasking**.
 
 ---
 
 ### Sviluppo dell'Argomento
 
-#### 1. Classificazione del Software
-Tutto il software che gira su un computer si divide in tre grandi famiglie funzionali:
+#### 1. GUI vs CLI: Due Modi di Parlare con l'OS
+La "buccia" del Sistema Operativo — l'interfaccia che ci permette di impartire comandi — esiste in due forme fondamentali, che convivono su tutti i computer moderni:
 
-1.  **Software di Base (o di Sistema):** È lo strato indispensabile per far funzionare la macchina e renderla utilizzabile. Comprende:
-    *   il **Sistema Operativo** (Windows, Linux, macOS, Android, iOS);
-    *   il **Firmware** (BIOS/UEFI sulla scheda madre);
-    *   i **Driver** (piccoli traduttori che spiegano al Kernel come dialogare con una specifica stampante, scheda video o scheda di rete);
-    *   le **Utility di sistema** (antivirus, gestori di dischi, strumenti di diagnostica).
-2.  **Software Applicativo:** È l'insieme dei programmi pensati per risolvere problemi concreti dell'utente finale: suite da ufficio (videoscrittura, fogli di calcolo, presentazioni), browser web, editor grafici e audio, videogiochi, gestionali aziendali e app di messaggistica.
-3.  **Software di Sviluppo (Strumenti per Programmatori):** È la categoria "ponte" usata dagli informatici per creare nuovi programmi: editor di codice, **IDE** (come Visual Studio Code), **compilatori**, **interpreti** (come Python) e strumenti di debugging.
+*   **GUI (*Graphical User Interface* — Interfaccia Grafica):** È l'interfaccia visiva a cui siamo abituati (Windows, macOS, Android, iOS). Sfrutta la *metafora della scrivania*: finestre, icone, menu e puntatore del mouse o tocco sullo schermo. È nata nei laboratori Xerox PARC e si è diffusa con Macintosh e Windows (`1.2`).
+*   **CLI (*Command Line Interface* — Interfaccia a Riga di Comando):** È il terminale testuale (Prompt dei comandi `CMD` / PowerShell su Windows, `Bash` su Linux e macOS). Niente mouse né icone: si comunicano ordini precisi scrivendo comandi sulla tastiera.
 
-#### 2. Codice Sorgente vs Codice Eseguibile
-Per capire come funzionano le licenze software, bisogna prima ricordare una distinzione tecnica chiave (introdotta nella lezione `1.9`):
-*   **Codice Sorgente (*Source Code*):** È il testo leggibile scritto dal programmatore (es. file `.py`, `.c`, `.java`). È la "ricetta" completa del programma: chi possiede il sorgente può capire esattamente cosa fa il software, verificare che non contenga errori o funzioni nascoste e modificarlo.
-*   **Codice Eseguibile (Binario):** È la versione tradotta in codice macchina (`0` e `1`, es. file `.exe`) pronta per la CPU. Chi riceve solo l'eseguibile può usare il programma ("mangiare la torta"), ma non può leggerne né modificarne facilmente la ricetta!
+| Caratteristica | GUI (Interfaccia Grafica) | CLI (Riga di Comando) |
+| :--- | :--- | :--- |
+| **Modalità d'uso** | Mouse, touchscreen, icone e menu visivi. | Tastiera e comandi testuali precisi. |
+| **Facilità di apprendimento** | **Alta** (*user-friendly*): si impara esplorando visivamente. | **Bassa all'inizio**: bisogna conoscere i nomi e la sintassi dei comandi. |
+| **Consumo di risorse** | **Elevato**: disegnare finestre e animazioni impegna CPU, GPU e RAM. | **Minimo**: occupa pochissima RAM ed è istantanea. |
+| **Automazione compiti ripetitivi** | Lenta (es. rinominare a mano 1.000 file col mouse). | **Fulminea**: un solo comando o script elabora migliaia di file in un secondo. |
+| **Uso tipico** | Utenti quotidiani, grafica, video, navigazione web. | Programmatori, amministratori di server Linux, sicurezza informatica. |
 
-#### 3. Diritto d'Autore e Modelli di Licenza Software
-Un programma informatico è un'opera dell'ingegno protetta dal **Diritto d'Autore (*Copyright*)** esattamente come un libro o una canzone. Quando installiamo un software non lo "compriamo" davvero come se fosse una bicicletta: acquistiamo (o riceviamo gratuitamente) una **Licenza d'uso**, cioè un contratto che stabilisce cosa siamo autorizzati a fare.
+#### 2. Dal Disco alla RAM: Programma vs Processo
+Il Sistema Operativo non si limita a mostrare un'interfaccia: svolge anche il ruolo di rigoroso "vigile urbano" della memoria RAM e del processore. Per capirlo, bisogna distinguere nettamente due concetti:
 
-| Modello di Licenza | Costo | Codice Sorgente | Cosa si Può Fare | Esempi Comuni |
-| :--- | :--- | :--- | :--- | :--- |
-| **Proprietario (Commerciale)** | A pagamento (o abbonamento) | **Chiuso** (segreto) | Solo usare il programma nei limiti del contratto (**EULA**); vietato copiare, distribuire o modificare. | Microsoft Windows, Adobe Photoshop, molti videogiochi. |
-| **Freeware** | **Gratuito** | **Chiuso** (segreto) | Uso gratuito, ma il proprietario mantiene tutti i diritti: non si può vedere né modificare il sorgente. | Discord, WhatsApp, molti lettori PDF gratuiti. |
-| **Shareware / Freemium** | Gratuito limitato / prova | **Chiuso** | Prova gratuita a tempo o funzioni base gratuite, con funzioni avanzate a pagamento. | Spotify Free, WinRAR, molti giochi mobile. |
-| **Software Libero / Open Source** | Quasi sempre gratuito (ma vendibile!) | **Aperto** (pubblico) | Chiunque può studiare, modificare e redistribuire il codice rispettando i termini della licenza. | **Linux**, **Python**, **VS Code**, **Firefox**, **Audacity**, **LibreOffice**. |
+*   **Programma (statico):** È il file eseguibile chiuso e fermo sulla memoria di massa (SSD/HDD). Immaginatelo come un **libro di ricette chiuso sullo scaffale**: contiene tutte le istruzioni, ma non sta facendo nulla.
+*   **Processo (dinamico):** È un programma **in esecuzione**. Nel momento in cui facciamo doppio clic sull'icona, il Sistema Operativo carica le sue istruzioni dal disco nella **RAM** e gli assegna uno spazio di memoria e un codice numerico univoco chiamato **PID** (*Process Identifier*), che serve a distinguerlo da tutti gli altri processi aperti.
 
-##### Le Quattro Libertà del Software Libero e le Licenze Open Source
-Negli anni '80 l'informatico **Richard Stallman** fondò il movimento del **Software Libero (*Free Software*)**, precisando che *free* in inglese significa *"libero come libertà di parola, non gratis come birra gratis"*. Un software è libero se garantisce **4 libertà fondamentali**:
-*   **Libertà 0:** eseguire il programma per qualsiasi scopo;
-*   **Libertà 1:** studiare come funziona e modificarlo (prerequisito: accesso al **codice sorgente**);
-*   **Libertà 2:** redistribuire copie per aiutare altri;
-*   **Libertà 3:** migliorare il programma e distribuire i miglioramenti alla comunità.
+Esistono processi in **foreground** (in primo piano, con cui interagiamo direttamente, come il browser) e processi in **background** (attivi dietro le quinte, come l'antivirus, gli aggiornamenti o la gestione della rete Wi-Fi).
 
-Le due famiglie di licenze Open Source più diffuse al mondo sono:
-*   **Licenze Copyleft (es. GNU GPL):** Se modifichi e redistribuisci il programma, **sei obbligato** a rilasciare anche la tua versione con la stessa licenza libera (garantisce che il codice resti libero per sempre — è la licenza del kernel **Linux**).
-*   **Licenze Permissive (es. MIT, Apache):** Permettono di riutilizzare liberamente il codice persino dentro software commerciali chiusi, purché si citi l'autore originale.
+#### 3. Il Traffico nella CPU: Scheduler e Multitasking
+Se aprite *Gestione Attività* (*Task Manager*) sul PC, scoprirete che dentro la RAM convivono **decine o centinaia di processi contemporaneamente**, e tutti chiedono di usare la CPU per fare calcoli.
 
-*Perché l'Open Source è vitale in informatica?* Oggi oltre il 90% dei server di Internet, dei supercomputer e delle piattaforme di Intelligenza Artificiale (incluso **Python**!) si basa su software Open Source, perché migliaia di sviluppatori nel mondo controllano il codice, correggono bug e migliorano la sicurezza in modo trasparente.
+Un singolo nucleo (*core*) della CPU, però, può fisicamente eseguire **una sola istruzione alla volta**. Come fa allora il computer a farci ascoltare musica mentre scriviamo un documento e scarichiamo un file?
 
-#### 4. Oltre il Codice: Le Licenze Creative Commons (CC)
-Quando preparate una presentazione, un sito scolastico o una tesina e cercate foto, disegni o testi su Internet, **tutto ciò che trovate su Google è protetto da Copyright**, anche se non compare il simbolo `©`! Usarlo senza permesso è una violazione del diritto d'autore.
+Interviene un modulo speciale del Kernel chiamato **Scheduler** (il pianificatore):
+1.  Mette in coda i processi pronti e decide le loro priorità.
+2.  Assegna la CPU al primo processo per una frazione minuscola di secondo (**Time-Slicing**, pochi millisecondi).
+3.  Sospende il primo processo, salva il punto a cui era arrivato e passa la CPU al secondo processo, poi al terzo, e così via ciclicamente.
 
-Per condividere legalmente opere culturali e didattiche, esistono le **Licenze Creative Commons (CC)**, costruite combinando quattro semplici clausole:
-*   **`BY` (Attribuzione):** Puoi usare l'opera purché **citi l'autore** originale (presente in quasi tutte le licenze CC).
-*   **`NC` (Non Commerciale):** Non puoi usarla a scopo di lucro.
-*   **`SA` (Condividi allo stesso modo):** Se modifichi l'opera, devi condividerla con la stessa licenza (come su **Wikipedia**, che usa `CC BY-SA`).
-*   **`ND` (Non opere derivate):** Puoi condividere l'opera solo così com'è, senza modificarla.
+Questo scambio avviene **migliaia di volte al secondo**: per i nostri sensi umani sembra che tutto proceda davvero in parallelo. Questa potentissima illusione si chiama **Multitasking**. Nei processori moderni **multi-core**, lo Scheduler distribuisce inoltre i processi tra più nuclei fisici, unendo vero parallelismo e multitasking.
 
-Esiste inoltre **`CC0`** (Pubblico Dominio), con cui l'autore rinuncia a tutti i diritti consentendo qualsiasi utilizzo libero.
+Quando un programma contiene un errore grave o satura la CPU/RAM rifiutando di collaborare, il sistema rallenta o si blocca (*freeze*): in quel caso è il Sistema Operativo (tramite *Task Manager*) che può forzare la chiusura del processo bloccato e liberare la memoria.
 
 :::tip[Idea chiave]
-**Freeware** significa soltanto *gratuito* (ma a codice chiuso); **Open Source** significa *codice sorgente aperto* che puoi studiare, verificare e migliorare. La trasparenza del codice è il motivo per cui gran parte di Internet e della ricerca scientifica si affida a tecnologie Open Source.
+La **GUI** privilegia la facilità visiva, la **CLI** la velocità e l'automazione. Dietro entrambe, lo **Scheduler** alterna migliaia di volte al secondo i **Processi** caricati in RAM, creando l'illusione fluida del **Multitasking**.
 :::
 
 :::caution[Errore tipico in verifica]
-Attenzione a due falsi miti molto frequenti:
-1. *"Tutto ciò che si trova su Google Immagini è gratis e libero"* → **Falso!** Serve verificare che l'immagine abbia una licenza **Creative Commons** o sia di pubblico dominio.
-2. *"Un software piratato (craccato) è solo una copia gratuita"* → **Falso!** Oltre a essere illegale, i programmi "craccati" sono uno dei veicoli principali con cui vengono installati **Trojan e Ransomware** nei PC.
+Non confondere **Programma** e **Processo**: il programma è statico e fermo sul disco; il processo è vivo e dinamico in RAM, identificato da un **PID** univoco. Lo stesso programma aperto due volte genera due processi distinti con PID diversi!
 :::
 
 ### Mettiti alla prova (Domande Flash)
 
 <details>
-  <summary><strong>1. Domanda rapida:</strong> Qual è la differenza fondamentale tra un software <em>Freeware</em> e un software <em>Open Source</em>?</summary>
-  <p>Il <strong>Freeware</strong> è gratuito ma mantiene il codice sorgente chiuso e non modificabile; l'<strong>Open Source</strong> rende pubblico il codice sorgente permettendo di studiarlo, modificarlo e redistribuirlo secondo la licenza.</p>
+  <summary><strong>1. Vero o Falso:</strong> La CLI (riga di comando) consuma più RAM della GUI perché richiede di scrivere comandi precisi.</summary>
+  <p><strong>Falso.</strong> È l'opposto: la <strong>CLI</strong> è solo testuale e leggerissima, mentre la <strong>GUI</strong> richiede molte più risorse di CPU e RAM per disegnare finestre, icone e animazioni.</p>
 </details>
 
 <details>
-  <summary><strong>2. Domanda rapida:</strong> Cosa significa la licenza Creative Commons <code>CC BY-NC-SA</code> su una fotografia?</summary>
-  <p>Puoi usarla e modificarla purché <strong>citi l'autore</strong> (<code>BY</code>), <strong>non</strong> la usi a scopo commerciale (<code>NC</code>) e condivida l'eventuale opera derivata con la <strong>stessa licenza</strong> (<code>SA</code>).</p>
+  <summary><strong>2. Domanda rapida:</strong> Che differenza c'è tra un Programma e un Processo, e a cosa serve il PID?</summary>
+  <p>Il <strong>Programma</strong> è statico e salvato sul disco; il <strong>Processo</strong> è il programma caricato attivamente in RAM in esecuzione. Il <strong>PID</strong> (<em>Process Identifier</em>) è il numero univoco assegnato dall'OS per identificare ogni singolo processo.</p>
 </details>
 
 <details>
-  <summary><strong>3. Vero o Falso:</strong> I driver di una scheda video fanno parte del Software Applicativo.</summary>
-  <p><strong>Falso.</strong> I driver fanno parte del <strong>Software di Base</strong> (di sistema), perché permettono al Kernel di comunicare con l'hardware.</p>
+  <summary><strong>3. Domanda rapida:</strong> Come riesce un singolo core della CPU a dare l'illusione del Multitasking?</summary>
+  <p>Grazie allo <strong>Scheduler</strong>, che assegna la CPU a ciascun processo per pochi millisecondi a turno (<em>Time-Slicing</em>), alternandoli migliaia di volte al secondo.</p>
 </details>
 
 ---
 
 ### Sintesi
 
-*   **Tre Categorie di Software:** *Software di Base* (OS, firmware, driver), *Software Applicativo* (programmi per l'utente) e *Software di Sviluppo* (IDE, compilatori, interpreti).
-*   **Sorgente vs Eseguibile:** Il codice sorgente è la "ricetta" leggibile dall'uomo; l'eseguibile binario è la traduzione opaca eseguita dalla CPU.
-*   **Licenze Software:** Il software è regolato dal diritto d'autore tramite licenze: *Proprietario* (chiuso, EULA), *Freeware* (gratuito ma chiuso), *Shareware/Freemium* e *Software Libero / Open Source* (codice aperto, licenze *copyleft* come GPL o *permissive* come MIT).
-*   **Creative Commons:** Standard internazionale (`BY`, `NC`, `SA`, `ND`, `CC0`) per condividere e riutilizzare legalmente immagini, testi e materiali didattici.
+*   **GUI vs CLI:** La GUI è grafica e intuitiva (mouse/touch), ideale per l'uso quotidiano; la CLI è testuale, leggerissima e imbattibile per automatizzare compiti su server e laboratori tecnici.
+*   **Programma vs Processo:** Il programma è codice fermo sul disco; quando viene avviato ed entra in RAM diventa un **Processo** identificato da un **PID**.
+*   **Scheduler e Multitasking:** Lo Scheduler gestisce la coda dei processi in RAM e assegna loro micro-turni di CPU (*Time-Slicing*), creando l'illusione che decine di programmi lavorino simultaneamente.
 
 ---
 
 ### Glossario
 
-*   **Software di Base (di Sistema):** Insieme dei programmi essenziali per gestire l'hardware e offrire servizi agli altri software (OS, firmware, driver).
-*   **Software Applicativo:** Programma progettato per svolgere attività specifiche richieste dall'utente finale (browser, editor, fogli di calcolo, giochi).
-*   **Driver:** Software di sistema specializzato che traduce i comandi del Sistema Operativo in istruzioni comprensibili a una specifica periferica hardware.
-*   **Licenza d'Uso (EULA):** Contratto legale tra autore/produttore e utente che definisce diritti, limiti e condizioni di utilizzo di un software.
-*   **Freeware:** Software distribuito gratuitamente ma a codice sorgente chiuso e soggetto a restrizioni proprietarie.
-*   **Open Source / Software Libero:** Modello di sviluppo e licenza che rende pubblico il codice sorgente, consentendo di studiarlo, modificarlo e redistribuirlo.
-*   **Copyleft (es. GPL):** Clausola delle licenze libere che impone di rilasciare eventuali modifiche derivate con la medesima licenza aperta.
-*   **Creative Commons (CC):** Sistema modulare di licenze di diritto d'autore pensato per facilitare la condivisione legale di contenuti creativi, testi e immagini.
+*   **GUI (*Graphical User Interface*):** Interfaccia grafica basata su finestre, icone, menu e puntatore (mouse o touchscreen).
+*   **CLI (*Command Line Interface*):** Interfaccia testuale in cui l'utente controlla il computer digitando comandi precisi da tastiera.
+*   **Processo:** Istanza di un programma in esecuzione, caricata in memoria RAM e gestita dal Sistema Operativo.
+*   **PID (*Process Identifier*):** Codice numerico univoco assegnato dal Sistema Operativo a ogni processo attivo.
+*   **Scheduler:** Modulo del Kernel che decide l'ordine e i tempi (*Time-Slicing*) con cui i processi in RAM accedono alla CPU.
+*   **Multitasking:** Capacità del Sistema Operativo di eseguire (o alternare rapidissimamente) più processi in modo apparentemente simultaneo.

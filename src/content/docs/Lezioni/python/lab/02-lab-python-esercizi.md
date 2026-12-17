@@ -5,7 +5,7 @@ description: "18 esercizi pratici graduati su quattro livelli da svolgere in lab
 
 ### Introduzione
 
-Dopo aver studiato i concetti teorici dell'Unità 3 ed esplorato gli esempi già svolti in [**Lab 3.1 - Raccolta Script Python**](/info_reti_prima/lezioni/laboratorio/04-lab-python-script/), è il momento di mettersi alla prova scrivendo i propri script in autonomia.
+Dopo aver studiato i concetti teorici dell'Unità 3 ed esplorato gli esempi già svolti in [**Lab 3.1 - Raccolta Script Python**](/info_reti_prima/lezioni/python/lab/01-lab-python-script/), è il momento di mettersi alla prova scrivendo i propri script in autonomia.
 
 Qui sotto trovate **18 tracce graduate in 4 livelli crescenti**, ciascuna progettata per essere svolta in laboratorio con VS Code o IDLE. Prima di scrivere codice, ricordate sempre di identificare **Input**, **Elaborazione** e **Output**, e di testare il programma anche sui **casi limite** (*edge cases*).
 

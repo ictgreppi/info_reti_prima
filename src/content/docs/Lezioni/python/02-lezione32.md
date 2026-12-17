@@ -1,186 +1,102 @@
 ---
 title: 3.2 Tipi di Dato Fondamentali, Variabili e Tipizzazione Dinamica
-description: Gestione della memoria in Python, tipi di dato primitivi, codifica binaria e floating-point, operatori aritmetici e conversione esplicita (casting).
+description: Variabili come etichette in Python, tipizzazione dinamica e forte, i quattro tipi primitivi (int, float, str, bool), operatori aritmetici e conversione esplicita (casting).
 ---
 
 ### Introduzione
 
-Nel modulo precedente abbiamo analizzato l'ambiente di sviluppo e il modello esecutivo di Python, scoprendo come il codice sorgente venga compilato in bytecode per essere eseguito dalla Python Virtual Machine. Abbiamo preparato la nostra postazione di lavoro; ora dobbiamo iniziare a manipolare la materia prima di qualsiasi algoritmo: i **dati**.
+In Flowgorithm, prima di usare una variabile, dovevamo sempre dichiararne in anticipo il tipo (Intero, Reale, Stringa o Booleano): una regola rigida chiamata **tipizzazione statica** (tipica di linguaggi come C e Java).
 
-Nel corso dell'Unità 2, lavorando con Flowgorithm, eravamo vincolati a una fase preliminare obbligatoria: la dichiarazione esplicita. Prima di poter utilizzare una variabile, dovevamo inserire un apposito blocco grafico per comunicare al sistema il nome del contenitore e il genere di informazione consentito (Intero, Reale, Stringa o Booleano). Questo paradigma, adottato da linguaggi industriali come C, C++ e Java, prende il nome di **tipizzazione statica**: la cella di memoria viene "scolpita" all'inizio dell'esecuzione e non può cambiare forma.
-
-Python adotta una filosofia differente, orientata alla flessibilità, all'espressività e alla produttività dello sviluppatore. Abbandona i "cassetti rigidi" per abbracciare un modello basato su riferimenti a oggetti e **tipizzazione dinamica**. Al contempo, sotto questa apparente semplicità, Python si interfaccia con le medesime strutture binarie dell'hardware: numeri interi con segno, rappresentazioni floating-point su standard internazionali e codifiche testuali universali. In questa lezione scopriremo come Python gestisce le variabili in memoria RAM, analizzeremo i quattro tipi di dato atomici collegandoli alla teoria della codifica delle informazioni, e padroneggeremo gli operatori aritmetici e le tecniche di conversione esplicita (casting).
+Python sceglie un approccio molto più agile, chiamato **tipizzazione dinamica**: non serve dichiarare il tipo in anticipo, perché lo capisce da solo dal valore che assegniamo. In questa lezione vedremo come funzionano le variabili in Python, conosceremo i **quattro tipi di dato fondamentali**, useremo gli **operatori aritmetici** e capiremo perché il **casting** è indispensabile quando leggiamo dati con `input()`.
 
 ---
 
 ### Sviluppo dell'Argomento
 
-#### 1. Dalla Fisica alla Memoria: Dati, Informazioni e Variabili come Etichette
-A livello circuitale, l'elaboratore tratta esclusivamente segnali digitali binari: sequenze di bit (0 e 1) aggregate in byte (gruppi di 8 bit) e parole di memoria. Un dato grezzo memorizzato nei registri o nella RAM è solo una sequenza elettrica priva di significato autonomo; diventa **informazione** nel momento in cui gli viene associato un codice e un contesto interpretativo.
+#### 1. Variabili come Etichette, Tipizzazione Dinamica e Forte
+In Python puoi immaginare una **variabile** come un'**etichetta adesiva** attaccata a un valore salvato in memoria tramite l'operatore di assegnazione `=`:
 
-In linguaggi a tipizzazione statica, una variabile coincide fisicamente con una specifica locazione di memoria dimensionata a priori. In Python il funzionamento è concettualmente diverso:
-*   I valori non risiedono "dentro" la variabile.
-*   Ogni valore immesso nel programma è un **oggetto indipendente** allocato dinamicamente nella memoria RAM.
-*   Il nome della variabile funge semplicemente da **etichetta adesiva** (un riferimento simbolico o puntatore) applicata all'oggetto.
-
-Quando eseguiamo l'istruzione di assegnazione:
 ```python
 punteggio = 100
 ```
-L'interprete compie tre operazioni:
-1. Alloca uno spazio nella memoria heap e vi memorizza l'oggetto intero `100`.
-2. Crea l'identificatore `punteggio`.
-3. Collega l'etichetta `punteggio` all'oggetto `100`.
 
-L'operatore `=` prende il nome di **operatore di assegnazione** e non va confuso con l'uguaglianza matematica. Possiamo verificare l'indirizzo univoco di memoria assegnato all'oggetto tramite la funzione nativa `id()`:
-```python
-x = 42
-print(id(x))  # Mostra l'identificativo numerico della cella di memoria
-```
+Questo meccanismo garantisce due proprietà importanti:
+*   **Tipizzazione Dinamica:** Non serve dichiarare il tipo prima dell'uso. La stessa etichetta può persino essere spostata su un dato di tipo diverso durante il programma (verificabile con `type()`):
+    ```python
+    valore = 10          # int (numero intero)
+    print(type(valore))  # <class 'int'>
 
-#### 2. La Tipizzazione Dinamica e la Tipizzazione Forte
-La natura a "etichette" delle variabili in Python comporta due proprietà architetturali decisive:
+    valore = "Dieci"     # ora punta a una str (stringa di testo)
+    print(type(valore))  # <class 'str'>
+    ```
+    Quando un vecchio valore (`10`) non ha più nessuna etichetta collegata, Python libera automaticamente la memoria occupata.
+*   **Tipizzazione Forte:** Python non mescola tipi incompatibili "a caso". Se provi a sommare una parola e un numero, si ferma subito segnalando un **`TypeError`**:
+    ```python
+    risultato = "Voto: " + 8   # TypeError! Non si può sommare str + int
+    ```
 
-##### A. Tipizzazione Dinamica (Dynamic Typing)
-In Python **non esiste un comando di dichiarazione preventiva**. Una variabile nasce nel momento esatto in cui le viene assegnato un valore, e il suo tipo è determinato automaticamente dal dato associato (*type inference*). Di conseguenza, un'etichetta può essere staccata da un oggetto e riassegnata a un oggetto di natura completamente diversa nel corso dello stesso script:
-
-```python
-valore = 10          # 'valore' referenzia un numero intero (int)
-print(type(valore))  # Output: <class 'int'>
-
-valore = "Dieci"     # La stessa etichetta ora referenzia una stringa (str)
-print(type(valore))  # Output: <class 'str'>
-```
-L'oggetto precedente (`10`), rimasto privo di etichette che lo referenziano, viene individuato e rimosso automaticamente dalla memoria dal sottosistema di **Garbage Collection**, liberando la RAM senza intervento manuale del programmatore.
-
-##### B. Tipizzazione Forte (Strong Typing)
-Un errore comune consiste nel confondere la tipizzazione dinamica con una gestione approssimativa dei dati. Python è un linguaggio a **tipizzazione forte**: una volta che un oggetto possiede un tipo, l'interprete non esegue conversioni implicite arbitrarie che potrebbero alterare il senso logico del calcolo.
-Se tentiamo di sommare una stringa e un intero:
-```python
-risultato = "Numero: " + 5  # Genera un TypeError!
-```
-A differenza di altri linguaggi permissivi (come JavaScript), Python solleva immediatamente un'eccezione bloccante (`TypeError: can only concatenate str (not "int") to str`), imponendo al programmatore di esplicitare le proprie intenzioni.
-
-#### 3. I Quattro Tipi di Dato Atomici Fondamentali
-L'informazione trattata da Python si articola in quattro famiglie di tipi atomici (o primitivi):
+#### 2. I Quattro Tipi di Dato Fondamentali
 
 ##### A. Numeri Interi (`int`)
-Rappresentano quantità numeriche prive di parte frazionaria, positive, negative o nulle. Nei linguaggi tradizionali e a livello hardware, i numeri interi sono vincolati alla dimensione della parola di memoria (es. registri a 16, 32 o 64 bit) e codificati con il criterio del **complemento a 2**, con un limite massimo rappresentabile pari a $2^{63} - 1$ nei sistemi a 64 bit. Oltre tale soglia, i sistemi compilati incorrono nell'*overflow* numerico.
-
-In Python 3, la classe `int` implementa nativamente la **precisione arbitraria** (*bignum*): la dimensione del numero non è bloccata a 32 o 64 bit, ma si espande dinamicamente impiegando tutti i byte di RAM necessari. Possiamo calcolare potenze con centinaia di cifre senza temere errori di traboccamento:
+Rappresentano numeri interi positivi, negativi o nulli senza virgola (`-15`, `0`, `2026`). A differenza dei linguaggi tradizionali legati a registri fissi a 32 o 64 bit (dove il limite massimo è `2⁶³ − 1` e oltre si genera *overflow*), in Python gli interi hanno **precisione arbitraria**: possono crescere finché c'è RAM disponibile!
 ```python
-popolazione = 8000000000
-fattoriale_grande = 2 ** 100  # Calcolato esattamente senza overflow
+popolazione = 8_000_000_000
+numero_enorme = 2 ** 100   # Calcolato esattamente senza overflow
 ```
 
-##### B. Numeri in Virgola Mobile (`float`)
-I numeri reali e frazionari vengono gestiti mediante la rappresentazione a **virgola mobile** (*floating point*). Per convenzione internazionale, il separatore tra parte intera e frazionaria è rigorosamente il **punto decimale `.`**, mai la virgola.
+##### B. Numeri Decimali / Virgola Mobile (`float`)
+Rappresentano numeri con la parte decimale. Il separatore è sempre il **punto `.`** (mai la virgola!): `3.14`, `-0.5`, oppure in notazione scientifica `1.5e6` (`1.5 × 10⁶`).
 
-I valori possono essere espressi in notazione posizionale standard oppure in **notazione esponenziale scientifica**, impiegando la lettera `e` (o `E`) per indicare la moltiplicazione per potenze di 10:
-```python
-costante_gravitazionale = 6.674e-11  # Equivale a 6.674 * 10^-11
-massa_terra = 5.972e24               # Equivale a 5.972 * 10^24
-```
-
-*Fondamento hardware:* A livello circuitale, Python mappa i float sullo standard internazionale **IEEE 754 in doppia precisione (binary64)** a 64 bit:
-*   1 bit dedicato al segno ($s$).
-*   11 bit dedicati all'esponente, polarizzato con un valore di bias pari a 1023.
-*   52 bit dedicati alla mantissa (significand), a cui si aggiunge un bit implicito per la parte intera normalizzata.
-
-Poiché molte frazioni decimali (come 0.1 o 0.2) si trasformano in numeri binari periodici infiniti, la loro rappresentazione su un numero finito di bit comporta una lieve approssimazione:
-```python
-print(0.1 + 0.2)  # Output: 0.30000000000000004
-```
-Questo comportamento non è un bug di Python, ma una conseguenza fisica della conversione tra base 10 e base 2 nei microprocessori.
+*Attenzione a una curiosità celebre:* provando a eseguire `print(0.1 + 0.2)` in Python si ottiene `0.30000000000000004`! Non è un errore di Python: esattamente come `1/3` in base 10 è un numero periodico infinito (`0,3333...`) che su carta siamo costretti ad arrotondare, frazioni semplicissime come `0.1` e `0.2` diventano periodiche infinite in **base 2 (binario)**. Dovendole salvare in uno spazio finito di bit, il computer applica una minuscola approssimazione (che si gestisce facilmente arrotondando in stampa, ad esempio con `round()` o `:.2f`).
 
 ##### C. Stringhe di Testo (`str`)
-Rappresentano sequenze ordinate di caratteri alfanumerici e simboli speciali. 
-Nella storia dell'informatica, i testi venivano codificati mediante lo standard **ASCII** a 7 bit (128 caratteri) ed esteso a 8 bit (256 caratteri). Con la globalizzazione e il World Wide Web si è imposta la necessità di rappresentare gli alfabeti di tutte le lingue del pianeta, portando alla nascita dello standard universale **Unicode**. Python 3 adotta nativamente Unicode, codificando i testi secondo lo standard **UTF-8**.
-
-Le stringhe possono essere delimitate da apici singoli (`'...'`) o virgolette doppie (`"..."`):
-```python
-messaggio = "Laboratorio di Informatica"
-saluto = 'Benvenuto!'
-```
-
-Caratteristiche fondamentali delle stringhe in Python:
-*   **Caratteri di escape:** Introdotti dalla barra rovesciata `\`, consentono di inserire comandi speciali come il ritorno a capo (`\n`) o la tabulazione (`\t`):
-    ```python
-    print("Riga 1\nRiga 2")
-    ```
-*   **Stringhe multilinea:** Riconosciute aprendo e chiudendo tre apici (`'''...'''` o `"""..."""`), ideali per stampare blocchi di testo formattati:
-    ```python
-    menu = """
-    1. Calcola perimetro
-    2. Calcola area
-    3. Esci dal programma
-    """
-    ```
-*   **Immutabilità:** Una volta allocata in memoria, una stringa non può essere modificata nelle sue singole lettere. Per alterarla, occorre crearne una nuova istanza.
+Sono sequenze ordinate di caratteri codificati in **Unicode (UTF-8)**, racchiuse tra apici singoli `'...'` o doppi `"..."`.
+*   Supportano caratteri speciali come `\n` (a capo) e `\t` (tabulazione), e stringhe su più righe con `"""..."""`.
+*   Sono **immutabili**: per modificare una stringa se ne crea una nuova.
 
 ##### D. Valori Booleani (`bool`)
-Derivati dall'algebra di George Boole, rappresentano le due costanti logiche della programmazione: **`True`** (Vero, corrispondente al livello logico 1) e **`False`** (Falso, corrispondente al livello logico 0). 
+Rappresentano i due valori logici dell'algebra di Boole: **`True`** (Vero, vale `1`) e **`False`** (Falso, vale `0`), sempre con l'iniziale **maiuscola**. Sono il risultato di ogni confronto (`>`, `==`, `<`) e guidano le decisioni `if`.
 
-In Python l'iniziale deve essere rigorosamente maiuscola. Dal punto di vista architetturale, la classe `bool` è una sottoclasse specializzata degli interi:
-```python
-print(True + True)  # Restituisce 2, poiché True vale numericamente 1
-print(False == 0)   # Restituisce True
-```
-I booleani costituiscono il risultato di tutte le espressioni di confronto e guidano i bivi decisionali analizzati nell'Unità 2.
+#### 3. Operatori Aritmetici e Precedenze
 
-#### 4. Operatori Matematici e Aritmetica Avanzata
-Python implementa un set completo di operatori per la manipolazione algebrica dei dati numerici:
-
-| Operatore | Significato Matematico | Esempio | Risultato | Note di Comportamento |
+| Operatore | Significato | Esempio | Risultato | Note pratiche |
 | :--- | :--- | :--- | :--- | :--- |
-| `+` | Addizione | `14 + 6` | `20` | Se usato tra stringhe, esegue la concatenazione. |
-| `-` | Sottrazione | `20 - 7` | `13` | Funziona anche come operatore unario di negazione (`-x`). |
-| `*` | Moltiplicazione | `4 * 3` | `12` | Se applicato a stringhe, esegue la ripetizione (`"Abc" * 2` -> `"AbcAbc"`). |
-| `/` | Divisione decimale | `10 / 4` | `2.5` | In Python 3 restituisce **sempre** un dato di tipo `float`. |
-| `//` | Divisione intera | `10 // 4` | `2` | Calcola il quoziente intero troncando la parte frazionaria. |
-| `%` | Modulo (Resto) | `10 % 4` | `2` | Restituisce il resto della divisione euclidea intera. |
-| `**` | Elevamento a potenza | `2 ** 8` | `256` | Calcola la potenza senza richiedere librerie esterne. |
+| `+` | Addizione | `14 + 6` | `20` | Tra stringhe le unisce (*concatenazione*). |
+| `-` | Sottrazione | `20 - 7` | `13` | Anche segno meno unario (`-x`). |
+| `*` | Moltiplicazione | `4 * 3` | `12` | Con stringhe le ripete (`"Hi" * 3` → `"HiHiHi"`). |
+| `/` | Divisione reale | `10 / 4` | `2.5` | Restituisce **sempre** un `float` (anche `8 / 2` → `4.0`). |
+| `//` | Divisione intera | `10 // 4` | `2` | Restituisce solo il quoziente intero. |
+| `%` | Modulo (Resto) | `10 % 4` | `2` | Resto della divisione (utilissimo per pari/dispari!). |
+| `**` | Potenza | `2 ** 8` | `256` | Elevamento a potenza nativo. |
 
-**Regole di Precedenza Operativa:**
-Python rispetta rigorosamente le priorità algebriche:
-1. Espressioni racchiuse tra parentesi tonde `()`.
-2. Elevamento a potenza `**` (valutato da destra verso sinistra).
-3. Moltiplicazione `*`, Divisione `/`, Divisione intera `//` e Modulo `%`.
-4. Addizione `+` e Sottrazione `-`.
+**Ordine di precedenza:** 1. Parentesi `()` → 2. Potenze `**` → 3. `*`, `/`, `//`, `%` → 4. `+`, `-`.
 
-#### 5. Input, Output e la Necessità del Casting Esplicito
-Per creare applicazioni capaci di interagire con l'esterno, utilizziamo le funzioni built-in `print()` e `input()`:
-*   `print(*oggetti, sep=' ', end='\n')`: invia i dati al canale standard di output (il monitor). Consente di stampare più elementi separandoli con una virgola.
-*   `input(messaggio)`: sospende l'esecuzione del programma e attende che l'utente digiti un testo premendo Invio.
+#### 4. Input, Output e il Casting Esplicito
+Per dialogare con l'utente usiamo `print()` (output a schermo) e `input()` (lettura da tastiera).
 
-**Il Meccanismo del Casting:**
-La funzione `input()` restituisce **sempre e tassativamente una stringa (`str`)**, indipendentemente da ciò che l'utente digita sulla tastiera.
-Se acquisiamo due valori numerici per sommarli:
+**Regola fondamentale:** `input()` restituisce **sempre una stringa (`str`)**, anche quando l'utente digita dei numeri!
 ```python
-valore1 = input("Inserisci il primo numero: ")  # Utente digita 5 -> "5"
-valore2 = input("Inserisci il secondo numero: ") # Utente digita 3 -> "3"
-totale = valore1 + valore2
-print(totale)                                    # Output: "53" (Concatenazione!)
-```
-L'operatore `+` tra due stringhe esegue l'accostamento dei testi, non l'addizione aritmetica. Per operare sui valori numerici, dobbiamo convertire esplicitamente la rappresentazione dell'informazione tramite il **Casting**:
-
-```python
-# Funzioni di conversione esplicita
-num_intero = int("45")       # Converte la stringa "45" nell'intero 45
-num_reale = float("12.75")   # Converte la stringa "12.75" nel float 12.75
-testo = str(1024)            # Converte il numero 1024 nella stringa "1024"
-booleano = bool(1)           # Converte il numero 1 nel valore True
+a = input("Primo numero: ")    # Utente digita 5 -> "5"
+b = input("Secondo numero: ")  # Utente digita 3 -> "3"
+print(a + b)                   # Stampa "53" (ha unito due testi!)
 ```
 
-**Regole del Casting a Booleano (Truthy e Falsy):**
-In Python, qualsiasi dato può essere convertito a valore logico tramite `bool()`:
-*   Restituiscono `False`: il numero `0`, il decimale `0.0`, la stringa vuota `""` e l'oggetto speciale `None`.
-*   Restituisce `True`: qualsiasi altro valore numerico diverso da zero e qualsiasi stringa che contenga almeno un carattere (incluso lo spazio `" "`).
+Per fare i conti veri dobbiamo trasformare esplicitamente il tipo tramite il **Casting**:
+```python
+a = int(input("Primo numero: "))     # "5" -> 5 (int)
+b = float(input("Secondo numero: ")) # "3.5" -> 3.5 (float)
+print("Somma:", a + b)               # Stampa 8.5
+```
+Le quattro funzioni di casting sono `int()`, `float()`, `str()` e `bool()`. Con `bool()`, risultano `False` (*Falsy*) soltanto `0`, `0.0`, la stringa vuota `""` e `None`; tutti gli altri numeri e testi non vuoti risultano `True` (*Truthy*).
 
 ---
 
+:::tip[Idea chiave]
+In Python le variabili sono **etichette** con tipizzazione **dinamica** (non serve dichiarare il tipo) ma **forte** (non puoi sommare testi e numeri senza convertirli esplicitamente con il **casting**).
+:::
+
 :::tip[Script completi di laboratorio]
-Per provare in laboratorio gli script estesi (`calcolo_bmi.py`, `tempo_conversione.py` e `ispezione_variabili.py`), consulta la raccolta [**Lab 3 - Script Python (Modulo 3.2)**](/info_reti_prima/lezioni/laboratorio/04-lab-python-script/#modulo-32--tipi-di-dato-casting-e-operatori).
+Per provare in laboratorio gli script estesi (`calcolo_bmi.py`, `tempo_conversione.py` e `ispezione_variabili.py`), consulta la raccolta [**Lab 3.1 - Script Python (Modulo 3.2)**](/info_reti_prima/lezioni/python/lab/01-lab-python-script/#modulo-32--tipi-di-dato-casting-e-operatori).
 :::
 
 :::caution[Errore tipico in verifica]
@@ -208,21 +124,18 @@ Ricorda sempre che `input()` restituisce **una stringa (`str`)**: scrivere `inpu
 
 ### Sintesi
 
-*   **Il Modello a Oggetti ed Etichette:** In Python le variabili non sono contenitori statici allocati preventivamente, ma nomi simbolici che referenziano oggetti residenti nella memoria heap.
-*   **Tipizzazione Dinamica e Forte:** Il tipo appartiene all'oggetto e non alla variabile; il linguaggio deduce il tipo a tempo di esecuzione e vieta operazioni implicite tra tipi tra loro incompatibili.
-*   **I Quattro Tipi Primitivi:** Il calcolo e la memorizzazione si basano su numeri interi a precisione arbitraria (`int`), numeri reali codificati secondo lo standard IEEE 754 a 64 bit (`float`), sequenze testuali codificate in standard universale Unicode UTF-8 (`str`) e valori logici booleani (`bool`).
-*   **Aritmetica Potenziata:** Accanto agli operatori elementari, Python gestisce nativamente la divisione a quoziente intero (`//`), l'operatore modulo per il calcolo del resto (`%`) e la potenza diretta (`**`).
-*   **Obbligatorietà del Casting per l'I/O:** Poiché la funzione di lettura da tastiera `input()` acquisisce sempre sequenze testuali (`str`), è indispensabile effettuare la conversione esplicita tramite `int()` o `float()` per poter eseguire qualsiasi elaborazione matematica.
+*   **Variabili come Etichette:** In Python una variabile nasce al momento dell'assegnazione (`=`) ed è un'etichetta associata a un dato in memoria.
+*   **Tipizzazione Dinamica e Forte:** Il tipo viene riconosciuto automaticamente dal valore, ma operazioni miste non valide (es. `str + int`) generano un `TypeError`.
+*   **I Quattro Tipi Base:** `int` (interi senza limite fisso), `float` (decimali con il punto `.` soggetti a piccole approssimazioni binarie), `str` (testo Unicode immutabile) e `bool` (`True`/`False`).
+*   **Aritmetica e Casting:** Gli operatori `//`, `%` e `**` potenziano i calcoli; il casting (`int()`, `float()`, `str()`) è indispensabile per convertire l'output testuale di `input()`.
 
 ---
 
 ### Glossario
 
-*   **Tipizzazione Dinamica (Dynamic Typing):** Meccanismo di un linguaggio di programmazione in cui il controllo e l'associazione dei tipi avvengono a tempo di esecuzione, permettendo a una variabile di referenziare oggetti di tipo differente nel corso della sua vita.
-*   **Tipizzazione Forte (Strong Typing):** Regola architetturale che impedisce conversioni di tipo automatiche e implicite qualora un'operazione sia definita solo per specifici tipi di dato, sollevando eccezioni a runtime.
-*   **IEEE 754:** Standard internazionale per l'aritmetica in virgola mobile che definisce la codifica binaria dei numeri reali ripartendo i bit tra segno, esponente polarizzato con bias e mantissa.
-*   **Precisione Arbitraria (Bignum):** Caratteristica della gestione degli interi in Python 3 che alloca dinamicamente la memoria necessaria per rappresentare numeri di ampiezza teoricamente illimitata, prevenendo il fenomeno dell'overflow.
-*   **Unicode (UTF-8):** Standard universale di codifica dei caratteri che associa un valore numerico univoco a ogni simbolo di qualsiasi scrittura umana, rappresentato a lunghezza variabile da 1 a 4 byte.
-*   **Casting (Conversione di Tipo):** Procedura formale mediante la quale un valore appartenente a un determinato tipo di dato viene esplicitamente trasformato in un altro tipo compatibile (es. da stringa a float).
-*   **Operatore Modulo (`%`):** Operatore aritmetico che restituisce il resto della divisione euclidea tra due operandi interi, ampiamente impiegato per verifiche di parità, divisibilità e scansione ciclica di intervalli.
-*   **Garbage Collector:** Componente del motore di runtime preposto al monitoraggio automatico della memoria RAM, responsabile della deallocazione e del recupero dello spazio occupato da oggetti non più referenziati da alcuna variabile.
+*   **Tipizzazione Dinamica:** Proprietà di Python per cui non serve dichiarare il tipo di una variabile in anticipo: viene dedotto automaticamente dal valore assegnato.
+*   **Tipizzazione Forte:** Regola che impedisce di mescolare tipi incompatibili in un'operazione senza conversione esplicita.
+*   **Precisione Arbitraria:** Capacità degli `int` in Python di espandersi dinamicamente in memoria evitando l'overflow.
+*   **Float (Virgola Mobile):** Tipo di dato per i numeri decimali, scritto sempre con il punto `.` come separatore.
+*   **Casting:** Conversione esplicita di un dato da un tipo a un altro tramite funzioni come `int()`, `float()`, `str()` e `bool()`.
+*   **Operatore Modulo (`%`):** Restituisce il resto della divisione intera tra due numeri.

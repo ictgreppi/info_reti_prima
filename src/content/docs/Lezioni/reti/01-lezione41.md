@@ -45,57 +45,53 @@ La **Topologia** descrive il modo geometrico con cui i nodi sono collegati tra l
 
 <figure class="schema-svg">
   <svg viewBox="0 0 760 190" width="720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Le quattro topologie principali di rete">
-    <!-- BUS -->
-    <g transform="translate(15,15)">
-      <rect width="165" height="145" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-      <line x1="20" y1="75" x2="145" y2="75" stroke="#0f5682" stroke-width="4"/>
-      <line x1="40" y1="75" x2="40" y2="42" stroke="#64748b" stroke-width="2"/>
-      <line x1="82" y1="75" x2="82" y2="108" stroke="#64748b" stroke-width="2"/>
-      <line x1="125" y1="75" x2="125" y2="42" stroke="#64748b" stroke-width="2"/>
-      <circle cx="40" cy="36" r="10" fill="#2563eb"/>
-      <circle cx="82" cy="114" r="10" fill="#2563eb"/>
-      <circle cx="125" cy="36" r="10" fill="#2563eb"/>
-      <text x="82" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#0f172a">BUS</text>
-    </g>
-    <!-- ANELLO -->
-    <g transform="translate(200,15)">
-      <rect width="165" height="145" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-      <circle cx="82" cy="68" r="38" fill="none" stroke="#0f5682" stroke-width="3"/>
-      <circle cx="82" cy="30" r="10" fill="#2563eb"/>
-      <circle cx="120" cy="68" r="10" fill="#2563eb"/>
-      <circle cx="82" cy="106" r="10" fill="#2563eb"/>
-      <circle cx="44" cy="68" r="10" fill="#2563eb"/>
-      <text x="82" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#0f172a">ANELLO</text>
-    </g>
-    <!-- STELLA -->
-    <g transform="translate(385,15)">
-      <rect width="165" height="145" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-      <line x1="82" y1="68" x2="40" y2="35" stroke="#0f5682" stroke-width="2.5"/>
-      <line x1="82" y1="68" x2="124" y2="35" stroke="#0f5682" stroke-width="2.5"/>
-      <line x1="82" y1="68" x2="40" y2="102" stroke="#0f5682" stroke-width="2.5"/>
-      <line x1="82" y1="68" x2="124" y2="102" stroke="#0f5682" stroke-width="2.5"/>
-      <rect x="66" y="56" width="32" height="24" rx="4" fill="#dbae1a" stroke="#92400e" stroke-width="2"/>
-      <circle cx="40" cy="35" r="9" fill="#2563eb"/>
-      <circle cx="124" cy="35" r="9" fill="#2563eb"/>
-      <circle cx="40" cy="102" r="9" fill="#2563eb"/>
-      <circle cx="124" cy="102" r="9" fill="#2563eb"/>
-      <text x="82" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#0f172a">STELLA (LAN)</text>
-    </g>
-    <!-- MAGLIA -->
-    <g transform="translate(570,15)">
-      <rect width="165" height="145" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-      <line x1="42" y1="35" x2="122" y2="35" stroke="#0f5682" stroke-width="2"/>
-      <line x1="42" y1="35" x2="42" y2="102" stroke="#0f5682" stroke-width="2"/>
-      <line x1="42" y1="35" x2="122" y2="102" stroke="#0f5682" stroke-width="2"/>
-      <line x1="122" y1="35" x2="42" y2="102" stroke="#0f5682" stroke-width="2"/>
-      <line x1="122" y1="35" x2="122" y2="102" stroke="#0f5682" stroke-width="2"/>
-      <line x1="42" y1="102" x2="122" y2="102" stroke="#0f5682" stroke-width="2"/>
-      <circle cx="42" cy="35" r="9" fill="#16a34a"/>
-      <circle cx="122" cy="35" r="9" fill="#16a34a"/>
-      <circle cx="42" cy="102" r="9" fill="#16a34a"/>
-      <circle cx="122" cy="102" r="9" fill="#16a34a"/>
-      <text x="82" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#0f172a">MAGLIA (WAN)</text>
-    </g>
+  <g transform="translate(15,15)">
+  <rect width="165" height="145" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="20" y1="75" x2="145" y2="75" stroke="#0f5682" stroke-width="4"/>
+  <line x1="40" y1="75" x2="40" y2="42" stroke="#64748b" stroke-width="2"/>
+  <line x1="82" y1="75" x2="82" y2="108" stroke="#64748b" stroke-width="2"/>
+  <line x1="125" y1="75" x2="125" y2="42" stroke="#64748b" stroke-width="2"/>
+  <circle cx="40" cy="36" r="10" fill="#2563eb"/>
+  <circle cx="82" cy="114" r="10" fill="#2563eb"/>
+  <circle cx="125" cy="36" r="10" fill="#2563eb"/>
+  <text x="82" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#0f172a">BUS</text>
+  </g>
+  <g transform="translate(200,15)">
+  <rect width="165" height="145" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="82" cy="68" r="38" fill="none" stroke="#0f5682" stroke-width="3"/>
+  <circle cx="82" cy="30" r="10" fill="#2563eb"/>
+  <circle cx="120" cy="68" r="10" fill="#2563eb"/>
+  <circle cx="82" cy="106" r="10" fill="#2563eb"/>
+  <circle cx="44" cy="68" r="10" fill="#2563eb"/>
+  <text x="82" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#0f172a">ANELLO</text>
+  </g>
+  <g transform="translate(385,15)">
+  <rect width="165" height="145" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="82" y1="68" x2="40" y2="35" stroke="#0f5682" stroke-width="2.5"/>
+  <line x1="82" y1="68" x2="124" y2="35" stroke="#0f5682" stroke-width="2.5"/>
+  <line x1="82" y1="68" x2="40" y2="102" stroke="#0f5682" stroke-width="2.5"/>
+  <line x1="82" y1="68" x2="124" y2="102" stroke="#0f5682" stroke-width="2.5"/>
+  <rect x="66" y="56" width="32" height="24" rx="4" fill="#dbae1a" stroke="#92400e" stroke-width="2"/>
+  <circle cx="40" cy="35" r="9" fill="#2563eb"/>
+  <circle cx="124" cy="35" r="9" fill="#2563eb"/>
+  <circle cx="40" cy="102" r="9" fill="#2563eb"/>
+  <circle cx="124" cy="102" r="9" fill="#2563eb"/>
+  <text x="82" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#0f172a">STELLA (LAN)</text>
+  </g>
+  <g transform="translate(570,15)">
+  <rect width="165" height="145" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="42" y1="35" x2="122" y2="35" stroke="#0f5682" stroke-width="2"/>
+  <line x1="42" y1="35" x2="42" y2="102" stroke="#0f5682" stroke-width="2"/>
+  <line x1="42" y1="35" x2="122" y2="102" stroke="#0f5682" stroke-width="2"/>
+  <line x1="122" y1="35" x2="42" y2="102" stroke="#0f5682" stroke-width="2"/>
+  <line x1="122" y1="35" x2="122" y2="102" stroke="#0f5682" stroke-width="2"/>
+  <line x1="42" y1="102" x2="122" y2="102" stroke="#0f5682" stroke-width="2"/>
+  <circle cx="42" cy="35" r="9" fill="#16a34a"/>
+  <circle cx="122" cy="35" r="9" fill="#16a34a"/>
+  <circle cx="42" cy="102" r="9" fill="#16a34a"/>
+  <circle cx="122" cy="102" r="9" fill="#16a34a"/>
+  <text x="82" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#0f172a">MAGLIA (WAN)</text>
+  </g>
   </svg>
   <figcaption>Confronto visivo tra le quattro topologie di rete: la stella concentra i cavi nello Switch, la maglia garantisce percorsi alternativi contro i guasti.</figcaption>
 </figure>
@@ -121,6 +117,10 @@ Due concetti che vengono spesso confusi nel linguaggio comune, ma che in informa
 > Immaginate i dati come automobili su un'autostrada. La **Banda** è il **numero di corsie** (più corsie = più auto passano ogni secondo, ideale per scaricare un film pesante). La **Latenza** è la **durata del viaggio** della singola auto da casello a casello (determinante nelle videochiamate o nel gaming online, dove anche un ritardo di `200 ms` si percepisce subito come scatto o eco).
 
 ---
+
+:::tip[Idea chiave]
+La **topologia a Stella** domina le LAN locali grazie allo Switch, la **Maglia** rende resistente la dorsale Internet (WAN), mentre nelle prestazioni la **Banda** misura *quanti bit passano al secondo* (`Mbps`) e la **Latenza** misura *quanto ritardo c'è* (`ms`).
+:::
 
 :::caution[Errore tipico in verifica]
 Non confondere **`Mbps`** (Mega**bit** al secondo) con **`MB/s`** (Mega**Byte** al secondo): una fibra da `800 Mbps` scarica al massimo `800 / 8 = 100 MB/s`!

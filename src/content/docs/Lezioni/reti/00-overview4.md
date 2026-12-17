@@ -17,5 +17,5 @@ In questa unità passiamo dal singolo computer isolato al mondo interconnesso de
 | **4.6** | Crittografia e Sicurezza Reti | Cifrario di Cesare, simmetrica vs asimmetrica (chiave pubblica/privata), firma digitale, Firewall, Wi-Fi |
 
 :::tip[Collegamento con il Laboratorio]
-Le missioni pratiche di diagnostica di rete da terminale e browser (`ipconfig`, `ping`, `tracert`, `nslookup`, `arp`, certificati HTTPS) sono raccolte in [**Lab 4 - Reti di Comunicazione (Missioni CLI e Browser)**](/info_reti_prima/lezioni/laboratorio/06-lab-reti/).
+Le missioni pratiche di diagnostica di rete da terminale e browser (`ipconfig`, `ping`, `tracert`, `nslookup`, `arp`, certificati HTTPS) si trovano nel sottomodulo [**Lab 4 - Reti di Comunicazione (Missioni CLI e Browser)**](/info_reti_prima/lezioni/reti/lab/01-lab-reti/).
 :::
